@@ -7,17 +7,12 @@ import Gallery3 from "../../assets/gallery3.jpg";
 import Gallery2 from "../../assets/gallery2.png";
 import Gallery7 from "../../assets/gallery7.png";
 
-import { useTheme } from "next-themes";
 import { useState, useEffect, useRef } from 'react';
 import { AnimatedH2 } from "@/components/animatedText";
 
 export default function WritingTalksSection() {
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const [isPaused, setIsPaused] = useState(false);
-
-  const { theme, systemTheme } = useTheme();
-  const currentTheme = theme === "system" ? systemTheme : theme;
-  const isDark = currentTheme === "dark";
 
   const items = [
     {

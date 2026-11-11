@@ -3,33 +3,44 @@
 import { motion, AnimatePresence } from "motion/react";
 import { Sun, Moon } from "lucide-react";
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
-const ThemeToggle = () => {
+const emptySubscribe = () => () => {};
+
+interface ThemeToggleProps {
+  className?: string;
+}
+
+const ThemeToggle = ({ className }: ThemeToggleProps) => {
   const { theme, setTheme, systemTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
-  // prevent hydration mismatch
-  useEffect(() => setMounted(true), []);
   if (!mounted) return null;
 
   const currentTheme = theme === "system" ? systemTheme : theme;
 
+  const defaultClasses = `cursor-pointer p-2 rounded-lg border border-neutral-200 dark:border-white/10 ${
+    currentTheme === "dark"
+      ? "bg-white/5 hover:bg-white/15 text-neutral-200"
+      : "bg-neutral-100 hover:bg-neutral-200 text-neutral-800"
+  } backdrop-blur-sm transition-colors duration-200 flex items-center justify-center`;
+
   return (
     <motion.button
-      initial={{ opacity: 0, scale: 0.8 }}
+      initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
-      transition={{ delay: 0.5 }}
+      transition={{ duration: 0.2 }}
       onClick={() =>
         setTheme(currentTheme === "dark" ? "light" : "dark")
       }
-      className={`cursor-pointer absolute top-6 right-6 z-20 p-3 rounded-full ${
-        currentTheme === "dark"
-          ? "bg-white/10 hover:bg-white/20"
-          : "bg-neutral-900/10 hover:bg-neutral-900/20"
-      } backdrop-blur-sm transition-all duration-300`}
-      whileHover={{ scale: 1.1 }}
+      className={className ?? defaultClasses}
+      whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
+      aria-label="Toggle theme"
     >
       <AnimatePresence mode="wait">
         {currentTheme === "dark" ? (
@@ -38,9 +49,9 @@ const ThemeToggle = () => {
             initial={{ rotate: -90, opacity: 0 }}
             animate={{ rotate: 0, opacity: 1 }}
             exit={{ rotate: 90, opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.2 }}
           >
-            <Sun className="w-5 h-5 text-white" />
+            <Sun className="w-4 h-4 text-amber-300" />
           </motion.div>
         ) : (
           <motion.div
@@ -48,9 +59,9 @@ const ThemeToggle = () => {
             initial={{ rotate: 90, opacity: 0 }}
             animate={{ rotate: 0, opacity: 1 }}
             exit={{ rotate: -90, opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.2 }}
           >
-            <Moon className="w-5 h-5 text-neutral-900" />
+            <Moon className="w-4 h-4 text-neutral-700" />
           </motion.div>
         )}
       </AnimatePresence>

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Github, Linkedin, Twitter, Youtube } from 'lucide-react';
 
 const Footer = () => {
@@ -10,11 +11,11 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-12">
           {/* Brand Section */}
           <div>
-            <a href="/" className="inline-block group mb-4">
+            <Link href="/" className="inline-block group mb-4">
               <h2 className="text-2xl font-bold text-white group-hover:text-gray-100 transition-colors">
                 Laniyan Abdul-Qawi
               </h2>
-            </a>
+            </Link>
             <p className="text-gray-400 font-light leading-relaxed mb-4">
               Developer Advocate, Software Engineer, Content Creator and Keynote Speaker. Helping developers build better products and companies build better developer communities.
             </p>
