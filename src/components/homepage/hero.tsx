@@ -65,7 +65,7 @@ const HeroSection = () => {
         {/* Bottom foot row: brief intro left + SCROLL ↓ tucked right even on phones */}
         <div className="mt-10 sm:mt-14 flex flex-row items-end justify-between gap-4 sm:gap-8">
           <p className="max-w-[26ch] sm:max-w-[36ch] text-[15px] sm:text-xl leading-relaxed text-neutral-600 dark:text-[#f5f0eb]/60 font-normal">
-            Four years across full-stack engineering, technical writing, and community leadership. Now teaching developers how things work.
+            Four years across software engineering, technical writing, and community leadership — educating people and developers on how things work.
           </p>
 
           <a

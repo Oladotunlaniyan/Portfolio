@@ -1,191 +1,130 @@
-import Link from 'next/link';
-import { Github, Linkedin, Twitter, Youtube, Mail, ArrowUpRight } from 'lucide-react';
-import { PROFILE } from '@/lib/data';
+"use client";
+
+import Link from "next/link";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { PROFILE } from "@/lib/data";
+import FooterGame from "@/components/footer-game";
+
+const EXPLORE_LINKS = [
+  { href: "/studio", label: "Studio" },
+  { href: "/workshops", label: "Workshops" },
+  { href: "/communities", label: "Community" },
+  { href: "/writing", label: "Writing" },
+  { href: "/about", label: "About" },
+];
+
+const SOCIAL_LINKS = [
+  { href: PROFILE.socials.github, label: "GitHub" },
+  { href: PROFILE.socials.linkedin, label: "LinkedIn" },
+  { href: PROFILE.socials.twitter, label: "X / Twitter" },
+  { href: PROFILE.socials.youtube, label: "YouTube" },
+  { href: PROFILE.socials.hashnode, label: "Hashnode" },
+];
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   return (
-    <footer className="border-t border-neutral-200 dark:border-white/10 bg-neutral-950 text-neutral-300 transition-colors">
-      <div className="max-w-7xl mx-auto px-6 py-16 sm:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
-          {/* Brand & Narrative */}
-          <div className="md:col-span-5 space-y-4">
+    <footer className="border-t border-neutral-200/80 dark:border-white/10 bg-[#0a0a0a] text-[#f5f0eb]">
+      <div className="max-w-7xl mx-auto px-6 pt-16 sm:pt-24 pb-8">
+        {/* Top Row: Editorial Statement + Clean 2-Column Links */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 pb-16 sm:pb-20">
+          {/* Left: Brand & Direct CTA */}
+          <div className="md:col-span-6 space-y-6">
             <Link href="/" className="inline-block group">
-              <span className="text-2xl font-light text-white tracking-tight group-hover:text-neutral-200 transition-colors">
+              <span className="font-display text-2xl sm:text-3xl font-medium tracking-tight text-[#f5f0eb] group-hover:text-white transition-colors">
                 {PROFILE.name}
+                <span className="text-[#ff5c28]">.</span>
               </span>
             </Link>
-            <p className="text-sm text-neutral-400 font-light leading-relaxed max-w-md">
-              Developer Advocate and Software Engineer with over 4 years at the intersection of code and community. Building tools people love, then teaching them why.
+
+            <p className="text-sm sm:text-base text-[#f5f0eb]/60 leading-relaxed max-w-[40ch]">
+              Developer Advocate educating people and developers across software engineering, technical writing, and community.
             </p>
-            <div className="pt-2 flex items-center gap-2 text-xs text-neutral-500 font-mono">
-              <span>{PROFILE.location}</span>
-              <span aria-hidden="true">·</span>
-              <span>Open to Global Remote &amp; Speaking</span>
+
+            <div className="pt-1 flex flex-wrap items-center gap-5">
+              <Link
+                href="/contact"
+                className="group inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-[#0a0a0a] bg-[#f5f0eb] hover:bg-[#ff5c28] hover:text-white rounded-lg transition-colors duration-300 whitespace-nowrap shrink-0"
+              >
+                <span>Let&apos;s Talk</span>
+                <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+
+              <a
+                href={PROFILE.socials.email}
+                className="text-xs sm:text-sm text-[#f5f0eb]/55 hover:text-[#f5f0eb] transition-colors"
+              >
+                {PROFILE.email}
+              </a>
             </div>
           </div>
 
-          {/* Quick Nav */}
+          {/* Middle: Streamlined Site Navigation */}
           <div className="md:col-span-3 space-y-4">
-            <h3 className="text-xs uppercase tracking-wider text-neutral-400 font-medium">
-              Navigation
+            <h3 className="text-[11px] uppercase tracking-[0.14em] text-[#f5f0eb]/45 font-medium">
+              Explore
             </h3>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link href="/" className="hover:text-white transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link href="/studio" className="hover:text-white transition-colors">
-                  Studio
-                </Link>
-              </li>
-              <li>
-                <Link href="/engineering/civic-tech" className="hover:text-white transition-colors flex items-center gap-1.5 text-emerald-400">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                  <span>Civic Tech</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/workshops" className="hover:text-white transition-colors">
-                  Workshops &amp; Speeches
-                </Link>
-              </li>
-              <li>
-                <Link href="/communities" className="hover:text-white transition-colors">
-                  Community
-                </Link>
-              </li>
-              <li>
-                <Link href="/writing" className="hover:text-white transition-colors">
-                  Writing
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="hover:text-white transition-colors">
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:text-white transition-colors">
-                  Let&apos;s Talk
-                </Link>
-              </li>
+            <ul className="space-y-3 text-sm">
+              {EXPLORE_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-[#f5f0eb]/75 hover:text-white transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Connect & Socials */}
-          <div className="md:col-span-4 space-y-4">
-            <h3 className="text-xs uppercase tracking-wider text-neutral-400 font-medium">
-              Connect &amp; Follow
+          {/* Right: Minimal Social Links */}
+          <div className="md:col-span-3 space-y-4">
+            <h3 className="text-[11px] uppercase tracking-[0.14em] text-[#f5f0eb]/45 font-medium">
+              Connect
             </h3>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <a
-                  href={PROFILE.socials.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between text-neutral-400 hover:text-white transition-colors group"
-                >
-                  <span className="flex items-center gap-2.5">
-                    <Github className="w-4 h-4" />
-                    <span>GitHub</span>
-                  </span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-neutral-600 group-hover:text-neutral-400 transition-colors" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={PROFILE.socials.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between text-neutral-400 hover:text-white transition-colors group"
-                >
-                  <span className="flex items-center gap-2.5">
-                    <Linkedin className="w-4 h-4" />
-                    <span>LinkedIn</span>
-                  </span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-neutral-600 group-hover:text-neutral-400 transition-colors" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={PROFILE.socials.twitter}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between text-neutral-400 hover:text-white transition-colors group"
-                >
-                  <span className="flex items-center gap-2.5">
-                    <Twitter className="w-4 h-4" />
-                    <span>Twitter / X (@devdotun)</span>
-                  </span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-neutral-600 group-hover:text-neutral-400 transition-colors" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={PROFILE.socials.youtube}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between text-neutral-400 hover:text-white transition-colors group"
-                >
-                  <span className="flex items-center gap-2.5">
-                    <Youtube className="w-4 h-4" />
-                    <span>YouTube (@laniyanabdulqawi)</span>
-                  </span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-neutral-600 group-hover:text-neutral-400 transition-colors" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={PROFILE.socials.hashnode}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between text-neutral-400 hover:text-white transition-colors group"
-                >
-                  <span className="flex items-center gap-2.5">
-                    <span className="w-4 h-4 rounded-full bg-blue-600 text-[10px] font-bold text-white flex items-center justify-center">H</span>
-                    <span>Hashnode (devdotun.hashnode.dev)</span>
-                  </span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-neutral-600 group-hover:text-neutral-400 transition-colors" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={PROFILE.socials.email}
-                  className="flex items-center justify-between text-neutral-400 hover:text-white transition-colors group"
-                >
-                  <span className="flex items-center gap-2.5">
-                    <Mail className="w-4 h-4" />
-                    <span>{PROFILE.email}</span>
-                  </span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-neutral-600 group-hover:text-neutral-400 transition-colors" />
-                </a>
-              </li>
+            <ul className="space-y-3 text-sm">
+              {SOCIAL_LINKS.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-1.5 text-[#f5f0eb]/75 hover:text-white transition-colors"
+                  >
+                    <span>{item.label}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#f5f0eb]/35 group-hover:text-[#ff5c28] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 border-t border-neutral-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500 font-light">
-          <p>&copy; {currentYear} {PROFILE.name}. All rights reserved.</p>
-          <div className="flex items-center gap-4">
-            <Link href="/about" className="hover:text-neutral-400 transition-colors">
-              Background
-            </Link>
+        {/* Quiet Copyright & Back-to-Top Bar */}
+        <div className="pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs text-[#f5f0eb]/45">
+          <p className="flex items-center gap-2">
+            <span>&copy; 2026 {PROFILE.name}</span>
             <span aria-hidden="true">·</span>
-            <Link href="/writing" className="hover:text-neutral-400 transition-colors">
-              Newsletter
-            </Link>
-            <span aria-hidden="true">·</span>
-            <Link href="/contact" className="hover:text-neutral-400 transition-colors">
-              Enquiries
-            </Link>
-          </div>
+            <span>{PROFILE.location}</span>
+          </p>
+
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className="group inline-flex items-center gap-1.5 text-xs text-[#f5f0eb]/55 hover:text-[#f5f0eb] transition-colors cursor-pointer"
+          >
+            <span>Back to top</span>
+            <ArrowUp className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-y-0.5" />
+          </button>
         </div>
       </div>
+
+      {/* Full-width Interactive Valley Defender Game */}
+      <FooterGame />
     </footer>
   );
 }

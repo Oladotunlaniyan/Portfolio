@@ -27,27 +27,30 @@ export default function Home() {
           {/* Right Editorial Narrative */}
           <div className="md:col-span-8 lg:col-span-7">
             <p className="font-display font-medium tracking-[-0.015em] leading-[1.22] text-2xl sm:text-3xl lg:text-[2.65rem] max-w-[28ch] text-neutral-950 dark:text-[#f5f0eb]">
-              I&apos;m a developer advocate who builds practical web software, technical education, and grassroots developer communities.
+              I&apos;m a developer advocate who builds practical software, educates people and developers, and grows tech communities.
             </p>
 
             <p className="mt-6 max-w-[52ch] text-base sm:text-lg leading-relaxed text-neutral-600 dark:text-[#f5f0eb]/60 font-normal">
-              Over the past four years, I&apos;ve worked across full-stack engineering, edtech, open-source documentation, and community leadership in Nigeria—helping thousands of builders learn modern tools and ship real products.
+              Over the past four years, I&apos;ve worked across software engineering, edtech, technical documentation, and community leadership in Nigeria—helping everyday people and developers alike understand modern tools and build things that matter.
             </p>
 
-            <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap lg:gap-x-6 lg:gap-y-2.5 text-xs uppercase tracking-[0.12em] text-neutral-600 dark:text-[#f5f0eb]/60 border-t border-neutral-200/70 dark:border-white/10 lg:border-t-0">
-              <li className="py-3 border-b border-neutral-200/70 dark:border-white/10 lg:py-0 lg:border-b-0">
+            <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 text-xs uppercase tracking-[0.12em] text-neutral-600 dark:text-[#f5f0eb]/60 border-t border-neutral-200/70 dark:border-white/10">
+              <li className="py-3.5 border-b border-neutral-200/70 dark:border-white/10">
                 Developer Advocacy
               </li>
-              <li className="py-3 border-b border-neutral-200/70 dark:border-white/10 lg:py-0 lg:border-b-0 lg:before:content-['·'] lg:before:mr-6 lg:before:text-neutral-300 dark:lg:before:text-[#f5f0eb]/30">
+              <li className="py-3.5 border-b border-neutral-200/70 dark:border-white/10">
+                Tech Education
+              </li>
+              <li className="py-3.5 border-b border-neutral-200/70 dark:border-white/10">
                 Technical Writing
               </li>
-              <li className="py-3 border-b border-neutral-200/70 dark:border-white/10 lg:py-0 lg:border-b-0 lg:before:content-['·'] lg:before:mr-6 lg:before:text-neutral-300 dark:lg:before:text-[#f5f0eb]/30">
+              <li className="py-3.5 border-b border-neutral-200/70 dark:border-white/10">
                 Full-Stack Engineering
               </li>
-              <li className="py-3 border-b border-neutral-200/70 dark:border-white/10 lg:py-0 lg:border-b-0 lg:before:content-['·'] lg:before:mr-6 lg:before:text-neutral-300 dark:lg:before:text-[#f5f0eb]/30">
+              <li className="py-3.5 border-b border-neutral-200/70 dark:border-white/10">
                 Community Leadership
               </li>
-              <li className="py-3 border-b border-neutral-200/70 dark:border-white/10 lg:py-0 lg:border-b-0 lg:before:content-['·'] lg:before:mr-6 lg:before:text-neutral-300 dark:lg:before:text-[#f5f0eb]/30">
+              <li className="py-3.5 border-b border-neutral-200/70 dark:border-white/10">
                 Workshops &amp; Talks
               </li>
             </ul>
