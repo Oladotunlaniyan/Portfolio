@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, Code2, Users2, BookOpen, ExternalLink, Sparkles } from "lucide-react";
-import HeroSection from "@/pages/homepage/hero";
-import WritingTalksSection from "@/pages/homepage/gallery";
-import Newsletter from "@/pages/homepage/newsletter";
+import HeroSection from "@/components/homepage/hero";
+import WritingTalksSection from "@/components/homepage/gallery";
+import Newsletter from "@/components/homepage/newsletter";
 import { PROJECTS } from "@/lib/data";
 
 export default function Home() {
