@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Code2, Users2, BookOpen, ExternalLink, Sparkles } from "lucide-react";
+import { ArrowRight, ExternalLink, Sparkles } from "lucide-react";
 import HeroSection from "@/components/homepage/hero";
 import WritingTalksSection from "@/components/homepage/gallery";
 import Newsletter from "@/components/homepage/newsletter";
@@ -13,125 +13,44 @@ export default function Home() {
       {/* 1. Hero */}
       <HeroSection />
 
-      {/* 2. Core Pillars Gateway */}
-      <section id="pillars" className="py-20 px-6 border-t border-neutral-200/80 dark:border-white/10 bg-neutral-50/50 dark:bg-neutral-950/50 transition-colors">
-        <div className="max-w-7xl mx-auto space-y-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="space-y-3">
-              <span className="text-xs uppercase tracking-widest font-mono text-neutral-500 dark:text-neutral-400">
-                Core Specializations
-              </span>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-light tracking-tight text-neutral-900 dark:text-white">
-                Code, Advocacy &amp; Community
-              </h2>
-            </div>
-            <p className="text-sm text-neutral-600 dark:text-neutral-400 max-w-md font-light">
-              A balanced approach connecting high-rigor engineering with empathetic developer enablement and ecosystem growth.
+      {/* 2. About (Editorial Overview) */}
+      <section
+        id="about"
+        className="py-24 sm:py-32 lg:py-40 px-6 border-t border-neutral-200/80 dark:border-white/10 bg-[#faf9f6] dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-[#f5f0eb] transition-colors"
+      >
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
+          {/* Left Sticky Label */}
+          <h2 className="md:col-span-3 md:sticky md:top-28 self-start text-xs uppercase tracking-[0.14em] font-medium text-neutral-500 dark:text-[#f5f0eb]/55">
+            About
+          </h2>
+
+          {/* Right Editorial Narrative */}
+          <div className="md:col-span-8 lg:col-span-7">
+            <p className="font-display font-medium tracking-[-0.015em] leading-[1.22] text-2xl sm:text-3xl lg:text-[2.65rem] max-w-[28ch] text-neutral-950 dark:text-[#f5f0eb]">
+              I&apos;m a developer advocate who builds practical web software, technical education, and grassroots developer communities.
             </p>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Pillar 1: Software Engineering */}
-            <div className="group relative p-8 rounded-2xl border border-neutral-200/80 dark:border-white/10 bg-white dark:bg-neutral-900/60 hover:border-neutral-400 dark:hover:border-white/25 transition-all duration-300 flex flex-col justify-between">
-              <div className="space-y-4">
-                <div className="w-12 h-12 rounded-xl bg-neutral-100 dark:bg-white/10 flex items-center justify-center text-neutral-900 dark:text-white">
-                  <Code2 className="w-6 h-6" />
-                </div>
-                <div className="text-xs font-mono uppercase text-neutral-400">01. Engineering</div>
-                <h3 className="text-2xl font-light text-neutral-900 dark:text-white">
-                  Software Engineering
-                </h3>
-                <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed font-light">
-                  Production web applications, Next.js architectures, peer-to-peer messaging experiments with Waku, and high-performance digital platforms.
-                </p>
-                <div className="flex flex-wrap gap-2 pt-2 text-xs text-neutral-500 font-mono">
-                  <span>TypeScript</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Next.js</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Waku P2P</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Tailwind</span>
-                </div>
-              </div>
-              <div className="pt-8">
-                <Link
-                  href="/studio"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-neutral-900 dark:text-white group-hover:translate-x-1 transition-transform"
-                >
-                  <span>Explore Studio</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
+            <p className="mt-6 max-w-[52ch] text-base sm:text-lg leading-relaxed text-neutral-600 dark:text-[#f5f0eb]/60 font-normal">
+              Over the past four years, I&apos;ve worked across full-stack engineering, edtech, open-source documentation, and community leadership in Nigeria—helping thousands of builders learn modern tools and ship real products.
+            </p>
 
-            {/* Pillar 2: DevRel & Education */}
-            <div className="group relative p-8 rounded-2xl border border-neutral-200/80 dark:border-white/10 bg-white dark:bg-neutral-900/60 hover:border-neutral-400 dark:hover:border-white/25 transition-all duration-300 flex flex-col justify-between">
-              <div className="space-y-4">
-                <div className="w-12 h-12 rounded-xl bg-neutral-100 dark:bg-white/10 flex items-center justify-center text-neutral-900 dark:text-white">
-                  <BookOpen className="w-6 h-6" />
-                </div>
-                <div className="text-xs font-mono uppercase text-neutral-400">02. DevRel</div>
-                <h3 className="text-2xl font-light text-neutral-900 dark:text-white">
-                  DevRel &amp; Advocacy
-                </h3>
-                <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed font-light">
-                  Crafting technical documentation that developers actually finish reading, recording tutorials, and creating clear developer feedback loops.
-                </p>
-                <div className="flex flex-wrap gap-2 pt-2 text-xs text-neutral-500 font-mono">
-                  <span>Tech Docs</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Friction Logs</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Workshops</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Talks</span>
-                </div>
-              </div>
-              <div className="pt-8">
-                <Link
-                  href="/workshops"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-neutral-900 dark:text-white group-hover:translate-x-1 transition-transform"
-                >
-                  <span>Speeches &amp; Workshops</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Pillar 3: Community Leadership */}
-            <div className="group relative p-8 rounded-2xl border border-neutral-200/80 dark:border-white/10 bg-white dark:bg-neutral-900/60 hover:border-neutral-400 dark:hover:border-white/25 transition-all duration-300 flex flex-col justify-between">
-              <div className="space-y-4">
-                <div className="w-12 h-12 rounded-xl bg-neutral-100 dark:bg-white/10 flex items-center justify-center text-neutral-900 dark:text-white">
-                  <Users2 className="w-6 h-6" />
-                </div>
-                <div className="text-xs font-mono uppercase text-neutral-400">03. Community</div>
-                <h3 className="text-2xl font-light text-neutral-900 dark:text-white">
-                  Community Building
-                </h3>
-                <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed font-light">
-                  Organizing premier conferences like Devfest Ilorin, leading university developer clubs, and mentoring hundreds of rising engineers.
-                </p>
-                <div className="flex flex-wrap gap-2 pt-2 text-xs text-neutral-500 font-mono">
-                  <span>GDG On Campus</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Devfest</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Logos Circle</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Mentorship</span>
-                </div>
-              </div>
-              <div className="pt-8">
-                <Link
-                  href="/communities"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-neutral-900 dark:text-white group-hover:translate-x-1 transition-transform"
-                >
-                  <span>View Communities</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
+            <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap lg:gap-x-6 lg:gap-y-2.5 text-xs uppercase tracking-[0.12em] text-neutral-600 dark:text-[#f5f0eb]/60 border-t border-neutral-200/70 dark:border-white/10 lg:border-t-0">
+              <li className="py-3 border-b border-neutral-200/70 dark:border-white/10 lg:py-0 lg:border-b-0">
+                Developer Advocacy
+              </li>
+              <li className="py-3 border-b border-neutral-200/70 dark:border-white/10 lg:py-0 lg:border-b-0 lg:before:content-['·'] lg:before:mr-6 lg:before:text-neutral-300 dark:lg:before:text-[#f5f0eb]/30">
+                Technical Writing
+              </li>
+              <li className="py-3 border-b border-neutral-200/70 dark:border-white/10 lg:py-0 lg:border-b-0 lg:before:content-['·'] lg:before:mr-6 lg:before:text-neutral-300 dark:lg:before:text-[#f5f0eb]/30">
+                Full-Stack Engineering
+              </li>
+              <li className="py-3 border-b border-neutral-200/70 dark:border-white/10 lg:py-0 lg:border-b-0 lg:before:content-['·'] lg:before:mr-6 lg:before:text-neutral-300 dark:lg:before:text-[#f5f0eb]/30">
+                Community Leadership
+              </li>
+              <li className="py-3 border-b border-neutral-200/70 dark:border-white/10 lg:py-0 lg:border-b-0 lg:before:content-['·'] lg:before:mr-6 lg:before:text-neutral-300 dark:lg:before:text-[#f5f0eb]/30">
+                Workshops &amp; Talks
+              </li>
+            </ul>
           </div>
         </div>
       </section>

@@ -13,7 +13,7 @@ const HeroSection = () => {
 
   const handleScrollDown = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    const target = document.getElementById("pillars");
+    const target = document.getElementById("about");
     if (target) {
       target.scrollIntoView({ behavior: "smooth" });
     }
@@ -69,7 +69,7 @@ const HeroSection = () => {
           </p>
 
           <a
-            href="#pillars"
+            href="#about"
             onClick={handleScrollDown}
             className="text-[11px] sm:text-xs uppercase tracking-[0.16em] font-medium text-neutral-500 dark:text-[#f5f0eb]/55 hover:text-neutral-950 dark:hover:text-[#f5f0eb] transition-colors shrink-0 whitespace-nowrap pb-1"
           >

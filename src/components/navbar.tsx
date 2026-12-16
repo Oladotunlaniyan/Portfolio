@@ -49,64 +49,65 @@ export default function Navbar() {
             scrolled ? "h-14 sm:h-16" : "h-16 sm:h-20"
           }`}
         >
-          {/* Zone 1: Brand Wordmark */}
-          <Link
-            href="/"
-            onClick={() => setMobileMenuOpen(false)}
-            className="group flex items-center gap-0.5 whitespace-nowrap shrink-0"
-          >
-            <span className="text-base sm:text-lg font-medium tracking-tight text-neutral-900 dark:text-[#f5f0eb] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5">
-              Laniyan Abdul-Qawi
-            </span>
-            <span
-              aria-hidden="true"
-              className="text-lg font-semibold text-[#e54d1d] dark:text-[#ff5c28] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          {/* Left: Brand Wordmark + Left-aligned Desktop Nav Links */}
+          <div className="flex items-center gap-8">
+            <Link
+              href="/"
+              onClick={() => setMobileMenuOpen(false)}
+              className="group flex items-center gap-0.5 whitespace-nowrap shrink-0"
             >
-              .
-            </span>
-          </Link>
+              <span className="text-base sm:text-lg font-medium tracking-tight text-neutral-900 dark:text-[#f5f0eb] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5">
+                Laniyan Abdul-Qawi
+              </span>
+              <span
+                aria-hidden="true"
+                className="text-lg font-semibold text-[#e54d1d] dark:text-[#ff5c28] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              >
+                .
+              </span>
+            </Link>
 
-          {/* Zone 2: Navigation Links with sliding indicator */}
-          <nav
-            className="hidden lg:flex items-center gap-1 isolate"
-            onMouseLeave={() => setHoveredHref(null)}
-          >
-            {NAV_LINKS.map((link) => {
-              const isActive = isLinkActive(link.href);
-              const showHighlight = hoveredHref ? hoveredHref === link.href : isActive;
+            <nav
+              className="hidden lg:flex items-center gap-1 isolate"
+              onMouseLeave={() => setHoveredHref(null)}
+            >
+              {NAV_LINKS.map((link) => {
+                const isActive = isLinkActive(link.href);
+                const showHighlight = hoveredHref ? hoveredHref === link.href : isActive;
 
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onMouseEnter={() => setHoveredHref(link.href)}
-                  className={`relative px-4 py-2 text-sm font-medium rounded-lg transition-colors duration-300 whitespace-nowrap shrink-0 ${
-                    isActive || hoveredHref === link.href
-                      ? "text-neutral-950 dark:text-[#f5f0eb]"
-                      : "text-neutral-600 dark:text-neutral-400"
-                  }`}
-                >
-                  {showHighlight && (
-                    <motion.span
-                      layoutId="navbar-hover-pill"
-                      transition={{ type: "spring", stiffness: 165, damping: 24, mass: 0.9 }}
-                      className="absolute inset-0 z-0 rounded-lg bg-neutral-200/70 dark:bg-white/10"
-                    />
-                  )}
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onMouseEnter={() => setHoveredHref(link.href)}
+                    className={`relative px-4 py-2 text-sm font-medium rounded-lg transition-colors duration-300 whitespace-nowrap shrink-0 ${
+                      isActive || hoveredHref === link.href
+                        ? "text-neutral-950 dark:text-[#f5f0eb]"
+                        : "text-neutral-600 dark:text-neutral-400"
+                    }`}
+                  >
+                    {showHighlight && (
+                      <motion.span
+                        layoutId="navbar-hover-pill"
+                        transition={{ type: "spring", stiffness: 165, damping: 24, mass: 0.9 }}
+                        className="absolute inset-0 z-0 rounded-lg bg-neutral-200/70 dark:bg-white/10"
+                      />
+                    )}
 
-                  <span className="relative z-10">{link.label}</span>
+                    <span className="relative z-10">{link.label}</span>
 
-                  {isActive && (
-                    <motion.span
-                      layoutId="navbar-active-underline"
-                      transition={{ type: "spring", stiffness: 180, damping: 26, mass: 0.9 }}
-                      className="absolute left-4 right-4 bottom-1 z-10 h-[1.5px] bg-[#e54d1d] dark:bg-[#ff5c28] rounded-full"
-                    />
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
+                    {isActive && (
+                      <motion.span
+                        layoutId="navbar-active-underline"
+                        transition={{ type: "spring", stiffness: 180, damping: 26, mass: 0.9 }}
+                        className="absolute left-4 right-4 bottom-1 z-10 h-[1.5px] bg-[#e54d1d] dark:bg-[#ff5c28] rounded-full"
+                      />
+                    )}
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
 
           {/* Zone 3: CTA & Controls */}
           <div className="flex items-center gap-3 shrink-0">
