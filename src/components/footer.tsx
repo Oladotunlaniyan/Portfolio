@@ -43,6 +43,12 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/engineering/civic-tech" className="hover:text-white transition-colors flex items-center gap-1.5 text-emerald-400">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  <span>Civic Tech</span>
+                </Link>
+              </li>
+              <li>
                 <Link href="/devrel" className="hover:text-white transition-colors">
                   DevRel &amp; Advocacy
                 </Link>

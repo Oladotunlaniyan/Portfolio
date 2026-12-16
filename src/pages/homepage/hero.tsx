@@ -1,202 +1,65 @@
 "use client";
 
-import Link from "next/link";
-import { ArrowRight, ChevronDown, Linkedin, Youtube, Github, Twitter } from "lucide-react";
-import { Particles } from "@/components/ui/shadcn-io/particles";
-import { LiquidButton } from "@/components/ui/shadcn-io/liquid-button";
-import heroImage from '@/assets/hero.jpg';
-import { useTheme } from "next-themes";
-import { AnimatedH1, AnimatedH4, AnimatedP, AnimatedLink, AnimatedButton } from "@/components/animatedText";
+import HeroParticleField from "@/components/hero-particle-field";
 import { PROFILE } from "@/lib/data";
 
 const HeroSection = () => {
-  const { theme, systemTheme } = useTheme();
-  const currentTheme = theme === "system" ? systemTheme : theme;
-  const isDark = currentTheme === "dark";
+  const handleScrollDown = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const target = document.getElementById("pillars");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+  };
 
   return (
-    <section className="relative min-h-[calc(100vh-5rem)] flex flex-col justify-center overflow-hidden transition-colors duration-700 bg-white dark:bg-black text-neutral-900 dark:text-white pt-6 pb-16">
-      {/* Particles background */}
-      <Particles
-        className="absolute inset-0 hidden lg:block"
-        quantity={240}
-        ease={20}
-        staticity={1}
-        color={isDark ? "#ffffff" : "#000000"}
-        size={1.8}
-      />
+    <section
+      id="top"
+      className="relative min-h-[calc(100svh-5rem)] flex flex-col justify-end overflow-hidden bg-[#faf9f6] dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-[#f5f0eb] transition-colors duration-300 pt-24 pb-10 sm:pb-14 lg:pb-16"
+    >
+      {/* Interactive particle field */}
+      <HeroParticleField />
 
-      {/* Main split layout */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 py-8 sm:py-12">
-        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
-          {/* Left / text content */}
-          <div className="w-full lg:w-3/5 space-y-8">
-            <div className="space-y-5">
-              <AnimatedH4 delay={0} className="text-sm sm:text-base font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
-                Hey there 👋 — Developer Advocate &amp; Software Engineer
-              </AnimatedH4>
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6">
+        {/* Eyebrow */}
+        <p className="text-xs uppercase tracking-[0.14em] font-medium text-neutral-500 dark:text-[#f5f0eb]/55 mb-5 sm:mb-7">
+          {PROFILE.tagline}
+          <span className="mx-2 text-neutral-300 dark:text-[#f5f0eb]/25" aria-hidden="true">
+            ·
+          </span>
+          <span>Nigeria</span>
+        </p>
 
-              <AnimatedH1
-                delay={0.15}
-                className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-neutral-900 dark:text-white leading-[1.1]"
-              >
-                I&apos;m <span className="font-medium">{PROFILE.name}</span>
-              </AnimatedH1>
+        {/* Monumental two-line editorial headline */}
+        <h1 className="font-display font-semibold tracking-[-0.025em] leading-[0.95] text-[clamp(3.15rem,9vw,8.25rem)] text-neutral-950 dark:text-[#f5f0eb]">
+          <span className="sr-only">
+            {PROFILE.name} — Building tools people love.
+          </span>
+          <span className="hero-headline block" aria-hidden="true">
+            <span className="block">Building tools</span>
+            <span className="block">
+              people{" "}
+              <em className="italic font-semibold text-[#e54d1d] dark:text-[#ff5c28]">
+                love.
+              </em>
+            </span>
+          </span>
+        </h1>
 
-              <AnimatedP
-                delay={0.25}
-                className={`text-lg sm:text-xl font-light leading-relaxed max-w-2xl ${
-                  isDark ? "text-neutral-300" : "text-neutral-600"
-                }`}
-              >
-                Building exceptional software and bridging code with community. I turn complex architectures into intuitive developer tools, actionable documentation, and hands-on technical education.
-              </AnimatedP>
-            </div>
+        {/* Bottom split row: brief intro left + quiet scroll cue right */}
+        <div className="mt-10 sm:mt-14 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <p className="max-w-[36ch] text-base sm:text-xl leading-relaxed text-neutral-600 dark:text-[#f5f0eb]/60 font-normal">
+            Four years across full-stack engineering, technical writing, and community leadership. Now teaching developers how things work.
+          </p>
 
-            {/* Social links */}
-            <div className="flex flex-wrap gap-5 sm:gap-7 pt-1">
-              <AnimatedLink
-                delay={0.4}
-                href={PROFILE.socials.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`group flex items-center gap-2 transition-colors duration-200 text-sm font-medium ${
-                  isDark ? "text-neutral-400 hover:text-white" : "text-neutral-600 hover:text-neutral-950"
-                }`}
-              >
-                <Github className="w-4 h-4" />
-                <span className="tracking-wide">GitHub</span>
-              </AnimatedLink>
-
-              <AnimatedLink
-                delay={0.45}
-                href={PROFILE.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`group flex items-center gap-2 transition-colors duration-200 text-sm font-medium ${
-                  isDark ? "text-neutral-400 hover:text-white" : "text-neutral-600 hover:text-neutral-950"
-                }`}
-              >
-                <Linkedin className="w-4 h-4" />
-                <span className="tracking-wide">LinkedIn</span>
-              </AnimatedLink>
-
-              <AnimatedLink
-                delay={0.5}
-                href={PROFILE.socials.twitter}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`group flex items-center gap-2 transition-colors duration-200 text-sm font-medium ${
-                  isDark ? "text-neutral-400 hover:text-white" : "text-neutral-600 hover:text-neutral-950"
-                }`}
-              >
-                <Twitter className="w-4 h-4" />
-                <span className="tracking-wide">Twitter</span>
-              </AnimatedLink>
-
-              <AnimatedLink
-                delay={0.55}
-                href={PROFILE.socials.youtube}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`group flex items-center gap-2 transition-colors duration-200 text-sm font-medium ${
-                  isDark ? "text-neutral-400 hover:text-white" : "text-neutral-600 hover:text-neutral-950"
-                }`}
-              >
-                <Youtube className="w-4 h-4" />
-                <span className="tracking-wide">YouTube</span>
-              </AnimatedLink>
-            </div>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 pt-2">
-              <AnimatedButton delay={0.65}>
-                <Link href="/engineering">
-                  <LiquidButton
-                    className={`w-full sm:w-auto flex items-center justify-center gap-2 rounded-xl px-6 py-3 border text-sm font-medium cursor-pointer transition-all duration-300 ${
-                      isDark
-                        ? "border-white/20 hover:border-white/50 text-white"
-                        : "border-neutral-300 hover:border-neutral-700 text-neutral-900"
-                    }`}
-                  >
-                    <span>View Engineering Work</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </LiquidButton>
-                </Link>
-              </AnimatedButton>
-
-              <AnimatedButton delay={0.7}>
-                <Link href="/devrel">
-                  <LiquidButton
-                    className={`w-full sm:w-auto flex items-center justify-center gap-2 rounded-xl px-6 py-3 border text-sm font-medium cursor-pointer transition-all duration-300 ${
-                      isDark
-                        ? "border-white/20 hover:border-white/50 text-white"
-                        : "border-neutral-300 hover:border-neutral-700 text-neutral-900"
-                    }`}
-                  >
-                    <span>DevRel &amp; Advocacy</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </LiquidButton>
-                </Link>
-              </AnimatedButton>
-
-              <AnimatedButton delay={0.75}>
-                <Link href="/contact">
-                  <LiquidButton
-                    className={`w-full sm:w-auto flex items-center justify-center gap-2 rounded-xl px-6 py-3 border text-sm font-medium cursor-pointer transition-all duration-300 ${
-                      isDark
-                        ? "bg-white text-black border-white hover:bg-neutral-200"
-                        : "bg-neutral-900 text-white border-neutral-900 hover:bg-neutral-800"
-                    }`}
-                  >
-                    <span>Get in Touch</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </LiquidButton>
-                </Link>
-              </AnimatedButton>
-            </div>
-          </div>
-
-          {/* Right / Hero Portrait */}
-          <div className="w-full sm:w-80 lg:w-2/5 flex items-center justify-center">
-            <div className="relative w-full max-w-sm aspect-4/5 rounded-3xl overflow-hidden border border-neutral-200 dark:border-white/10 shadow-2xl bg-neutral-100 dark:bg-neutral-900">
-              <img
-                src={heroImage.src}
-                alt="Laniyan Abdul-Qawi — Developer Advocate & Software Engineer"
-                className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                referrerPolicy="no-referrer"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 pointer-events-none" />
-              <div className="absolute bottom-4 left-4 right-4 text-white text-xs font-mono backdrop-blur-xs bg-black/40 px-3 py-1.5 rounded-lg border border-white/15 flex items-center justify-between">
-                <span>Abuja &amp; Ilorin, Nigeria</span>
-                <span className="text-white/70">4+ Years Exp</span>
-              </div>
-            </div>
-          </div>
+          <a
+            href="#pillars"
+            onClick={handleScrollDown}
+            className="text-xs uppercase tracking-[0.14em] font-medium text-neutral-500 dark:text-[#f5f0eb]/55 hover:text-neutral-950 dark:hover:text-[#f5f0eb] transition-colors shrink-0 self-start sm:self-end"
+          >
+            Scroll ↓
+          </a>
         </div>
-
-        {/* Full-width KPI strip below hero split */}
-        <div className="mt-14 pt-8 border-t border-neutral-200/80 dark:border-white/10 grid grid-cols-2 md:grid-cols-4 gap-6 text-left">
-          {PROFILE.metrics.map((metric, i) => (
-            <div key={i} className="space-y-1">
-              <div className="text-2xl sm:text-3xl font-light tracking-tight text-neutral-900 dark:text-white tabular-nums">
-                {metric.value}
-              </div>
-              <div className="text-xs uppercase tracking-wider font-medium text-neutral-500 dark:text-neutral-400">
-                {metric.label}
-              </div>
-              <div className="text-xs text-neutral-400 dark:text-neutral-500">
-                {metric.context}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Scroll indicator */}
-      <div className="hidden md:flex flex-col items-center gap-1.5 mt-4 text-xs font-light text-neutral-400 dark:text-neutral-500 uppercase tracking-widest animate-bounce">
-        <span>Explore Pillars</span>
-        <ChevronDown className="w-4 h-4" />
       </div>
     </section>
   );

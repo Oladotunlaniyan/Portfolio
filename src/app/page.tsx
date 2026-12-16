@@ -14,7 +14,7 @@ export default function Home() {
       <HeroSection />
 
       {/* 2. Core Pillars Gateway */}
-      <section className="py-20 px-6 border-t border-neutral-200/80 dark:border-white/10 bg-neutral-50/50 dark:bg-neutral-950/50 transition-colors">
+      <section id="pillars" className="py-20 px-6 border-t border-neutral-200/80 dark:border-white/10 bg-neutral-50/50 dark:bg-neutral-950/50 transition-colors">
         <div className="max-w-7xl mx-auto space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-3">

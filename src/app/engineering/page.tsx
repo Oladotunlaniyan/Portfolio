@@ -29,6 +29,23 @@ export default function EngineeringPage() {
           <p className="text-lg sm:text-xl text-neutral-600 dark:text-neutral-400 font-light leading-relaxed">
             I design and build resilient, accessible web systems. From peer-to-peer decentralized communications to scalable community portals and enterprise web applications, here is a showcase of my technical work.
           </p>
+
+          {/* Civic Tech Sub-Page Spotlight */}
+          <div className="pt-2">
+            <a
+              href="/engineering/civic-tech"
+              className="inline-flex items-center gap-3 px-4 py-3 rounded-xl border border-emerald-500/30 bg-emerald-50/50 dark:bg-emerald-950/20 hover:border-emerald-500/60 transition-all text-xs sm:text-sm text-neutral-800 dark:text-neutral-200 group"
+            >
+              <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0 animate-pulse"></span>
+              <span className="font-medium text-emerald-900 dark:text-emerald-300">
+                Civic Tech Initiative:
+              </span>
+              <span className="text-neutral-600 dark:text-neutral-400 font-light">
+                Technology for people &amp; public good solutions
+              </span>
+              <ArrowRight className="w-4 h-4 text-emerald-600 dark:text-emerald-400 group-hover:translate-x-1 transition-transform ml-auto" />
+            </a>
+          </div>
         </div>
 
         {/* Technical Principles */}

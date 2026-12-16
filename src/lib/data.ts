@@ -92,7 +92,7 @@ export const PROFILE = {
   fullName: "Laniyan Abdul-Qawi Oladotun",
   handle: "devdotun",
   alias: "DevDotun",
-  tagline: "Developer Advocate & Software Engineer",
+  tagline: "Developer Advocate",
   headline: "I build tools & applications people love, then teach them why.",
   bio: "A software engineer and developer advocate specializing in building exceptional digital experiences with a focus on performance, scalability, and developer education. With over 4 years at the intersection of code and community, I turn complex technical architectures into intuitive developer tools, actionable documentation, and engaging educational experiences.",
   location: "Abuja & Ilorin, Nigeria",

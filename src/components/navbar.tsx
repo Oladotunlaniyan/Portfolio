@@ -9,6 +9,7 @@ import ThemeToggle from "@/components/themetoggle";
 const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/engineering", label: "Engineering" },
+  { href: "/engineering/civic-tech", label: "Civic Tech" },
   { href: "/devrel", label: "DevRel" },
   { href: "/communities", label: "Communities" },
   { href: "/writing", label: "Writing" },
@@ -29,6 +30,12 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const isLinkActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    if (href === "/engineering") return pathname === "/engineering";
+    return pathname.startsWith(href);
+  };
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
@@ -41,23 +48,17 @@ export default function Navbar() {
         {/* Zone 1: Brand Wordmark */}
         <Link
           href="/"
-          className="group flex items-center gap-2 whitespace-nowrap shrink-0"
+          className="group flex items-center whitespace-nowrap shrink-0"
         >
           <span className="text-base sm:text-lg font-medium tracking-tight text-neutral-900 dark:text-white transition-colors">
             Laniyan Abdul-Qawi
-          </span>
-          <span className="hidden sm:inline-block text-xs text-neutral-400 dark:text-neutral-500 font-light">
-            / DevRel &amp; Engineer
           </span>
         </Link>
 
         {/* Zone 2: Navigation Links */}
         <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
           {NAV_LINKS.map((link) => {
-            const isActive =
-              link.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(link.href);
+            const isActive = isLinkActive(link.href);
             return (
               <Link
                 key={link.href}
@@ -106,10 +107,7 @@ export default function Navbar() {
         <div className="lg:hidden fixed inset-x-0 top-16 sm:top-20 bg-white/95 dark:bg-black/95 backdrop-blur-xl border-b border-neutral-200 dark:border-neutral-800 p-6 shadow-xl transition-all">
           <nav className="flex flex-col space-y-1">
             {NAV_LINKS.map((link) => {
-              const isActive =
-                link.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(link.href);
+              const isActive = isLinkActive(link.href);
               return (
                 <Link
                   key={link.href}
