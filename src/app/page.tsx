@@ -56,10 +56,10 @@ export default function Home() {
               </div>
               <div className="pt-8">
                 <Link
-                  href="/engineering"
+                  href="/studio"
                   className="inline-flex items-center gap-2 text-sm font-medium text-neutral-900 dark:text-white group-hover:translate-x-1 transition-transform"
                 >
-                  <span>Explore Projects</span>
+                  <span>Explore Studio</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -90,10 +90,10 @@ export default function Home() {
               </div>
               <div className="pt-8">
                 <Link
-                  href="/devrel"
+                  href="/workshops"
                   className="inline-flex items-center gap-2 text-sm font-medium text-neutral-900 dark:text-white group-hover:translate-x-1 transition-transform"
                 >
-                  <span>DevRel Strategy</span>
+                  <span>Speeches &amp; Workshops</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -149,10 +149,10 @@ export default function Home() {
               </h2>
             </div>
             <Link
-              href="/engineering"
+              href="/studio"
               className="text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white inline-flex items-center gap-1.5"
             >
-              <span>View all 6 projects</span>
+              <span>View all 6 projects in Studio</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

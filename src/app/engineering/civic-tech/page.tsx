@@ -26,11 +26,11 @@ export default function CivicTechPage() {
         {/* Navigation Breadcrumb / Parent link */}
         <div className="flex items-center justify-between">
           <Link
-            href="/engineering"
+            href="/studio"
             className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Software Engineering</span>
+            <span>Back to Studio</span>
           </Link>
 
           <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">

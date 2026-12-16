@@ -38,8 +38,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/engineering" className="hover:text-white transition-colors">
-                  Software Engineering
+                <Link href="/studio" className="hover:text-white transition-colors">
+                  Studio
                 </Link>
               </li>
               <li>
@@ -49,28 +49,28 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/devrel" className="hover:text-white transition-colors">
-                  DevRel &amp; Advocacy
+                <Link href="/workshops" className="hover:text-white transition-colors">
+                  Workshops &amp; Speeches
                 </Link>
               </li>
               <li>
                 <Link href="/communities" className="hover:text-white transition-colors">
-                  Community Leadership
+                  Community
                 </Link>
               </li>
               <li>
                 <Link href="/writing" className="hover:text-white transition-colors">
-                  Writing &amp; Talks
+                  Writing
                 </Link>
               </li>
               <li>
                 <Link href="/about" className="hover:text-white transition-colors">
-                  About &amp; Journey
+                  About
                 </Link>
               </li>
               <li>
                 <Link href="/contact" className="hover:text-white transition-colors">
-                  Contact
+                  Let&apos;s Talk
                 </Link>
               </li>
             </ul>

@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useTheme } from "next-themes";
 
-interface Particle {
+interface WordParticle {
   x: number;
   y: number;
   tx: number;
@@ -14,14 +14,33 @@ interface Particle {
   alpha: number;
   phase: number;
   speed: number;
-  isAccent: boolean;
-  isWordParticle: boolean;
 }
 
-export default function HeroParticleField() {
+interface DustParticle {
+  x: number;
+  y: number;
+  size: number;
+  alpha: number;
+  phase: number;
+  speed: number;
+  isAccent: boolean;
+  driftX: number;
+  driftY: number;
+}
+
+export default function HeroParticleField({
+  onParticlesReady,
+}: {
+  onParticlesReady?: (ready: boolean) => void;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { resolvedTheme } = useTheme();
   const isDarkRef = useRef(true);
+  const onReadyRef = useRef(onParticlesReady);
+
+  useEffect(() => {
+    onReadyRef.current = onParticlesReady;
+  }, [onParticlesReady]);
 
   useEffect(() => {
     isDarkRef.current = resolvedTheme !== "light";
@@ -29,7 +48,10 @@ export default function HeroParticleField() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      onReadyRef.current?.(false);
+      return;
+    }
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -43,7 +65,8 @@ export default function HeroParticleField() {
     let width = 0;
     let height = 0;
     let dpr = 1;
-    let particles: Particle[] = [];
+    let wordParticles: WordParticle[] = [];
+    let dustParticles: DustParticle[] = [];
 
     const pointer = {
       x: -9999,
@@ -51,7 +74,7 @@ export default function HeroParticleField() {
       active: false,
     };
 
-    const sampleAccentWordPoints = (rectWidth: number, rectHeight: number): { x: number; y: number }[] => {
+    const sampleAccentWordPoints = (): { x: number; y: number }[] => {
       const emEl = parent.querySelector(".hero-headline em") as HTMLElement | null;
       if (!emEl) return [];
 
@@ -64,7 +87,7 @@ export default function HeroParticleField() {
       const oCtx = offscreen.getContext("2d");
       if (!oCtx) return [];
 
-      const pad = 16;
+      const pad = 20;
       const w = Math.ceil(emRect.width + pad * 2);
       const h = Math.ceil(emRect.height + pad * 2);
       offscreen.width = w;
@@ -76,22 +99,24 @@ export default function HeroParticleField() {
       oCtx.fillStyle = "#ffffff";
 
       const text = emEl.textContent || "";
-      oCtx.fillText(text, pad, pad * 0.6);
+      oCtx.fillText(text, pad, pad * 0.5);
 
       const imageData = oCtx.getImageData(0, 0, w, h).data;
       const points: { x: number; y: number }[] = [];
-      const step = Math.max(3, Math.round(Math.min(rectWidth, rectHeight) / 180));
+      // Dense sampling so the word itself is legibly rendered out of particles
+      const step = width < 640 ? 2 : 2.5;
 
       const offsetX = emRect.left - parentRect.left - pad;
-      const offsetY = emRect.top - parentRect.top - pad * 0.6;
+      const offsetY = emRect.top - parentRect.top - pad * 0.5;
 
       for (let py = 0; py < h; py += step) {
         for (let px = 0; px < w; px += step) {
-          const alpha = imageData[(py * w + px) * 4 + 3];
-          if (alpha > 110) {
+          const idx = (Math.floor(py) * w + Math.floor(px)) * 4 + 3;
+          const alpha = imageData[idx];
+          if (alpha > 95) {
             points.push({
-              x: offsetX + px,
-              y: offsetY + py,
+              x: offsetX + px + (Math.random() - 0.5) * 0.9,
+              y: offsetY + py + (Math.random() - 0.5) * 0.9,
             });
           }
         }
@@ -112,79 +137,51 @@ export default function HeroParticleField() {
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const wordPoints = sampleAccentWordPoints(width, height);
-      const headlineEl = parent.querySelector(".hero-headline") as HTMLElement | null;
-      const headlineRect = headlineEl ? headlineEl.getBoundingClientRect() : null;
-      const parentRect = parent.getBoundingClientRect();
-
-      const guardBox = headlineRect
-        ? {
-            left: headlineRect.left - parentRect.left - 24,
-            top: headlineRect.top - parentRect.top - 24,
-            right: headlineRect.right - parentRect.left + 24,
-            bottom: headlineRect.bottom - parentRect.top + 24,
-          }
-        : null;
-
-      const nextParticles: Particle[] = [];
-
-      // 1. Word silhouette particles clustering over the accent <em> word
-      const maxWordParticles = Math.min(wordPoints.length, 900);
+      // 1. Dense particle silhouette for the italicized accent word
+      const wordPoints = sampleAccentWordPoints();
+      const maxWordParticles = width < 640 ? 1800 : 2600;
       const stride = wordPoints.length > maxWordParticles ? wordPoints.length / maxWordParticles : 1;
+      const nextWord: WordParticle[] = [];
 
-      for (let i = 0; i < maxWordParticles; i++) {
+      const count = Math.min(wordPoints.length, maxWordParticles);
+      for (let i = 0; i < count; i++) {
         const pt = wordPoints[Math.floor(i * stride)];
-        nextParticles.push({
-          x: pt.x + (Math.random() - 0.5) * 48,
-          y: pt.y + (Math.random() - 0.5) * 48,
+        nextWord.push({
+          x: pt.x + (Math.random() - 0.5) * 18,
+          y: pt.y + (Math.random() - 0.5) * 18,
           tx: pt.x,
           ty: pt.y,
           vx: 0,
           vy: 0,
-          size: Math.random() < 0.7 ? 1.35 : 2.0,
-          alpha: 0.45 + Math.random() * 0.5,
+          size: width < 640 ? 1.15 + Math.random() * 0.65 : 1.3 + Math.random() * 0.85,
+          alpha: 0.72 + Math.random() * 0.28,
           phase: Math.random() * Math.PI * 2,
-          speed: 0.008 + Math.random() * 0.015,
-          isAccent: true,
-          isWordParticle: true,
+          speed: 0.012 + Math.random() * 0.018,
         });
       }
+      wordParticles = nextWord;
 
-      // 2. Ambient spatial particles in the open canvas above/around the headline
-      const ambientCount = width < 768 ? 90 : 180;
-      for (let i = 0; i < ambientCount; i++) {
-        const ax = Math.random() * width;
-        let ay = Math.random() * height * 0.78;
+      // 2. Fine cosmic-dust field across the entire hero canvas (matching mobile screenshot)
+      const area = width * height;
+      const dustCount = Math.min(2200, Math.max(850, Math.floor(area / 420)));
+      const nextDust: DustParticle[] = [];
 
-        // Avoid cluttering directly behind the primary headline copy
-        if (
-          guardBox &&
-          ax > guardBox.left &&
-          ax < guardBox.right &&
-          ay > guardBox.top &&
-          ay < guardBox.bottom
-        ) {
-          ay = Math.random() * Math.max(40, guardBox.top);
-        }
-
-        const isAccent = Math.random() < 0.16;
-        nextParticles.push({
-          x: ax,
-          y: ay,
-          tx: ax,
-          ty: ay,
-          vx: 0,
-          vy: 0,
-          size: isAccent ? 1.5 : 1.15,
-          alpha: isAccent ? 0.35 + Math.random() * 0.35 : 0.12 + Math.random() * 0.25,
+      for (let i = 0; i < dustCount; i++) {
+        const isAccent = Math.random() < 0.22;
+        nextDust.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          size: Math.random() < 0.8 ? 0.85 : 1.35,
+          alpha: isAccent ? 0.14 + Math.random() * 0.22 : 0.08 + Math.random() * 0.22,
           phase: Math.random() * Math.PI * 2,
-          speed: 0.004 + Math.random() * 0.008,
+          speed: 0.005 + Math.random() * 0.01,
           isAccent,
-          isWordParticle: false,
+          driftX: (Math.random() - 0.5) * 0.12,
+          driftY: (Math.random() - 0.5) * 0.12,
         });
       }
-
-      particles = nextParticles;
+      dustParticles = nextDust;
+      onReadyRef.current?.(nextWord.length > 50);
     };
 
     const onPointerMove = (e: PointerEvent) => {
@@ -204,7 +201,6 @@ export default function HeroParticleField() {
       resizeTimer = setTimeout(initParticles, 150);
     };
 
-    // Wait for fonts to finish loading so <em> bounding box matches Archivo metrics
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
         initParticles();
@@ -217,47 +213,59 @@ export default function HeroParticleField() {
     parent.addEventListener("pointerleave", onPointerLeave, { passive: true });
     window.addEventListener("resize", onResize, { passive: true });
 
-    let time = 0;
+    let tick = 0;
     const render = () => {
-      time += 1;
+      tick += 1;
       ctx.clearRect(0, 0, width, height);
 
       const dark = isDarkRef.current;
       const inkRgb = dark ? "245, 240, 235" : "23, 23, 23";
       const accentRgb = dark ? "255, 92, 40" : "229, 77, 29";
-      const interactRadius = 110;
 
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
+      // Draw ambient fine grain dust
+      for (let i = 0; i < dustParticles.length; i++) {
+        const d = dustParticles[i];
+        d.x += d.driftX;
+        d.y += d.driftY;
+        if (d.x < 0) d.x += width;
+        if (d.x > width) d.x -= width;
+        if (d.y < 0) d.y += height;
+        if (d.y > height) d.y -= height;
+
+        const pulse = 0.72 + 0.28 * Math.sin(tick * d.speed + d.phase);
+        ctx.fillStyle = `rgba(${d.isAccent ? accentRgb : inkRgb}, ${(d.alpha * pulse).toFixed(3)})`;
+        ctx.fillRect(d.x, d.y, d.size, d.size);
+      }
+
+      // Draw dense word particles forming the italic accent word
+      const interactRadius = 90;
+      for (let i = 0; i < wordParticles.length; i++) {
+        const p = wordParticles[i];
         p.phase += p.speed;
 
-        const driftX = Math.cos(p.phase) * (p.isWordParticle ? 2.2 : 14);
-        const driftY = Math.sin(p.phase * 0.85) * (p.isWordParticle ? 2.2 : 10);
-
-        const homeX = p.tx + driftX;
-        const homeY = p.ty + driftY;
+        const homeX = p.tx + Math.cos(p.phase) * 0.75;
+        const homeY = p.ty + Math.sin(p.phase * 0.9) * 0.75;
 
         if (pointer.active) {
           const dx = p.x - pointer.x;
           const dy = p.y - pointer.y;
           const dist = Math.hypot(dx, dy);
           if (dist < interactRadius && dist > 0.1) {
-            const force = ((interactRadius - dist) / interactRadius) * (p.isWordParticle ? 4.5 : 2.2);
+            const force = ((interactRadius - dist) / interactRadius) * 4.2;
             p.vx += (dx / dist) * force;
             p.vy += (dy / dist) * force;
           }
         }
 
-        const spring = p.isWordParticle ? 0.085 : 0.03;
-        p.vx += (homeX - p.x) * spring;
-        p.vy += (homeY - p.y) * spring;
-        p.vx *= 0.84;
-        p.vy *= 0.84;
+        p.vx += (homeX - p.x) * 0.11;
+        p.vy += (homeY - p.y) * 0.11;
+        p.vx *= 0.82;
+        p.vy *= 0.82;
         p.x += p.vx;
         p.y += p.vy;
 
-        const flicker = 0.8 + 0.2 * Math.sin(time * 0.03 + p.phase);
-        ctx.fillStyle = `rgba(${p.isAccent ? accentRgb : inkRgb}, ${(p.alpha * flicker).toFixed(3)})`;
+        const flicker = 0.85 + 0.15 * Math.sin(tick * 0.04 + p.phase);
+        ctx.fillStyle = `rgba(${accentRgb}, ${(p.alpha * flicker).toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fill();
