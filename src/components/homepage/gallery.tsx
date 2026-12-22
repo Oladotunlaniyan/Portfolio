@@ -41,7 +41,7 @@ export default function WritingTalksSection() {
       metaLeft: TALKS[0].venue,
       metaRight: TALKS[0].year,
       image: TALKS[0].image,
-      link: "/communities#talks",
+      link: "/communities#workshops",
     },
     {
       type: "livestream",
@@ -73,7 +73,7 @@ export default function WritingTalksSection() {
       metaLeft: TALKS[1].venue,
       metaRight: TALKS[1].year,
       image: TALKS[1].image,
-      link: "/communities#talks",
+      link: "/communities#workshops",
     },
     ...latestDevto.map((a) => ({
       type: "article" as const,
@@ -97,7 +97,7 @@ export default function WritingTalksSection() {
       metaLeft: TALKS[2].venue,
       metaRight: TALKS[2].year,
       image: TALKS[2].image,
-      link: "/communities#talks",
+      link: "/communities#workshops",
     },
   ];
 

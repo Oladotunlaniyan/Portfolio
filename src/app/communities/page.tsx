@@ -17,8 +17,8 @@ import {
   COMMUNITY_ACHIEVEMENTS,
   LIVESTREAMS,
   PROFILE,
-  TALKS,
 } from "@/lib/data";
+import CommunityWorkshops from "@/components/community-workshops";
 
 export default function CommunitiesPage() {
   return (
@@ -29,13 +29,13 @@ export default function CommunitiesPage() {
           <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400">
             <span>Community</span>
             <span aria-hidden="true">·</span>
-            <span>Talks, Writing &amp; Achievements</span>
+            <span>Workshops, Talks, Writing &amp; Achievements</span>
           </div>
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-medium tracking-[-0.03em] text-neutral-950 dark:text-[#f5f0eb]">
-            Community, Writing &amp; Talks
+            Community, Workshops &amp; Writing
           </h1>
           <p className="text-lg sm:text-xl text-neutral-600 dark:text-[#f5f0eb]/65 leading-relaxed">
-            Everything I share publicly lives here—communities I steward and support, speaking engagements, published technical writing, and milestones along the way.
+            Everything I share publicly lives here—communities I steward and support, hands-on workshops and speaking engagements, livestreams, published technical writing, and milestones along the way.
           </p>
 
           <nav
@@ -48,8 +48,8 @@ export default function CommunitiesPage() {
             <a href="#achievements" className="hover:text-[#e54d1d] dark:hover:text-[#ff5c28] transition-colors">
               Achievements
             </a>
-            <a href="#talks" className="hover:text-[#e54d1d] dark:hover:text-[#ff5c28] transition-colors">
-              Talks
+            <a href="#workshops" className="hover:text-[#e54d1d] dark:hover:text-[#ff5c28] transition-colors">
+              Workshops &amp; Talks
             </a>
             <a href="#livestreams" className="hover:text-[#e54d1d] dark:hover:text-[#ff5c28] transition-colors">
               Livestreams ({LIVESTREAMS.length})
@@ -219,71 +219,31 @@ export default function CommunitiesPage() {
           </ul>
         </section>
 
-        {/* 3. Talks & Speaking */}
+        {/* 3. Workshops, Keynotes & Speaking */}
         <section
-          id="talks"
+          id="workshops"
           className="scroll-mt-24 pt-16 border-t border-neutral-200/80 dark:border-white/10 space-y-10"
         >
+          <span id="talks" className="scroll-mt-24 sr-only" aria-hidden="true" />
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2">
               <span className="text-xs uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400">
-                Speaking &amp; Workshops
+                Speaking &amp; Hands-on Sessions · 40+ Events
               </span>
               <h2 className="font-display text-3xl sm:text-4xl font-medium tracking-[-0.025em] text-neutral-950 dark:text-white">
-                Selected Talks
+                Workshops &amp; Talks
               </h2>
             </div>
             <Link
-              href="/workshops"
+              href="/gallery"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-600 dark:text-[#f5f0eb]/70 hover:text-[#e54d1d] dark:hover:text-[#ff5c28] transition-colors"
             >
-              <span>All workshops</span>
+              <span>View Gallery</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {TALKS.map((talk) => (
-              <a
-                key={talk.id}
-                href={talk.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col rounded-2xl border border-neutral-200 dark:border-white/10 overflow-hidden bg-white dark:bg-neutral-900/50 hover:border-neutral-400 dark:hover:border-white/25 transition-colors"
-              >
-                <div className="relative aspect-[16/9] overflow-hidden bg-neutral-100 dark:bg-neutral-800">
-                  <img
-                    src={talk.image}
-                    alt={talk.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    referrerPolicy="no-referrer"
-                  />
-                </div>
-                <div className="p-6 space-y-2.5 flex-1 flex flex-col justify-between">
-                  <div className="space-y-2">
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400 tabular-nums">
-                      <span className="text-[#e54d1d] dark:text-[#ff5c28] font-medium">
-                        {talk.type}
-                      </span>
-                      <span aria-hidden="true">·</span>
-                      <span>{talk.year}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{talk.audience}</span>
-                    </div>
-                    <h3 className="font-display text-xl font-medium text-neutral-950 dark:text-[#f5f0eb] group-hover:text-[#e54d1d] dark:group-hover:text-[#ff5c28] transition-colors">
-                      {talk.title}
-                    </h3>
-                    <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                      {talk.description}
-                    </p>
-                  </div>
-                  <p className="pt-3 text-xs text-neutral-500 dark:text-neutral-500">
-                    {talk.venue} · {talk.location}
-                  </p>
-                </div>
-              </a>
-            ))}
-          </div>
+          <CommunityWorkshops />
         </section>
 
         {/* 4. YouTube Livestreams & Channels */}
