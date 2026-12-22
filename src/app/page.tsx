@@ -1,13 +1,17 @@
 import Link from "next/link";
-import { ArrowRight, ExternalLink, Sparkles } from "lucide-react";
+import { ArrowRight, ExternalLink, Github, Sparkles } from "lucide-react";
 import HeroSection from "@/components/homepage/hero";
 import WritingTalksSection from "@/components/homepage/gallery";
 import Newsletter from "@/components/homepage/newsletter";
-import { PROJECTS } from "@/lib/data";
+import { HOME_FEATURED_PROJECTS, STUDIO_PROJECTS } from "@/lib/studio-data";
+
+const SECTION_LABELS = {
+  "civic-tech": "Civic Tech",
+  commercial: "Commercial",
+  "open-source": "Open Source",
+} as const;
 
 export default function Home() {
-  const featuredProjects = PROJECTS.filter((p) => p.featured).slice(0, 3);
-
   return (
     <>
       {/* 1. Hero */}
@@ -58,76 +62,107 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. Featured Projects Spotlight */}
-      <section className="py-20 px-6 bg-white dark:bg-black transition-colors">
+      {/* 3. Featured Projects Spotlight (Curated Outpost Work) */}
+      <section className="py-20 sm:py-24 px-6 border-t border-neutral-200/80 dark:border-white/10 bg-white dark:bg-black transition-colors">
         <div className="max-w-7xl mx-auto space-y-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2">
-              <span className="text-xs uppercase tracking-widest font-mono text-neutral-500 dark:text-neutral-400">
-                Selected Work
+              <span className="text-xs uppercase tracking-[0.14em] font-medium text-neutral-500 dark:text-[#f5f0eb]/50">
+                Selected Work · Outpost
               </span>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-light tracking-tight text-neutral-900 dark:text-white">
+              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-neutral-950 dark:text-[#f5f0eb]">
                 Featured Engineering
               </h2>
             </div>
             <Link
               href="/studio"
-              className="text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white inline-flex items-center gap-1.5"
+              className="text-sm font-medium text-neutral-600 dark:text-[#f5f0eb]/70 hover:text-[#e54d1d] dark:hover:text-[#ff5c28] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 tabular-nums"
             >
-              <span>View all 6 projects in Studio</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>View all {STUDIO_PROJECTS.length} projects in Outpost</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {featuredProjects.map((project) => (
-              <div
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
+            {HOME_FEATURED_PROJECTS.map((project) => (
+              <article
                 key={project.id}
-                className="group flex flex-col rounded-2xl border border-neutral-200 dark:border-white/10 overflow-hidden bg-white dark:bg-neutral-900/60 hover:shadow-xl dark:hover:border-white/25 transition-all duration-300"
+                className="group flex flex-col justify-between"
               >
-                <div className="relative aspect-video overflow-hidden bg-neutral-100 dark:bg-neutral-800">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute top-3 left-3 bg-black/60 backdrop-blur-xs text-white text-[11px] font-mono px-2.5 py-1 rounded-md border border-white/15">
-                    {project.category}
-                  </div>
-                </div>
+                <div className="space-y-4">
+                  <Link
+                    href="/studio#work"
+                    className="block relative aspect-[16/10] w-full rounded-[14px] overflow-hidden border border-neutral-200/80 dark:border-white/10 bg-neutral-100 dark:bg-neutral-900"
+                  >
+                    <img
+                      src={project.image}
+                      alt={`${project.title} live application preview`}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                      referrerPolicy="no-referrer"
+                    />
+                  </Link>
 
-                <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                  <div className="space-y-2">
-                    <h3 className="text-xl font-medium text-neutral-900 dark:text-white group-hover:text-neutral-600 dark:group-hover:text-neutral-300 transition-colors">
-                      {project.title}
+                  <div className="space-y-1.5">
+                    <div className="flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400 tabular-nums">
+                      <span className="text-[#e54d1d] dark:text-[#ff5c28] font-medium shrink-0">
+                        {SECTION_LABELS[project.section]}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span className="truncate">
+                        {project.domainLabel ?? project.year}
+                        {project.collaborative ? " · Team" : ""}
+                      </span>
+                    </div>
+
+                    <h3 className="font-display text-xl font-medium tracking-tight text-neutral-950 dark:text-[#f5f0eb] group-hover:text-[#e54d1d] dark:group-hover:text-[#ff5c28] transition-colors">
+                      <Link href="/studio#work">{project.title}</Link>
                     </h3>
-                    <p className="text-sm text-neutral-600 dark:text-neutral-400 line-clamp-3 font-light leading-relaxed">
+
+                    <p className="text-sm text-neutral-600 dark:text-[#f5f0eb]/65 line-clamp-2 leading-relaxed">
                       {project.description}
                     </p>
                   </div>
+                </div>
 
-                  <div className="pt-4 border-t border-neutral-100 dark:border-white/10 flex items-center justify-between text-xs">
-                    <div className="flex flex-wrap items-center gap-1.5 text-neutral-500 font-mono">
-                      {project.technologies.slice(0, 3).map((tech, i) => (
-                        <span key={tech}>
-                          {tech}
-                          {i < 2 ? " ·" : ""}
-                        </span>
-                      ))}
-                    </div>
+                <div className="pt-4 mt-4 border-t border-neutral-200/70 dark:border-white/10 flex items-center justify-between text-xs">
+                  {project.githubUrl ? (
                     <a
-                      href={project.link}
+                      href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-neutral-900 dark:text-white font-medium hover:underline"
+                      className="inline-flex items-center gap-1.5 text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors"
                     >
-                      <span>Explore</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
+                      <Github className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Source</span>
                     </a>
-                  </div>
+                  ) : (
+                    <span className="text-neutral-500 dark:text-neutral-500">
+                      {project.year}
+                    </span>
+                  )}
+
+                  {project.liveUrl ? (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-medium text-neutral-950 dark:text-[#f5f0eb] hover:text-[#e54d1d] dark:hover:text-[#ff5c28] transition-colors"
+                    >
+                      <span>Visit site</span>
+                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <Link
+                      href="/studio#work"
+                      className="inline-flex items-center gap-1 font-medium text-neutral-950 dark:text-[#f5f0eb] hover:text-[#e54d1d] dark:hover:text-[#ff5c28] transition-colors"
+                    >
+                      <span>View in Outpost</span>
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </Link>
+                  )}
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>
