@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Copy, Check, Github, Linkedin, Twitter, Youtube, Send, MapPin, Clock, ArrowUpRight } from "lucide-react";
+import { Mail, Copy, Check, Github, Linkedin, Twitter, Youtube, Instagram, Send, MapPin, Clock, ArrowUpRight } from "lucide-react";
 import { PROFILE } from "@/lib/data";
 
 const ENQUIRY_TYPES = [
@@ -180,6 +180,19 @@ export default function ContactPage() {
                 </a>
 
                 <a
+                  href={PROFILE.socials.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-4 rounded-xl border border-neutral-200 dark:border-white/10 hover:border-neutral-400 dark:hover:border-white/25 bg-white dark:bg-neutral-900/30 transition-all group flex items-center justify-between"
+                >
+                  <span className="flex items-center gap-2.5 text-xs font-medium text-neutral-900 dark:text-white">
+                    <Instagram className="w-4 h-4" />
+                    <span>Instagram</span>
+                  </span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-neutral-900 dark:group-hover:text-white transition-colors" />
+                </a>
+
+                <a
                   href={PROFILE.socials.hashnode}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -196,7 +209,7 @@ export default function ContactPage() {
                   href={PROFILE.socials.substack}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl border border-neutral-200 dark:border-white/10 hover:border-neutral-400 dark:hover:border-white/25 bg-white dark:bg-neutral-900/30 transition-all group flex items-center justify-between col-span-2 sm:col-span-1"
+                  className="p-4 rounded-xl border border-neutral-200 dark:border-white/10 hover:border-neutral-400 dark:hover:border-white/25 bg-white dark:bg-neutral-900/30 transition-all group flex items-center justify-between col-span-2"
                 >
                   <span className="flex items-center gap-2.5 text-xs font-medium text-neutral-900 dark:text-white">
                     <span className="w-4 h-4 rounded-full bg-orange-500 text-[10px] font-bold text-white flex items-center justify-center">S</span>

@@ -40,10 +40,21 @@ export interface Talk {
   description: string;
 }
 
+export interface Livestream {
+  id: string;
+  title: string;
+  channel: string;
+  channelUrl: string;
+  format: 'Livestream' | 'Live Workshop';
+  thumbnail: string;
+  link: string;
+  description: string;
+}
+
 export interface Article {
   id: string;
   title: string;
-  platform: 'Hashnode' | 'Dev.to' | 'Substack' | 'Medium';
+  platform: 'Tribune Online' | 'Hashnode' | 'Dev.to' | 'Substack' | 'Medium';
   date: string;
   reads: string;
   image: string;
@@ -108,7 +119,8 @@ export const PROFILE = {
     github: "https://github.com/oladotunlaniyan",
     linkedin: "https://www.linkedin.com/in/abdul-qawi-laniyan/",
     twitter: "https://x.com/devdotun",
-    youtube: "https://youtube.com/@laniyanabdulqawi",
+    youtube: "https://www.youtube.com/@laniyanabdulqawi",
+    instagram: "https://www.instagram.com/dotun.io/",
     substack: "https://laniyanabdulqawi.substack.com",
     hashnode: "https://devdotun.hashnode.dev",
     devto: "https://dev.to/laniyanabdulqawi",
@@ -378,39 +390,315 @@ export const TALKS: Talk[] = [
   }
 ];
 
+export const LIVESTREAMS: Livestream[] = [
+  {
+    id: "logos-circles-stewarding",
+    title: "Logos Circles: Stewarding and Activism",
+    channel: "Logos",
+    channelUrl: "https://www.youtube.com/@Logos_network",
+    format: "Livestream",
+    thumbnail: "https://i.ytimg.com/vi/In2_gYWUQvM/maxresdefault.jpg",
+    link: "https://www.youtube.com/live/In2_gYWUQvM",
+    description: "Live conversation on decentralized community initiatives, grassroots stewarding, and local civic problem-solving through Logos Circles in Nigeria."
+  },
+  {
+    id: "vibecoding-waku-101-session-1",
+    title: "Vibecoding with the Logos tech stack : Waku 101",
+    channel: "Logos",
+    channelUrl: "https://www.youtube.com/@Logos_network",
+    format: "Live Workshop",
+    thumbnail: "https://i.ytimg.com/vi/gbzSZvzXVIs/maxresdefault.jpg",
+    link: "https://www.youtube.com/live/gbzSZvzXVIs",
+    description: "Hands-on live session exploring AI-assisted development and building decentralized, privacy-preserving messaging apps with the Logos tech stack and Waku."
+  },
+  {
+    id: "vibecoding-waku-101-session-2",
+    title: "Vibecoding with the Logos Technology Stack - Waku 101",
+    channel: "Logos",
+    channelUrl: "https://www.youtube.com/@Logos_network",
+    format: "Live Workshop",
+    thumbnail: "https://i.ytimg.com/vi/34ABO8yXjl0/maxresdefault.jpg",
+    link: "https://www.youtube.com/live/34ABO8yXjl0",
+    description: "Live technical walkthrough covering rapid prototyping of peer-to-peer applications on Waku using modern AI-assisted coding workflows."
+  }
+];
+
+export interface CommunityAchievement {
+  id: string;
+  year: string;
+  title: string;
+  organization: string;
+  detail: string;
+  link?: string;
+  linkLabel?: string;
+}
+
+export const COMMUNITY_ACHIEVEMENTS: CommunityAchievement[] = [
+  {
+    id: "tribune-nacoss",
+    year: "2025",
+    title: "Featured in Nigerian Tribune — NACOSS TechFest",
+    organization: "Nigerian Tribune / NACOSS UNILORIN",
+    detail: "Press coverage spotlighting University of Ilorin computing students exploring emerging tech careers beyond software engineering under the theme \"The Other Side of Tech.\"",
+    link: "https://tribuneonlineng.com/nigerian-computer-science-students-explore-emerging-careers-beyond-software-engineering/",
+    linkLabel: "Read article"
+  },
+  {
+    id: "hult-prize-director",
+    year: "2025",
+    title: "Campus Director, Hult Prize OnCampus",
+    organization: "Hult Prize · University of Ilorin",
+    detail: "Served as Campus Director at the University of Ilorin, driving student social-entrepreneurship initiatives and hosting 500+ innovators at the main auditorium.",
+    link: "https://www.linkedin.com/in/abdul-qawi-laniyan/",
+    linkLabel: "View on LinkedIn"
+  },
+  {
+    id: "devfest-ilorin-impact",
+    year: "2025",
+    title: "Frontend Engineering for 1,000+ Conference Attendees",
+    organization: "DevFest Ilorin",
+    detail: "Shipped the official frontend experience for Ilorin's largest annual developer conference with zero downtime across ticket releases and live programming.",
+    link: "https://devfestilorin.com/",
+    linkLabel: "Visit devfestilorin.com"
+  },
+  {
+    id: "gdgoc-mentorship",
+    year: "2024–2025",
+    title: "800+ Students Mentored & Resource Hub Built",
+    organization: "GDG On Campus Unilorin",
+    detail: "Organized hands-on study jams and built the GDGOC Resource Hub to onboard aspiring student developers across web, cloud, and open source.",
+    link: "https://www.linkedin.com/in/abdul-qawi-laniyan/",
+    linkLabel: "View on LinkedIn"
+  },
+  {
+    id: "logos-steward",
+    year: "2025–Present",
+    title: "Steward — Technical Education & Ecosystem Development",
+    organization: "Logos Circle Ilorin",
+    detail: "Combined hands-on technical education with local community and ecosystem development around decentralized, privacy-preserving technology.",
+    link: "https://logos-ilorin-circle.vercel.app/",
+    linkLabel: "Visit chapter site"
+  },
+  {
+    id: "weekendsofai-lead",
+    year: "Oct–Dec 2026",
+    title: "Programme Lead — Practical AI Build Series",
+    organization: "Weekends of AI",
+    detail: "Led weekend cohort programming helping participants ship practical AI workflows, websites, automations, and agents.",
+    link: "https://weekendsofai.com/",
+    linkLabel: "Visit weekendsofai.com"
+  }
+];
+
 export const ARTICLES: Article[] = [
   {
-    id: "shazam-clone",
-    title: "I Tried Cloning Shazam with React and Node.js: Here's What I Learned",
+    id: "hashnode-how-qr-codes-work",
+    title: "How QR Codes Actually Work",
     platform: "Hashnode",
+    date: "Mar 2026",
+    reads: "Hashnode",
+    image: "https://cdn.hashnode.com/uploads/covers/640ce802ff39bb474bd58d34/ed2177ce-6803-4a51-a99c-b41f2f89fa98.png",
+    link: "https://devdotun.hashnode.dev/how-qr-codes-actually-work",
+    summary: "QR codes are more than patterns. Here is how they encode data, detect orientation, and recover missing information.",
+    tags: ["Engineering", "Development", "QR Code"]
+  },
+  {
+    id: "devto-wallets-auth-layer",
+    title: "Wallets Are the New Auth Layer",
+    platform: "Dev.to",
+    date: "Jan 2026",
+    reads: "2 min read",
+    image: "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Ff8ncox1i3p3mov14ebw9.png",
+    link: "https://dev.to/laniyanabdulqawi/wallets-are-the-new-auth-layer-2pg5",
+    summary: "If you have implemented authentication in Web2, Web3 wallets should not feel strange. They solve the same core problem differently.",
+    tags: ["WebDev", "Web3", "Auth"]
+  },
+  {
+    id: "hashnode-internship-directory",
+    title: "How I Built an Internship Directory Using React Router and Google Sheets as a Database",
+    platform: "Hashnode",
+    date: "Dec 2025",
+    reads: "Hashnode",
+    image: "https://cdn.hashnode.com/res/hashnode/image/upload/v1765903399461/c5c8e72b-2b42-4656-af21-e6cb7f63412d.png",
+    link: "https://devdotun.hashnode.dev/how-i-built-an-internship-directory-using-react-router-and-google-sheets-as-a-database",
+    summary: "I built an internship directory in React using Google Sheets instead of a backend. Here's how it works and what I learned.",
+    tags: ["React", "Google Sheets", "Databases"]
+  },
+  {
+    id: "devto-whisper-board",
+    title: "Whisper Board: Building a Private, Decentralized Messaging Experience with Waku",
+    platform: "Dev.to",
+    date: "Nov 2025",
+    reads: "4 min read",
+    image: "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fnajfgb0haq385xmsfo0q.png",
+    link: "https://dev.to/laniyanabdulqawi/whisper-board-building-a-private-decentralized-messaging-experience-with-waku-2o79",
+    summary: "Decentralized messaging is the future of censorship-resistant, privacy-first communication. Here's how Whisper Board works on Waku.",
+    tags: ["Web3", "Waku", "Privacy"]
+  },
+  {
+    id: "devto-realfi",
+    title: "RealFi is the financial revolution we need",
+    platform: "Dev.to",
+    date: "Oct 2025",
+    reads: "3 min read",
+    image: "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fp6j3017snktlswk601pz.png",
+    link: "https://dev.to/laniyanabdulqawi/realfi-is-the-financial-revolution-we-need-4ad6",
+    summary: "Communities are living ecosystems, and at the core of every thriving ecosystem is finance built for real-world participation.",
+    tags: ["Web3", "RealFi", "Funding the Commons"]
+  },
+  {
+    id: "tribune-emerging-careers",
+    title: "Nigerian computer science students explore emerging careers beyond software engineering",
+    platform: "Tribune Online",
     date: "2025",
-    reads: "100+ reads",
+    reads: "Press Feature",
+    image: gallery3.src,
+    link: "https://tribuneonlineng.com/nigerian-computer-science-students-explore-emerging-careers-beyond-software-engineering/",
+    summary: "Coverage of NACOSS TechFest at the University of Ilorin (\"The Other Side of Tech\"), highlighting AI, cybersecurity, XR, and DevRel pathways.",
+    tags: ["Press", "NACOSS TechFest", "Community"]
+  },
+  {
+    id: "devto-why-whisper-failed",
+    title: "Why Whisper Failed and How Waku is Building the Future of Web3 Communication",
+    platform: "Dev.to",
+    date: "Sep 2025",
+    reads: "4 min read",
+    image: "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fijzh2kn60t2zna198lkp.png",
+    link: "https://dev.to/laniyanabdulqawi/why-whisper-failed-and-how-waku-is-building-the-future-of-web3-communication-52g0",
+    summary: "Blockchain technology doesn't inherently guarantee privacy. An exploration of Whisper's limits and Waku's scalable protocol design.",
+    tags: ["Web3", "Open Source", "Waku"]
+  },
+  {
+    id: "devto-codex-healthcare",
+    title: "How Codex Storage Could Redefine Healthcare Data Security and Privacy",
+    platform: "Dev.to",
+    date: "Aug 2025",
+    reads: "5 min read",
+    image: "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fpnzz4q1h760v9abdhjqa.png",
+    link: "https://dev.to/laniyanabdulqawi/how-codex-storage-could-redefine-healthcare-data-security-and-privacy-5g8d",
+    summary: "Healthcare systems struggle with storing sensitive patient data safely. How decentralized Codex storage approaches durability and privacy.",
+    tags: ["Data Privacy", "Healthcare", "Web3"]
+  },
+  {
+    id: "hashnode-shazam-clone",
+    title: "I Tried Cloning Shazam with React and Node.js — Here's What I Learned",
+    platform: "Hashnode",
+    date: "Jun 2025",
+    reads: "Hashnode",
     image: gallery4.src,
     link: "https://devdotun.hashnode.dev/i-tried-cloning-shazam-with-react-and-nodejs-heres-what-i-learned",
-    summary: "A technical breakdown exploring audio fingerprinting, web audio APIs, Node.js audio processing streams, and the challenges of client-side acoustics.",
-    tags: ["React", "Node.js", "Web Audio API", "Architecture"]
+    summary: "How I built a simplified Shazam clone using React, Node.js, and the Shazam API—covering browser audio processing and backend challenges.",
+    tags: ["React", "Node.js", "Web Development"]
   },
   {
-    id: "waku-whisper-board",
-    title: "Whisper Board: Building a Private, Decentralized Messaging Experience with Waku and React",
-    platform: "Dev.to",
-    date: "2025",
-    reads: "50+ reads",
-    image: gallery7.src,
-    link: "https://dev.to/laniyanabdulqawi/whisper-board-building-a-private-decentralized-messaging-experience-with-waku-2o79",
-    summary: "How to engineer peer-to-peer ephemeral messaging without centralized servers, detailing Waku light node integration in Next.js browser environments.",
-    tags: ["Web3", "Waku", "React", "Decentralized"]
-  },
-  {
-    id: "internship-directory",
-    title: "Building an Internship Directory Using React Router and Google Sheets as a Database",
+    id: "hashnode-ai-2025",
+    title: "AI in 2025: What Devs (and Techies) Need to Know",
     platform: "Hashnode",
-    date: "2025",
-    reads: "100+ reads",
-    image: gallery2.src,
-    link: "https://devdotun.hashnode.dev/",
-    summary: "Practical guide demonstrating how community builders can stand up rapid data-driven portals for student job hunters without maintaining database servers.",
-    tags: ["React Router", "API Integration", "Community", "Productivity"]
+    date: "Apr 2025",
+    reads: "Hashnode",
+    image: "https://cdn.hashnode.com/res/hashnode/image/stock/unsplash/eGGFZ5X2LnA/upload/a67b9f623448121d774af3c721effde4.jpeg",
+    link: "https://devdotun.hashnode.dev/ai-in-2025-what-devs-and-techies-need-to-know",
+    summary: "A practical overview of AI trends, LLMs, agents, and tooling developers and tech professionals should understand.",
+    tags: ["AI", "AI Tools", "Developers"]
+  },
+  {
+    id: "hashnode-understanding-devrel",
+    title: "Understanding DevRel: The Heart of Developer Connections",
+    platform: "Hashnode",
+    date: "Mar 2025",
+    reads: "Hashnode",
+    image: "https://cdn.hashnode.com/res/hashnode/image/upload/v1741906868487/b83f7edc-5b6b-4724-a1e2-1456d58e2ad7.png",
+    link: "https://devdotun.hashnode.dev/understanding-devrel-the-heart-of-developer-connections",
+    summary: "The fundamentals of Developer Relations (DevRel) and how it bridges the gap between developers and engineering teams.",
+    tags: ["DevRel", "Community", "Advocacy"]
+  },
+  {
+    id: "hashnode-pwa",
+    title: "Why Progressive Web Apps are Transforming Web Development",
+    platform: "Hashnode",
+    date: "Sep 2024",
+    reads: "Hashnode",
+    image: "https://cdn.hashnode.com/res/hashnode/image/stock/unsplash/UYsBCu9RP3Y/upload/98b4ad833bfb393d452cc13e888bbc2a.jpeg",
+    link: "https://devdotun.hashnode.dev/why-progressive-web-apps-are-transforming-web-development",
+    summary: "Lessons from scaling an EdTech MVP and why Progressive Web Apps offer resilient performance and installability.",
+    tags: ["React", "PWA", "Performance"]
+  },
+  {
+    id: "hashnode-react-performance",
+    title: "How to Boost Performance in React Components",
+    platform: "Hashnode",
+    date: "Sep 2024",
+    reads: "Hashnode",
+    image: "https://cdn.hashnode.com/res/hashnode/image/upload/v1726686051179/f39e2ac4-eed8-459e-a9f5-4de56bf46b29.png",
+    link: "https://devdotun.hashnode.dev/how-to-boost-performance-in-react-components",
+    summary: "Practical strategies for minimizing unnecessary renders and expensive computations inside React applications.",
+    tags: ["React", "Performance", "Tips"]
+  },
+  {
+    id: "hashnode-sanity-cms",
+    title: "A Beginner's Guide to Flexible Content Management Using Sanity.IO",
+    platform: "Hashnode",
+    date: "Aug 2024",
+    reads: "Hashnode",
+    image: "https://cdn.hashnode.com/res/hashnode/image/stock/unsplash/shr_Xn8S8QU/upload/de49b19d4296633e202557938d253e2d.jpeg",
+    link: "https://devdotun.hashnode.dev/a-beginners-guide-to-flexible-content-management-using-sanityio",
+    summary: "How to set up dynamic, SEO-friendly structured content workflows using Sanity.io.",
+    tags: ["CMS", "Sanity", "Web Development"]
+  },
+  {
+    id: "hashnode-react-router",
+    title: "Building a Multi-Page App with React Router DOM: A Comprehensive Guide",
+    platform: "Hashnode",
+    date: "May 2024",
+    reads: "Hashnode",
+    image: "https://cdn.hashnode.com/res/hashnode/image/stock/unsplash/UYsBCu9RP3Y/upload/769fa2472ba904cdd044cb2a8151bf8e.jpeg",
+    link: "https://devdotun.hashnode.dev/building-a-multi-page-app-with-react-router-dom-a-comprehensive-guide",
+    summary: "A hands-on walkthrough covering React Router DOM setup, nested routing, lazy loading, and 404 handling.",
+    tags: ["React", "React Router", "Frontend"]
+  },
+  {
+    id: "hashnode-js-functions",
+    title: "JavaScript Function Declaration vs. Function Expressions",
+    platform: "Hashnode",
+    date: "Feb 2024",
+    reads: "Hashnode",
+    image: "https://cdn.hashnode.com/res/hashnode/image/upload/v1708584869181/c8fe3c1b-d37e-431e-9b26-dccab273292e.png",
+    link: "https://devdotun.hashnode.dev/javascript-function-declaration-vs-function-expressions-understanding-the-differences-for-effective-coding",
+    summary: "Clear breakdown of hoisting, syntax, and practical use cases comparing function declarations and expressions.",
+    tags: ["JavaScript", "Fundamentals"]
+  },
+  {
+    id: "hashnode-js-data-structures",
+    title: "Efficient Data Management in JavaScript: Exploring Built-In Data Structures",
+    platform: "Hashnode",
+    date: "Jan 2024",
+    reads: "Hashnode",
+    image: "https://cdn.hashnode.com/res/hashnode/image/upload/v1704228515523/c672e1b3-e05a-4451-b202-15b33b3fc4a6.png",
+    link: "https://devdotun.hashnode.dev/efficient-data-management-in-javascript-exploring-built-in-data-structures",
+    summary: "Exploring arrays, objects, maps, and sets to structure application data cleanly and efficiently.",
+    tags: ["JavaScript", "Data Structures"]
+  },
+  {
+    id: "hashnode-git-routine",
+    title: "Daily Git Push Routine: A Step-by-Step Guide",
+    platform: "Hashnode",
+    date: "Nov 2023",
+    reads: "Hashnode",
+    image: "https://cdn.hashnode.com/res/hashnode/image/upload/v1693784821754/9487720d-3aef-46e6-806e-50a9c6d3f30d.jpeg",
+    link: "https://devdotun.hashnode.dev/daily-git-push-routine-a-step-by-step-guide",
+    summary: "A practical daily version control workflow to build consistent Git and GitHub habits.",
+    tags: ["Git", "GitHub", "Workflow"]
+  },
+  {
+    id: "hashnode-css-box-model",
+    title: "Mastering the CSS Box Model: A Comprehensive Guide for Web Developers",
+    platform: "Hashnode",
+    date: "Sep 2023",
+    reads: "Hashnode",
+    image: "https://cdn.hashnode.com/res/hashnode/image/upload/v1694163785135/9e80f91a-360d-49fd-a964-25c980a90cfb.png",
+    link: "https://devdotun.hashnode.dev/mastering-the-css-box-model-a-comprehensive-guide-for-web-developers",
+    summary: "Demystifying margin, border, padding, and content sizing to control web layouts with confidence.",
+    tags: ["CSS", "Web Design", "Frontend"]
   }
 ];
 

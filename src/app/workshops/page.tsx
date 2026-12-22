@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Mic, Video, Youtube, MapPin, Users } from "lucide-react";
-import { TALKS, PROFILE, Talk } from "@/lib/data";
+import { ArrowRight, ArrowUpRight, Mic, Video, Youtube, MapPin, Users, Play } from "lucide-react";
+import { TALKS, LIVESTREAMS, PROFILE, Talk } from "@/lib/data";
 
 const TALK_FILTERS = ["All", "Keynote", "Technical Talk", "Workshop"] as const;
 
@@ -149,6 +149,59 @@ export default function WorkshopsPage() {
                   </div>
                 </div>
               </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Recorded Livestreams */}
+        <div className="space-y-8 pt-6 border-t border-neutral-200/80 dark:border-white/10">
+          <div className="space-y-1.5">
+            <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+              Recorded Live Sessions
+            </span>
+            <h2 className="text-3xl font-light tracking-tight text-neutral-900 dark:text-white">
+              YouTube Livestreams
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {LIVESTREAMS.map((stream) => (
+              <a
+                key={stream.id}
+                href={stream.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col justify-between rounded-2xl border border-neutral-200 dark:border-white/10 overflow-hidden bg-white dark:bg-neutral-900/60 hover:border-neutral-400 dark:hover:border-white/25 transition-all"
+              >
+                <div>
+                  <div className="relative aspect-video overflow-hidden bg-neutral-950">
+                    <img
+                      src={stream.thumbnail}
+                      alt={stream.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      referrerPolicy="no-referrer"
+                    />
+                    <div className="absolute inset-0 bg-black/25 group-hover:bg-black/15 transition-colors flex items-center justify-center">
+                      <span className="w-11 h-11 rounded-full bg-black/70 border border-white/25 text-white flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                        <Play className="w-4 h-4 fill-white ml-0.5" />
+                      </span>
+                    </div>
+                  </div>
+                  <div className="p-5 space-y-2">
+                    <div className="text-xs font-mono text-neutral-500 dark:text-neutral-400">
+                      {stream.format} · {stream.channel}
+                    </div>
+                    <h3 className="text-lg font-light text-neutral-900 dark:text-white leading-snug">
+                      {stream.title}
+                    </h3>
+                  </div>
+                </div>
+                <div className="px-5 py-3.5 border-t border-neutral-100 dark:border-white/10 flex items-center justify-between text-xs text-neutral-600 dark:text-neutral-300">
+                  <span>Watch on YouTube</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </div>
+              </a>
             ))}
           </div>
         </div>

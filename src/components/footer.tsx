@@ -9,7 +9,6 @@ const EXPLORE_LINKS = [
   { href: "/studio", label: "Studio" },
   { href: "/workshops", label: "Workshops" },
   { href: "/communities", label: "Community" },
-  { href: "/writing", label: "Writing" },
   { href: "/about", label: "About" },
 ];
 
@@ -18,6 +17,7 @@ const SOCIAL_LINKS = [
   { href: PROFILE.socials.linkedin, label: "LinkedIn" },
   { href: PROFILE.socials.twitter, label: "X / Twitter" },
   { href: PROFILE.socials.youtube, label: "YouTube" },
+  { href: PROFILE.socials.instagram, label: "Instagram" },
   { href: PROFILE.socials.hashnode, label: "Hashnode" },
 ];
 
