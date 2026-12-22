@@ -132,64 +132,97 @@ export const EDUCATION: Education = {
 
 export const EXPERIENCES: Experience[] = [
   {
-    id: "smartlearn",
-    role: "Co-Founder & Frontend Lead",
-    company: "Smartlearn",
-    period: "2022 — 2024",
-    location: "Nigeria",
-    type: "Co-founder",
-    description: "Co-founded and spearheaded frontend development of an EdTech platform tailored to the Nigerian market, bridging learning gaps with intuitive, low-bandwidth accessible web interfaces.",
+    id: "weekendsofai",
+    role: "Programme Lead",
+    company: "Weekends of AI",
+    period: "Oct — Dec 2026",
+    location: "Remote",
+    type: "Part-time",
+    description: "Leading programme execution for Weekends of AI, helping participants build practical AI skills—from websites and automations to AI agents—over focused weekend cohorts.",
     achievements: [
-      "Scaled user engagement by 30% through friction-free user flows and responsive UX design",
-      "Successfully onboarded over 1,000 active students and learners within the first six months",
-      "Engineered high-performance React architectures optimized for varying network constraints across Nigeria"
+      "Directed weekend build-series programming, scheduling, and participant flow",
+      "Coordinated hands-on learning tracks focused on shipping practical AI projects",
+      "Supported community engagement and smooth delivery across cohorts"
     ],
-    skills: ["React.js", "JavaScript", "Tailwind CSS", "EdTech", "Web Performance", "Product Strategy"]
+    skills: ["Programme Leadership", "AI Education", "Community Operations", "Workshops"],
+    companyUrl: "https://weekendsofai.com/"
   },
   {
-    id: "hielite",
-    role: "Front-End Developer",
-    company: "Hie-lite Technologies",
-    period: "2022 — 2023",
-    location: "Ibadan, Nigeria",
-    type: "Part-time",
-    description: "Developed and deployed dynamic, responsive web applications, created custom UI component libraries, and optimized frontend delivery for client products.",
+    id: "logos-circle-steward",
+    role: "Steward",
+    company: "Logos Circle Ilorin",
+    period: "2025 — Present",
+    location: "Ilorin, Nigeria",
+    type: "Volunteer",
+    description: "Combining technical education with community and ecosystem development around decentralized, privacy-preserving, and sovereign technology.",
     achievements: [
-      "Built and deployed performant web interfaces with sub-second page loads and mobile-first responsiveness",
-      "Mentored junior developer interns in modern JavaScript standards, Git workflows, and frontend best practices",
-      "Collaborated closely with cross-functional design teams to turn complex wireframes into pixel-perfect code"
+      "Led local technical education sessions introducing developers to peer-to-peer protocols",
+      "Grew and stewarded the Ilorin community chapter through meetups and workshops",
+      "Connected builders with ecosystem resources and open technical discussions"
     ],
-    skills: ["JavaScript", "React.js", "WordPress", "Responsive UI", "Mentorship", "Git"]
-  },
-  {
-    id: "sow-academy",
-    role: "Software Development Tutor",
-    company: "Sow Academy",
-    period: "2022",
-    location: "Nigeria",
-    type: "Part-time",
-    description: "Delivered hands-on instruction in core web development technologies, structured project-based coding exercises, and managed digital outreach strategies.",
-    achievements: [
-      "Instructed students in HTML5, CSS3, modern JavaScript, and algorithmic problem-solving",
-      "Created structured, approachable curriculum modules that boosted student project completion rates",
-      "Managed academy web platforms and implemented SEO strategies to expand student enrollments"
-    ],
-    skills: ["Web Development Instruction", "HTML5/CSS3", "JavaScript", "Curriculum Design", "SEO"]
+    skills: ["Technical Education", "Ecosystem Development", "Community Leadership", "Protocols"],
+    companyUrl: "https://logos-ilorin-circle.vercel.app/"
   },
   {
     id: "aiesec",
     role: "Frontend Engineer",
     company: "AIESEC in Nigeria",
-    period: "2021 — 2022",
+    period: "Aug 2024 — 2025",
     location: "Nigeria",
     type: "Volunteer",
-    description: "Contributed frontend engineering expertise to national youth leadership, conference portals, and cultural exchange platforms.",
+    description: "Built conference websites and the primary web application for AIESEC in Nigeria's national youth leadership and global exchange programs.",
     achievements: [
-      "Developed web portals supporting delegate registration flows and leadership event management",
-      "Standardized UI component styles across chapter initiatives to ensure brand consistency",
-      "Enhanced cross-browser and mobile device compatibility for international delegates"
+      "Developed conference websites and the primary React.js web application serving 2,000+ members across 15 states",
+      "Applied mobile-first strategies resulting in a 60% boost in mobile user engagement",
+      "Optimized application performance to reduce load times by 40% while meeting WCAG 2.1 accessibility standards"
     ],
-    skills: ["Frontend Engineering", "UI/UX Design", "Community Portals", "Responsive Design"]
+    skills: ["React.js", "TypeScript", "WCAG 2.1", "Performance", "Conference Websites"],
+    companyUrl: "https://www.aiesec.ng/"
+  },
+  {
+    id: "smartlearn",
+    role: "Lead Engineer & CTO",
+    company: "SmartlearnNg",
+    period: "Jan 2023 — Sep 2024",
+    location: "Nigeria",
+    type: "Co-founder",
+    description: "Co-founded and spearheaded end-to-end engineering of an EdTech MVP tailored to Nigerian educational frameworks.",
+    achievements: [
+      "Architected responsive React.js and Next.js interfaces that increased user engagement by 40%",
+      "Onboarded over 1,000 active students and learners within the first six months",
+      "Built low-bandwidth accessible flows optimized for varying network constraints across Nigeria"
+    ],
+    skills: ["React.js", "Next.js", "JavaScript", "Tailwind CSS", "EdTech", "Product Strategy"]
+  },
+  {
+    id: "hielite",
+    role: "Front-End Developer",
+    company: "Hie-lite Technologies",
+    period: "Aug 2022 — Feb 2023",
+    location: "Ibadan, Nigeria",
+    type: "Part-time",
+    description: "Developed and deployed dynamic, responsive web applications, created custom UI component libraries, and optimized frontend delivery for client products.",
+    achievements: [
+      "Built performant web interfaces with sub-second page loads and mobile-first responsiveness",
+      "Mentored junior developer interns in modern JavaScript standards, Git workflows, and frontend best practices",
+      "Collaborated closely with design teams to translate wireframes into responsive production code"
+    ],
+    skills: ["JavaScript", "React.js", "Responsive UI", "Mentorship", "Git"]
+  },
+  {
+    id: "sow-academy",
+    role: "Software Development Tutor",
+    company: "Sow Academy",
+    period: "Feb 2022 — Jan 2023",
+    location: "Nigeria",
+    type: "Part-time",
+    description: "Delivered hands-on instruction in core web development technologies, structured project-based coding exercises, and guided students and interns.",
+    achievements: [
+      "Instructed students in HTML5, CSS3, modern JavaScript, and algorithmic problem-solving",
+      "Created approachable curriculum modules that boosted student project completion rates",
+      "Managed academy web platforms and implemented SEO strategies to support enrollments"
+    ],
+    skills: ["Web Development Instruction", "HTML5/CSS3", "JavaScript", "Curriculum Design", "SEO"]
   }
 ];
 
@@ -415,13 +448,13 @@ export const COMMUNITIES: Community[] = [
   {
     id: "devfest-ilorin-community",
     name: "Devfest Ilorin",
-    role: "Lead Platform Engineer & Organizer",
+    role: "Frontend Engineer",
     organization: "Google Developer Groups Ilorin",
-    description: "Building the official digital infrastructure and collaborating with regional organizers to produce the premier annual developer gathering in Kwara State.",
+    description: "Built the frontend platform for the premier annual developer gathering in Kwara State, collaborating with organizers to serve 1,000+ attendees.",
     highlights: [
-      "Designed and deployed devfestilorin.com handling registration and schedule discovery",
-      "Coordinated speaker logistics and stage moderation for multi-track sessions",
-      "Connected local developers with hiring tech companies and remote work opportunities"
+      "Engineered responsive frontend interfaces on devfestilorin.com for registration and schedule discovery",
+      "Ensured fast mobile performance across peak conference ticket releases",
+      "Supported multi-track speaker lineups, sponsors, and community photo archives"
     ],
     impact: "1,000+ Conference Attendees",
     image: gallery6.src,
@@ -430,28 +463,28 @@ export const COMMUNITIES: Community[] = [
   {
     id: "logos-circle-ilorin",
     name: "Logos Circle Ilorin",
-    role: "Host & Technical Contributor",
+    role: "Steward",
     organization: "Logos Network",
-    description: "Fostering local dialogue and research into sovereign tech stacks, cryptography, decentralized protocols, and user privacy rights.",
+    description: "Combining technical education with community and ecosystem development around sovereign tech stacks, decentralized protocols, and user privacy rights.",
     highlights: [
-      "Organized the Logos Circle Premiere Ilorin 2025 gathering",
-      "Facilitated hands-on workshops introducing developers to peer-to-peer protocols",
-      "Produced technical educational content on censorship resistance"
+      "Organized and stewarded Logos Circle Ilorin gatherings and workshops",
+      "Combined hands-on technical education with local ecosystem development",
+      "Introduced developers to peer-to-peer protocols and censorship resistance"
     ],
     impact: "50+ Protocol Builders",
     image: gallery5.src,
-    link: "https://x.com/devdotun"
+    link: "https://logos-ilorin-circle.vercel.app/"
   },
   {
     id: "open-designers-community",
     name: "Open Designers",
-    role: "Co-Founder & Web Lead",
+    role: "Frontend Engineer",
     organization: "Open Designers Community",
-    description: "A grassroots initiative dedicated to bridging the divide between UI/UX designers and frontend developers through open collaboration.",
+    description: "Contributing frontend engineering to a grassroots initiative bridging UI/UX designers and developers through open collaboration.",
     highlights: [
-      "Launched open-designers.org to showcase community design systems",
-      "Hosted bi-weekly design review sessions and portfolio audits",
-      "Curated open-source design toolkits and component specifications"
+      "Built frontend experiences for open-designers.org showcasing community design systems",
+      "Supported open-source design toolkits, templates, and component specifications",
+      "Collaborated across design and engineering teams to keep resources accessible"
     ],
     impact: "300+ Creatives Reached",
     image: gallery3.src,

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, ExternalLink, Github, Sparkles } from "lucide-react";
 import HeroSection from "@/components/homepage/hero";
+import BuiltWithStrip from "@/components/homepage/built-with-strip";
+import SelectedContributions from "@/components/homepage/selected-contributions";
 import WritingTalksSection from "@/components/homepage/gallery";
 import Newsletter from "@/components/homepage/newsletter";
 import { HOME_FEATURED_PROJECTS, STUDIO_PROJECTS } from "@/lib/studio-data";
@@ -16,6 +18,9 @@ export default function Home() {
     <>
       {/* 1. Hero */}
       <HeroSection />
+
+      {/* 1b. Monochrome Organizations & Communities Strip */}
+      <BuiltWithStrip />
 
       {/* 2. About (Editorial Overview) */}
       <section
@@ -61,6 +66,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* 2b. Selected Contributions Accordion */}
+      <SelectedContributions />
 
       {/* 3. Featured Projects Spotlight (Curated Outpost Work) */}
       <section className="py-20 sm:py-24 px-6 border-t border-neutral-200/80 dark:border-white/10 bg-white dark:bg-black transition-colors">
