@@ -6,93 +6,126 @@ import ninefiveapLogo from "@/assets/logos/ninefiveap-logo.jpg";
 import logosOrgIcon from "@/assets/logos/logos-org.svg";
 import weekendsofaiIcon from "@/assets/logos/weekendsofai.svg";
 
+interface MarqueeItem {
+  id: string;
+  label: string;
+  descriptor: string;
+  logo?: string;
+  logoClass?: string;
+  hideText?: boolean;
+  wordmarkClass?: string;
+}
+
+const ITEMS: MarqueeItem[] = [
+  {
+    id: "weekendsofai",
+    label: "Weekends of AI",
+    descriptor: "Programme Lead",
+    logo: weekendsofaiIcon.src,
+    logoClass: "w-6 h-6 rounded-[4px] object-contain dark:invert",
+    wordmarkClass: "font-display font-semibold text-[22px] tracking-[-0.025em]",
+  },
+  {
+    id: "aiesec",
+    label: "AIESEC",
+    descriptor: "Frontend Engineering",
+    logo: aiesecIcon.src,
+    logoClass: "w-6 h-6 rounded-[4px] object-cover grayscale contrast-125",
+    wordmarkClass: "font-display font-bold text-[22px] tracking-[0.06em]",
+  },
+  {
+    id: "hielite",
+    label: "HieLite Technologies",
+    descriptor: "Frontend Development",
+    logo: hieliteLogo.src,
+    logoClass: "h-8 w-auto object-contain grayscale contrast-125 dark:brightness-125",
+    hideText: true,
+  },
+  {
+    id: "gdgoc",
+    label: "GDG On Campus",
+    descriptor: "Developer Community",
+    logo: gdgIcon.src,
+    logoClass: "h-5 w-auto object-contain grayscale contrast-125",
+    wordmarkClass: "font-display font-semibold text-[21px] tracking-[-0.02em]",
+  },
+  {
+    id: "open-designers",
+    label: "Open Designers",
+    descriptor: "Design & Frontend",
+    logo: openDesignersLogo.src,
+    logoClass: "h-6 w-auto object-contain invert dark:invert-0",
+    hideText: true,
+  },
+  {
+    id: "logos",
+    label: "Logos",
+    descriptor: "Education & Ecosystem",
+    logo: logosOrgIcon.src,
+    logoClass: "w-6 h-6 object-contain dark:invert",
+    wordmarkClass: "font-display font-semibold text-[22px] tracking-[0.01em]",
+  },
+  {
+    id: "ninefiveap",
+    label: "95AP",
+    descriptor: "Web Engineering",
+    logo: ninefiveapLogo.src,
+    logoClass: "h-10 w-auto object-contain mix-blend-multiply dark:invert dark:mix-blend-screen",
+    hideText: true,
+  },
+];
+
+function MarqueeTrack({ ariaHidden = false }: { ariaHidden?: boolean }) {
+  return (
+    <ul
+      aria-hidden={ariaHidden}
+      className="flex shrink-0 items-center py-6 sm:py-7"
+    >
+      {ITEMS.map((item) => (
+        <li
+          key={`${item.id}-${ariaHidden ? "dup" : "main"}`}
+          className="flex items-center shrink-0"
+        >
+          <div className="inline-flex items-center gap-3.5 text-neutral-900 dark:text-[#f5f0eb]">
+            <span className="inline-flex items-center gap-2.5 opacity-90">
+              {item.logo && (
+                <img
+                  src={item.logo}
+                  alt={ariaHidden ? "" : item.label}
+                  className={item.logoClass}
+                />
+              )}
+              {!item.hideText && (
+                <span className={`leading-none whitespace-nowrap ${item.wordmarkClass ?? "font-display font-semibold text-[21px]"}`}>
+                  {item.label}
+                </span>
+              )}
+            </span>
+
+            <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-neutral-500 dark:text-[#f5f0eb]/50 whitespace-nowrap">
+              {item.descriptor}
+            </span>
+          </div>
+
+          <span
+            aria-hidden="true"
+            className="mx-10 sm:mx-14 w-2 h-2 rotate-45 rounded-[1px] bg-[#e54d1d] dark:bg-[#ff5c28] shrink-0"
+          />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function BuiltWithStrip() {
   return (
     <section
       aria-label="Organizations and communities worked with"
-      className="px-6 py-10 sm:py-12 bg-[#faf9f6] dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-[#f5f0eb] border-t border-neutral-200/70 dark:border-white/[0.08] transition-colors"
+      className="marquee-wrapper overflow-hidden bg-[#faf9f6] dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-[#f5f0eb] border-y border-neutral-200/90 dark:border-white/12 transition-colors"
     >
-      <div className="max-w-7xl mx-auto">
-        <p className="text-xs text-neutral-500 dark:text-[#f5f0eb]/45 mb-6">
-          Worked &amp; built with
-        </p>
-
-        <ul className="flex flex-wrap items-center gap-x-9 sm:gap-x-12 gap-y-5">
-          {/* Weekends of AI */}
-          <li className="group inline-flex items-center gap-2 opacity-70 hover:opacity-100 transition-opacity duration-300">
-            <img
-              src={weekendsofaiIcon.src}
-              alt="Weekends of AI"
-              className="w-5 h-5 rounded-[4px] object-contain dark:invert transition-all duration-300"
-            />
-            <span className="font-display font-semibold text-[16px] tracking-[-0.02em] leading-none text-neutral-800 dark:text-[#f5f0eb]">
-              Weekends of AI
-            </span>
-          </li>
-
-          {/* AIESEC in Nigeria */}
-          <li className="group inline-flex items-center gap-2 opacity-70 hover:opacity-100 transition-opacity duration-300">
-            <img
-              src={aiesecIcon.src}
-              alt="AIESEC"
-              className="w-5 h-5 rounded-[4px] object-cover grayscale group-hover:grayscale-0 transition-all duration-300"
-            />
-            <span className="font-display font-bold text-[17px] tracking-[0.06em] leading-none text-neutral-800 dark:text-[#f5f0eb]">
-              AIESEC
-            </span>
-          </li>
-
-          {/* HieLite Technologies */}
-          <li className="group inline-flex items-center opacity-70 hover:opacity-100 transition-opacity duration-300">
-            <img
-              src={hieliteLogo.src}
-              alt="HieLite Technologies"
-              className="h-7 w-auto object-contain grayscale contrast-125 dark:brightness-125 group-hover:grayscale-0 group-hover:contrast-100 transition-all duration-300"
-            />
-          </li>
-
-          {/* GDG On Campus / Google Developer Groups */}
-          <li className="group inline-flex items-center gap-2 opacity-70 hover:opacity-100 transition-opacity duration-300">
-            <img
-              src={gdgIcon.src}
-              alt="Google Developer Groups"
-              className="h-4 w-auto object-contain grayscale group-hover:grayscale-0 transition-all duration-300"
-            />
-            <span className="font-display font-medium text-[16px] tracking-[-0.01em] leading-none text-neutral-800 dark:text-[#f5f0eb]">
-              GDG On Campus
-            </span>
-          </li>
-
-          {/* Open Designers */}
-          <li className="group inline-flex items-center opacity-65 hover:opacity-100 transition-opacity duration-300">
-            <img
-              src={openDesignersLogo.src}
-              alt="Open Designers"
-              className="h-5 w-auto object-contain invert dark:invert-0 transition-all duration-300"
-            />
-          </li>
-
-          {/* Logos */}
-          <li className="group inline-flex items-center gap-1.5 opacity-65 hover:opacity-100 transition-opacity duration-300">
-            <img
-              src={logosOrgIcon.src}
-              alt="Logos"
-              className="w-5 h-5 object-contain dark:invert transition-all duration-300"
-            />
-            <span className="font-display font-medium text-[17px] tracking-[0.01em] leading-none text-neutral-800 dark:text-[#f5f0eb]">
-              Logos
-            </span>
-          </li>
-
-          {/* 95AP */}
-          <li className="group inline-flex items-center opacity-65 hover:opacity-100 transition-opacity duration-300">
-            <img
-              src={ninefiveapLogo.src}
-              alt="95AP"
-              className="h-9 w-auto object-contain mix-blend-multiply dark:invert dark:mix-blend-screen transition-all duration-300"
-            />
-          </li>
-        </ul>
+      <div className="flex w-max animate-marquee-ticker">
+        <MarqueeTrack />
+        <MarqueeTrack ariaHidden />
       </div>
     </section>
   );

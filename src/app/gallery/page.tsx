@@ -20,6 +20,7 @@ import gallery5 from "@/assets/gallery5.jpg";
 import gallery6 from "@/assets/gallery6.jpg";
 import gallery7 from "@/assets/gallery7.png";
 import heroImage from "@/assets/hero.jpg";
+import tiktokAvatar from "@/assets/tiktok-avatar.jpg";
 import { LIVESTREAMS, PROFILE } from "@/lib/data";
 
 type GalleryCategory = "Events & Community" | "Livestreams" | "Work & Portraits";
@@ -195,6 +196,23 @@ export default function GalleryPage() {
 
           <div className="flex flex-wrap items-center gap-4 text-xs text-neutral-600 dark:text-[#f5f0eb]/70 shrink-0">
             <a
+              href={PROFILE.socials.tiktok}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-neutral-200 dark:border-white/15 bg-white dark:bg-white/5 hover:border-[#e54d1d] dark:hover:border-[#ff5c28] transition-colors"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+                className="w-3.5 h-3.5"
+              >
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z" />
+              </svg>
+              <span>TikTok</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+            <a
               href={PROFILE.socials.instagram}
               target="_blank"
               rel="noopener noreferrer"
@@ -297,6 +315,74 @@ export default function GalleryPage() {
             </figure>
           ))}
         </div>
+
+        {/* More on TikTok & Instagram */}
+        <section className="pt-12 border-t border-neutral-200/80 dark:border-white/10 space-y-6">
+          <div className="space-y-1.5">
+            <span className="text-xs uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400">
+              Latest Posts &amp; Reels
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-neutral-950 dark:text-[#f5f0eb]">
+              Follow @dotun.io
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <a
+              href={PROFILE.socials.tiktok}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group p-6 rounded-2xl border border-neutral-200/80 dark:border-white/10 bg-white dark:bg-neutral-900/50 hover:border-neutral-400 dark:hover:border-white/25 transition-colors flex items-center justify-between gap-5"
+            >
+              <div className="flex items-center gap-4 min-w-0">
+                <img
+                  src={tiktokAvatar.src}
+                  alt="TikTok profile photo for @dotun.io"
+                  className="w-14 h-14 rounded-full object-cover border border-neutral-200 dark:border-white/15 shrink-0"
+                />
+                <div className="min-w-0 space-y-1">
+                  <div className="flex items-center gap-2">
+                    <span className="font-display text-lg font-medium text-neutral-950 dark:text-[#f5f0eb] truncate">
+                      TikTok · @dotun.io
+                    </span>
+                  </div>
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400 tabular-nums">
+                    58 posts · 265 followers · 5,476 likes
+                  </p>
+                  <p className="text-xs text-neutral-600 dark:text-[#f5f0eb]/65 truncate">
+                    I&apos;m ironman — full feed on TikTok
+                  </p>
+                </div>
+              </div>
+              <ArrowUpRight className="w-4 h-4 text-neutral-400 group-hover:text-[#e54d1d] dark:group-hover:text-[#ff5c28] shrink-0 transition-colors" />
+            </a>
+
+            <a
+              href={PROFILE.socials.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group p-6 rounded-2xl border border-neutral-200/80 dark:border-white/10 bg-white dark:bg-neutral-900/50 hover:border-neutral-400 dark:hover:border-white/25 transition-colors flex items-center justify-between gap-5"
+            >
+              <div className="flex items-center gap-4 min-w-0">
+                <span className="w-14 h-14 rounded-full bg-neutral-100 dark:bg-white/10 border border-neutral-200 dark:border-white/15 flex items-center justify-center shrink-0 text-neutral-900 dark:text-white">
+                  <Instagram className="w-6 h-6" />
+                </span>
+                <div className="min-w-0 space-y-1">
+                  <span className="font-display text-lg font-medium text-neutral-950 dark:text-[#f5f0eb] block truncate">
+                    Instagram · @dotun.io
+                  </span>
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                    Photos, events &amp; everyday moments
+                  </p>
+                  <p className="text-xs text-neutral-600 dark:text-[#f5f0eb]/65 truncate">
+                    Browse the full grid on Instagram
+                  </p>
+                </div>
+              </div>
+              <ArrowUpRight className="w-4 h-4 text-neutral-400 group-hover:text-[#e54d1d] dark:group-hover:text-[#ff5c28] shrink-0 transition-colors" />
+            </a>
+          </div>
+        </section>
 
         {/* Bottom CTA to Community */}
         <div className="pt-12 border-t border-neutral-200/80 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">

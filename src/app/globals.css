@@ -228,3 +228,34 @@
   }
 
 }
+
+@keyframes marquee-ticker {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-ticker {
+  animation: marquee-ticker 36s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-ticker-slow {
+  animation: marquee-ticker 42s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .animate-marquee-ticker,
+.marquee-wrapper:hover .animate-marquee-ticker-slow {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-ticker,
+  .animate-marquee-ticker-slow {
+    animation: none;
+  }
+}

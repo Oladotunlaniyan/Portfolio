@@ -121,6 +121,7 @@ export const PROFILE = {
     twitter: "https://x.com/devdotun",
     youtube: "https://www.youtube.com/@laniyanabdulqawi",
     instagram: "https://www.instagram.com/dotun.io/",
+    tiktok: "https://www.tiktok.com/@dotun.io",
     substack: "https://laniyanabdulqawi.substack.com",
     hashnode: "https://devdotun.hashnode.dev",
     devto: "https://dev.to/laniyanabdulqawi",

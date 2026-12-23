@@ -18,6 +18,7 @@ const SOCIAL_LINKS = [
   { href: PROFILE.socials.twitter, label: "X / Twitter" },
   { href: PROFILE.socials.youtube, label: "YouTube" },
   { href: PROFILE.socials.instagram, label: "Instagram" },
+  { href: PROFILE.socials.tiktok, label: "TikTok" },
   { href: PROFILE.socials.hashnode, label: "Hashnode" },
 ];
 
