@@ -268,10 +268,25 @@
   animation: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+@keyframes hero-ken-burns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+
+.animate-hero-ken-burns {
+  animation: hero-ken-burns 9s ease-out forwards;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee-ticker,
   .animate-marquee-ticker-slow,
-  .animate-fade-up {
+  .animate-fade-up,
+  .animate-hero-ken-burns {
     animation: none;
   }
 }

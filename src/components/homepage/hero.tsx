@@ -1,15 +1,72 @@
 "use client";
 
-import { useState, useCallback } from "react";
-import HeroParticleField from "@/components/hero-particle-field";
+import { useState, useEffect } from "react";
 import { PROFILE } from "@/lib/data";
+import blockdagMicImg from "@/assets/hero-slides/hero-blockdag-mic.jpg";
+import gdscAlhikmahImg from "@/assets/hero-slides/hero-gdsc-alhikmah.jpg";
+import blockdagPodiumImg from "@/assets/hero-slides/hero-blockdag-podium.jpg";
+import hultPrizeImg from "@/assets/hero-slides/hero-hult-prize.jpg";
+
+interface HeroSlide {
+  id: string;
+  src: string;
+  alt: string;
+  caption: string;
+  objectPosition: string;
+}
+
+const HERO_SLIDES: HeroSlide[] = [
+  {
+    id: "blockdag-mic",
+    src: blockdagMicImg.src,
+    alt: "Laniyan Abdul-Qawi speaking with a microphone at the BlockDAG Hackathon, Ilorin Innovation Hub",
+    caption: "BlockDAG Hackathon · Ilorin Innovation Hub",
+    objectPosition: "object-[42%_20%]",
+  },
+  {
+    id: "gdsc-alhikmah",
+    src: gdscAlhikmahImg.src,
+    alt: "Laniyan Abdul-Qawi addressing student developers at FutureUp '24, Al-Hikmah University",
+    caption: "FutureUp '24 · GDSC Al-Hikmah University",
+    objectPosition: "object-[55%_24%]",
+  },
+  {
+    id: "blockdag-podium",
+    src: blockdagPodiumImg.src,
+    alt: "Laniyan Abdul-Qawi speaking from the podium at the BlockDAG Hackathon",
+    caption: "Keynote & Hosting · Ilorin Innovation Hub",
+    objectPosition: "object-[52%_18%]",
+  },
+  {
+    id: "hult-prize",
+    src: hultPrizeImg.src,
+    alt: "Laniyan Abdul-Qawi taking notes at the Hult Prize OnCampus University of Ilorin event",
+    caption: "Hult Prize OnCampus · University of Ilorin",
+    objectPosition: "object-[50%_24%]",
+  },
+];
+
+const SLIDE_DURATION_MS = 6500;
 
 const HeroSection = () => {
-  const [particlesActive, setParticlesActive] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
-  const handleParticlesReady = useCallback((ready: boolean) => {
-    setParticlesActive(ready);
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
   }, []);
+
+  useEffect(() => {
+    if (reducedMotion) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, SLIDE_DURATION_MS);
+    return () => window.clearInterval(timer);
+  }, [activeIndex, reducedMotion]);
 
   const handleScrollDown = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -19,26 +76,60 @@ const HeroSection = () => {
     }
   };
 
+  const activeSlide = HERO_SLIDES[activeIndex];
+
   return (
     <section
       id="top"
-      className="relative min-h-[calc(100svh-4rem)] sm:min-h-[calc(100svh-5rem)] flex flex-col justify-end overflow-hidden bg-[#faf9f6] dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-[#f5f0eb] transition-colors duration-300 pt-20 pb-10 sm:pb-14 lg:pb-16"
+      aria-label="Introduction"
+      className="relative -mt-16 sm:-mt-20 min-h-[100svh] flex flex-col justify-end overflow-hidden bg-[#0a0a0a] text-[#f5f0eb] pt-28 pb-10 sm:pb-14 lg:pb-16"
     >
-      {/* Interactive full-field particle dust + stippled word */}
-      <HeroParticleField onParticlesReady={handleParticlesReady} />
+      {/* Full-bleed crossfading solo speaking photography backdrop */}
+      <div className="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+        {HERO_SLIDES.map((slide, idx) => {
+          const isActive = idx === activeIndex;
+          const isNext = idx === (activeIndex + 1) % HERO_SLIDES.length;
 
+          return (
+            <div
+              key={slide.id}
+              className={`absolute inset-0 transition-opacity duration-[1600ms] ease-in-out ${
+                isActive ? "opacity-100" : "opacity-0"
+              }`}
+            >
+              <img
+                src={slide.src}
+                alt={isActive ? slide.alt : ""}
+                loading={idx === 0 || isActive || isNext ? "eager" : "lazy"}
+                decoding="async"
+                fetchPriority={idx === 0 ? "high" : "low"}
+                className={`w-full h-full object-cover ${slide.objectPosition} brightness-[0.8] contrast-[1.08] saturate-[0.88] ${
+                  isActive && !reducedMotion ? "animate-hero-ken-burns" : ""
+                }`}
+              />
+            </div>
+          );
+        })}
+
+        {/* Multi-layer editorial scrims for bulletproof text & navbar contrast */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/85 via-[#0a0a0a]/25 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/95 via-[#0a0a0a]/55 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a]/70 via-[#0a0a0a]/25 to-transparent" />
+      </div>
+
+      {/* Foreground editorial copy */}
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6">
         {/* Eyebrow */}
-        <p className="text-[11px] sm:text-xs uppercase tracking-[0.16em] font-medium text-neutral-500 dark:text-[#f5f0eb]/55 mb-5 sm:mb-7">
+        <p className="text-[11px] sm:text-xs uppercase tracking-[0.16em] font-medium text-[#f5f0eb]/75 mb-5 sm:mb-7">
           {PROFILE.tagline}
-          <span className="mx-2 text-neutral-300 dark:text-[#f5f0eb]/25" aria-hidden="true">
+          <span className="mx-2 text-[#f5f0eb]/30" aria-hidden="true">
             ·
           </span>
           <span>Nigeria</span>
         </p>
 
         {/* Monumental editorial headline: 4 lines on mobile, 2 lines on desktop */}
-        <h1 className="font-display font-semibold tracking-[-0.025em] leading-[0.94] text-[clamp(3.4rem,15vw,8.25rem)] text-neutral-950 dark:text-[#f5f0eb]">
+        <h1 className="font-display font-semibold tracking-[-0.025em] leading-[0.94] text-[clamp(3.4rem,15vw,8.25rem)] text-[#f5f0eb]">
           <span className="sr-only">
             {PROFILE.name} — Building tools people love.
           </span>
@@ -49,32 +140,61 @@ const HeroSection = () => {
             </span>
             <span className="block">
               <span className="block sm:inline">people </span>
-              <em
-                className={`italic font-semibold transition-colors duration-300 ${
-                  particlesActive
-                    ? "text-transparent"
-                    : "text-[#e54d1d] dark:text-[#ff5c28]"
-                }`}
-              >
-                love.
-              </em>
+              <em className="italic font-semibold text-[#ff5c28]">love.</em>
             </span>
           </span>
         </h1>
 
-        {/* Bottom foot row: brief intro left + SCROLL ↓ tucked right even on phones */}
-        <div className="mt-10 sm:mt-14 flex flex-row items-end justify-between gap-4 sm:gap-8">
-          <p className="max-w-[26ch] sm:max-w-[36ch] text-[15px] sm:text-xl leading-relaxed text-neutral-600 dark:text-[#f5f0eb]/60 font-normal">
+        {/* Bottom foot row: brief intro left + slide controls/caption & SCROLL ↓ right */}
+        <div className="mt-10 sm:mt-14 flex flex-col sm:flex-row sm:items-end justify-between gap-6 sm:gap-8">
+          <p className="max-w-[34ch] sm:max-w-[38ch] text-[15px] sm:text-xl leading-relaxed text-[#f5f0eb]/80 font-normal">
             Four years across software engineering, technical writing, and community leadership — educating people and developers on how things work.
           </p>
 
-          <a
-            href="#about"
-            onClick={handleScrollDown}
-            className="text-[11px] sm:text-xs uppercase tracking-[0.16em] font-medium text-neutral-500 dark:text-[#f5f0eb]/55 hover:text-neutral-950 dark:hover:text-[#f5f0eb] transition-colors shrink-0 whitespace-nowrap pb-1"
-          >
-            Scroll ↓
-          </a>
+          <div className="flex items-end justify-between sm:justify-end gap-6 sm:gap-8 shrink-0">
+            {/* Quiet slide indicators + active event caption */}
+            <div className="flex flex-col sm:items-end gap-2">
+              <p className="text-[11px] uppercase tracking-[0.12em] text-[#f5f0eb]/60 whitespace-nowrap">
+                {activeSlide.caption}
+              </p>
+              <div
+                className="flex items-center gap-1.5"
+                role="tablist"
+                aria-label="Hero slideshow images"
+              >
+                {HERO_SLIDES.map((slide, idx) => {
+                  const isActive = idx === activeIndex;
+                  return (
+                    <button
+                      key={slide.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-label={`Show slide ${idx + 1}: ${slide.caption}`}
+                      onClick={() => setActiveIndex(idx)}
+                      className="group py-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#ff5c28] focus-visible:outline-offset-2"
+                    >
+                      <span
+                        className={`block h-[2px] rounded-full transition-all duration-500 ${
+                          isActive
+                            ? "w-7 bg-[#ff5c28]"
+                            : "w-3 bg-[#f5f0eb]/30 group-hover:bg-[#f5f0eb]/65"
+                        }`}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <a
+              href="#about"
+              onClick={handleScrollDown}
+              className="text-[11px] sm:text-xs uppercase tracking-[0.16em] font-medium text-[#f5f0eb]/75 hover:text-[#f5f0eb] transition-colors shrink-0 whitespace-nowrap pb-1"
+            >
+              Scroll ↓
+            </a>
+          </div>
         </div>
       </div>
     </section>

@@ -1,10 +1,9 @@
 import Link from "next/link";
-import { ArrowRight, ExternalLink, Github, Sparkles } from "lucide-react";
+import { ArrowRight, ExternalLink, Github } from "lucide-react";
 import HeroSection from "@/components/homepage/hero";
 import BuiltWithStrip from "@/components/homepage/built-with-strip";
 import SelectedContributions from "@/components/homepage/selected-contributions";
 import WritingTalksSection from "@/components/homepage/gallery";
-import Newsletter from "@/components/homepage/newsletter";
 import { HOME_FEATURED_PROJECTS, STUDIO_PROJECTS } from "@/lib/studio-data";
 
 const SECTION_LABELS = {
@@ -179,39 +178,39 @@ export default function Home() {
       {/* 4. Writing & Talks Carousel */}
       <WritingTalksSection />
 
-      {/* 5. Substack Newsletter Section */}
-      <Newsletter />
-
-      {/* 6. High-Impact Closing CTA */}
-      <section className="py-20 px-6 border-t border-neutral-200 dark:border-white/10 bg-neutral-900 text-white transition-colors">
-        <div className="max-w-4xl mx-auto text-center space-y-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-mono text-neutral-300">
-            <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-            <span>Open for DevRel &amp; Engineering Roles</span>
-          </div>
-
-          <h2 className="text-3xl sm:text-5xl font-light tracking-tight leading-tight">
-            Interested in building exceptional developer ecosystems together?
+      {/* 5. Editorial Closing CTA */}
+      <section className="py-24 sm:py-32 lg:py-36 px-6 border-t border-neutral-200/80 dark:border-white/10 bg-[#faf9f6] dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-[#f5f0eb] transition-colors">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start">
+          <h2 className="md:col-span-3 text-xs uppercase tracking-[0.14em] font-medium text-neutral-500 dark:text-[#f5f0eb]/55 md:pt-3">
+            Get in Touch
           </h2>
 
-          <p className="text-base sm:text-lg text-neutral-400 font-light max-w-2xl mx-auto leading-relaxed">
-            Whether you&apos;re looking for a developer advocate, a conference keynote speaker, or a full-stack engineer to help scale your developer experience, I&apos;d love to connect.
-          </p>
+          <div className="md:col-span-9 lg:col-span-8 space-y-6">
+            <p className="font-display font-medium tracking-[-0.02em] leading-[1.08] text-3xl sm:text-5xl lg:text-[3.5rem] text-neutral-950 dark:text-[#f5f0eb] max-w-[18ch]">
+              Let&apos;s build something worth{" "}
+              <span className="text-[#e54d1d] dark:text-[#ff5c28]">sharing.</span>
+            </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-            <Link
-              href="/contact"
-              className="px-6 py-3 rounded-xl bg-white text-neutral-900 font-medium text-sm hover:bg-neutral-200 transition-colors inline-flex items-center gap-2"
-            >
-              <span>Start a Conversation</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/about"
-              className="px-6 py-3 rounded-xl border border-white/20 text-white font-medium text-sm hover:bg-white/10 transition-colors"
-            >
-              <span>Read My Journey</span>
-            </Link>
+            <p className="text-base sm:text-lg leading-relaxed text-neutral-600 dark:text-[#f5f0eb]/65 max-w-[52ch]">
+              Whether you&apos;re planning a talk or workshop, building a developer product, or growing a technical community, I&apos;d love to hear from you.
+            </p>
+
+            <div className="pt-4 flex flex-wrap items-center gap-6">
+              <Link
+                href="/contact"
+                className="group inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-neutral-950 dark:bg-[#f5f0eb] text-white dark:text-[#0a0a0a] hover:bg-[#e54d1d] dark:hover:bg-[#ff5c28] dark:hover:text-white text-sm font-medium transition-colors"
+              >
+                <span>Start a Conversation</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/about"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-700 dark:text-[#f5f0eb]/75 hover:text-[#e54d1d] dark:hover:text-[#ff5c28] transition-colors"
+              >
+                <span>Read my journey</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>

@@ -17,16 +17,25 @@ export default function Navbar() {
   const pathname = usePathname() || "/";
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      const y = window.scrollY;
+      setScrolled(y > 20);
+      setPastHero(y > Math.max(240, window.innerHeight - 96));
     };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    window.addEventListener("resize", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, [pathname]);
+
+  const overDarkHero = pathname === "/" && !pastHero && !mobileMenuOpen;
 
   const isLinkActive = (href: string) => {
     if (href === "/studio") {
@@ -39,7 +48,9 @@ export default function Navbar() {
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          scrolled
+          overDarkHero
+            ? "bg-transparent border-b border-transparent"
+            : scrolled
             ? "bg-[#faf9f6]/90 dark:bg-[#0a0a0a]/90 backdrop-blur-md border-b border-neutral-200/70 dark:border-white/10 shadow-xs"
             : "bg-[#faf9f6]/75 dark:bg-[#0a0a0a]/75 backdrop-blur-xs border-b border-transparent"
         }`}
@@ -56,7 +67,11 @@ export default function Navbar() {
               onClick={() => setMobileMenuOpen(false)}
               className="group flex items-center gap-0.5 whitespace-nowrap shrink-0"
             >
-              <span className="text-base sm:text-lg font-medium tracking-tight text-neutral-900 dark:text-[#f5f0eb] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5">
+              <span
+                className={`text-base sm:text-lg font-medium tracking-tight transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 ${
+                  overDarkHero ? "text-[#f5f0eb]" : "text-neutral-900 dark:text-[#f5f0eb]"
+                }`}
+              >
                 Laniyan Abdul-Qawi
               </span>
               <span
@@ -81,7 +96,11 @@ export default function Navbar() {
                     href={link.href}
                     onMouseEnter={() => setHoveredHref(link.href)}
                     className={`relative px-4 py-2 text-sm font-medium rounded-lg transition-colors duration-300 whitespace-nowrap shrink-0 ${
-                      isActive || hoveredHref === link.href
+                      overDarkHero
+                        ? isActive || hoveredHref === link.href
+                          ? "text-[#f5f0eb]"
+                          : "text-[#f5f0eb]/75 hover:text-[#f5f0eb]"
+                        : isActive || hoveredHref === link.href
                         ? "text-neutral-950 dark:text-[#f5f0eb]"
                         : "text-neutral-600 dark:text-neutral-400"
                     }`}
@@ -90,7 +109,11 @@ export default function Navbar() {
                       <motion.span
                         layoutId="navbar-hover-pill"
                         transition={{ type: "spring", stiffness: 165, damping: 24, mass: 0.9 }}
-                        className="absolute inset-0 z-0 rounded-lg bg-neutral-200/70 dark:bg-white/10"
+                        className={`absolute inset-0 z-0 rounded-lg ${
+                          overDarkHero
+                            ? "bg-white/15"
+                            : "bg-neutral-200/70 dark:bg-white/10"
+                        }`}
                       />
                     )}
 
@@ -111,11 +134,15 @@ export default function Navbar() {
 
           {/* Zone 3: CTA & Controls */}
           <div className="flex items-center gap-3 shrink-0">
-            <ThemeToggle />
+            <ThemeToggle inverted={overDarkHero} />
 
             <Link
               href="/contact"
-              className="group hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white dark:text-[#0a0a0a] bg-neutral-950 dark:bg-[#f5f0eb] hover:bg-[#e54d1d] dark:hover:bg-[#ff5c28] dark:hover:text-white rounded-lg transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] whitespace-nowrap shrink-0"
+              className={`group hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] whitespace-nowrap shrink-0 ${
+                overDarkHero
+                  ? "text-[#0a0a0a] bg-[#f5f0eb] hover:bg-[#ff5c28] hover:text-white"
+                  : "text-white dark:text-[#0a0a0a] bg-neutral-950 dark:bg-[#f5f0eb] hover:bg-[#e54d1d] dark:hover:bg-[#ff5c28] dark:hover:text-white"
+              }`}
             >
               <span>Let&apos;s Talk</span>
               <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -125,7 +152,11 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="lg:hidden p-2 rounded-lg text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/10 transition-colors duration-300"
+              className={`lg:hidden p-2 rounded-lg transition-colors duration-300 ${
+                overDarkHero
+                  ? "text-[#f5f0eb] hover:bg-white/15"
+                  : "text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/10"
+              }`}
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}
             >
