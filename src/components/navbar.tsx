@@ -60,30 +60,31 @@ export default function Navbar() {
             scrolled ? "h-14 sm:h-16" : "h-16 sm:h-20"
           }`}
         >
-          {/* Left: Brand Wordmark + Left-aligned Desktop Nav Links */}
-          <div className="flex items-center gap-8">
-            <Link
-              href="/"
-              onClick={() => setMobileMenuOpen(false)}
-              className="group flex items-center gap-0.5 whitespace-nowrap shrink-0"
+          {/* Left: Brand Wordmark */}
+          <Link
+            href="/"
+            onClick={() => setMobileMenuOpen(false)}
+            className="group flex items-center gap-0.5 whitespace-nowrap shrink-0"
+          >
+            <span
+              className={`text-base sm:text-lg font-medium tracking-tight transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 ${
+                overDarkHero ? "text-[#f5f0eb]" : "text-neutral-900 dark:text-[#f5f0eb]"
+              }`}
             >
-              <span
-                className={`text-base sm:text-lg font-medium tracking-tight transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 ${
-                  overDarkHero ? "text-[#f5f0eb]" : "text-neutral-900 dark:text-[#f5f0eb]"
-                }`}
-              >
-                Laniyan Abdul-Qawi
-              </span>
-              <span
-                aria-hidden="true"
-                className="text-lg font-semibold text-[#e54d1d] dark:text-[#ff5c28] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-              >
-                .
-              </span>
-            </Link>
+              Laniyan Abdul-Qawi
+            </span>
+            <span
+              aria-hidden="true"
+              className="text-lg font-semibold text-[#e54d1d] dark:text-[#ff5c28] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            >
+              .
+            </span>
+          </Link>
 
+          {/* Right: Desktop Nav Links, Theme Toggle & CTA */}
+          <div className="flex items-center gap-3 shrink-0">
             <nav
-              className="hidden lg:flex items-center gap-1 isolate"
+              className="hidden lg:flex items-center gap-1 isolate mr-2"
               onMouseLeave={() => setHoveredHref(null)}
             >
               {NAV_LINKS.map((link) => {
@@ -130,10 +131,7 @@ export default function Navbar() {
                 );
               })}
             </nav>
-          </div>
 
-          {/* Zone 3: CTA & Controls */}
-          <div className="flex items-center gap-3 shrink-0">
             <ThemeToggle inverted={overDarkHero} />
 
             <Link
