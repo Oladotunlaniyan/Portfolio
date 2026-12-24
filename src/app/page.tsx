@@ -4,6 +4,12 @@ import HeroSection from "@/components/homepage/hero";
 import BuiltWithStrip from "@/components/homepage/built-with-strip";
 import SelectedContributions from "@/components/homepage/selected-contributions";
 import WritingTalksSection from "@/components/homepage/gallery";
+import {
+  MaskLine,
+  Reveal,
+  StaggerGroup,
+  StaggerItem,
+} from "@/components/motion-primitives";
 import { HOME_FEATURED_PROJECTS, STUDIO_PROJECTS } from "@/lib/studio-data";
 
 const SECTION_LABELS = {
@@ -24,44 +30,50 @@ export default function Home() {
       {/* 2. About (Editorial Overview) */}
       <section
         id="about"
-        className="py-24 sm:py-32 lg:py-40 px-6 border-t border-neutral-200/80 dark:border-white/10 bg-[#faf9f6] dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-[#f5f0eb] transition-colors"
+        className="py-16 sm:py-32 lg:py-40 px-5 sm:px-6 border-t border-neutral-200/80 dark:border-white/10 bg-[#faf9f6] dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-[#f5f0eb] transition-colors"
       >
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
           {/* Left Sticky Label */}
-          <h2 className="md:col-span-3 md:sticky md:top-28 self-start text-xs uppercase tracking-[0.14em] font-medium text-neutral-500 dark:text-[#f5f0eb]/55">
-            About
-          </h2>
+          <Reveal className="md:col-span-3 md:sticky md:top-28 self-start" y={20} duration={0.85}>
+            <h2 className="text-xs uppercase tracking-[0.14em] font-medium text-neutral-500 dark:text-[#f5f0eb]/55">
+              About
+            </h2>
+          </Reveal>
 
           {/* Right Editorial Narrative */}
           <div className="md:col-span-8 lg:col-span-7">
-            <p className="font-display font-medium tracking-[-0.015em] leading-[1.22] text-2xl sm:text-3xl lg:text-[2.65rem] max-w-[28ch] text-neutral-950 dark:text-[#f5f0eb]">
-              I&apos;m a developer advocate who builds practical software, educates people and developers, and grows tech communities.
-            </p>
+            <Reveal y={44} duration={1.1}>
+              <p className="font-display font-medium tracking-[-0.015em] leading-[1.22] text-2xl sm:text-3xl lg:text-[2.65rem] max-w-[28ch] text-neutral-950 dark:text-[#f5f0eb]">
+                I&apos;m a developer advocate who builds practical software, educates people and developers, and grows tech communities.
+              </p>
+            </Reveal>
 
-            <p className="mt-6 max-w-[52ch] text-base sm:text-lg leading-relaxed text-neutral-600 dark:text-[#f5f0eb]/60 font-normal">
-              Over the past four years, I&apos;ve worked across software engineering, edtech, technical documentation, and community leadership in Nigeria—helping everyday people and developers alike understand modern tools and build things that matter.
-            </p>
+            <Reveal y={28} delay={0.12} duration={0.95}>
+              <p className="mt-6 max-w-[52ch] text-base sm:text-lg leading-relaxed text-neutral-600 dark:text-[#f5f0eb]/60 font-normal">
+                Over the past four years, I&apos;ve worked across software engineering, edtech, technical documentation, and community leadership in Nigeria—helping everyday people and developers alike understand modern tools and build things that matter.
+              </p>
+            </Reveal>
 
-            <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 text-xs uppercase tracking-[0.12em] text-neutral-600 dark:text-[#f5f0eb]/60 border-t border-neutral-200/70 dark:border-white/10">
-              <li className="py-3.5 border-b border-neutral-200/70 dark:border-white/10">
-                Developer Advocacy
-              </li>
-              <li className="py-3.5 border-b border-neutral-200/70 dark:border-white/10">
-                Tech Education
-              </li>
-              <li className="py-3.5 border-b border-neutral-200/70 dark:border-white/10">
-                Technical Writing
-              </li>
-              <li className="py-3.5 border-b border-neutral-200/70 dark:border-white/10">
-                Full-Stack Engineering
-              </li>
-              <li className="py-3.5 border-b border-neutral-200/70 dark:border-white/10">
-                Community Leadership
-              </li>
-              <li className="py-3.5 border-b border-neutral-200/70 dark:border-white/10">
-                Workshops &amp; Talks
-              </li>
-            </ul>
+            <StaggerGroup
+              stagger={0.06}
+              delayChildren={0.15}
+              className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 text-xs uppercase tracking-[0.12em] text-neutral-600 dark:text-[#f5f0eb]/60 border-t border-neutral-200/70 dark:border-white/10"
+            >
+              {[
+                "Developer Advocacy",
+                "Tech Education",
+                "Technical Writing",
+                "Full-Stack Engineering",
+                "Community Leadership",
+                "Workshops & Talks",
+              ].map((skill) => (
+                <StaggerItem key={skill} y={18} duration={0.75}>
+                  <div className="py-3.5 border-b border-neutral-200/70 dark:border-white/10">
+                    {skill}
+                  </div>
+                </StaggerItem>
+              ))}
+            </StaggerGroup>
           </div>
         </div>
       </section>
@@ -70,31 +82,34 @@ export default function Home() {
       <SelectedContributions />
 
       {/* 3. Featured Projects Spotlight (Curated Outpost Work) */}
-      <section className="py-20 sm:py-24 px-6 border-t border-neutral-200/80 dark:border-white/10 bg-white dark:bg-black transition-colors">
+      <section className="py-16 sm:py-24 px-5 sm:px-6 border-t border-neutral-200/80 dark:border-white/10 bg-white dark:bg-black transition-colors">
         <div className="max-w-7xl mx-auto space-y-12">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4" y={30}>
             <div className="space-y-2">
-              <span className="text-xs uppercase tracking-[0.14em] font-medium text-neutral-500 dark:text-[#f5f0eb]/50">
+              <span className="text-xs uppercase tracking-[0.14em] font-medium text-neutral-500 dark:text-[#f5f0eb]/50 block">
                 Selected Work · Outpost
               </span>
               <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-neutral-950 dark:text-[#f5f0eb]">
-                Featured Engineering
+                <MaskLine>Featured Engineering</MaskLine>
               </h2>
             </div>
             <Link
               href="/studio"
-              className="text-sm font-medium text-neutral-600 dark:text-[#f5f0eb]/70 hover:text-[#e54d1d] dark:hover:text-[#ff5c28] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 tabular-nums"
+              className="group text-sm font-medium text-neutral-600 dark:text-[#f5f0eb]/70 hover:text-[#e54d1d] dark:hover:text-[#ff5c28] inline-flex items-center gap-1.5 transition-colors sm:whitespace-nowrap shrink-0 tabular-nums"
             >
               <span>View all {STUDIO_PROJECTS.length} projects in Outpost</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowRight className="w-4 h-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" aria-hidden="true" />
             </Link>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
+          <StaggerGroup
+            stagger={0.09}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10"
+          >
             {HOME_FEATURED_PROJECTS.map((project) => (
+              <StaggerItem key={project.id} y={36} duration={0.95} className="h-full">
               <article
-                key={project.id}
-                className="group flex flex-col justify-between"
+                className="group h-full flex flex-col justify-between"
               >
                 <div className="space-y-4">
                   <Link
@@ -170,8 +185,9 @@ export default function Home() {
                   )}
                 </div>
               </article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
 
@@ -179,38 +195,48 @@ export default function Home() {
       <WritingTalksSection />
 
       {/* 5. Editorial Closing CTA */}
-      <section className="py-24 sm:py-32 lg:py-36 px-6 border-t border-neutral-200/80 dark:border-white/10 bg-[#faf9f6] dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-[#f5f0eb] transition-colors">
+      <section className="py-16 sm:py-32 lg:py-36 px-5 sm:px-6 border-t border-neutral-200/80 dark:border-white/10 bg-[#faf9f6] dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-[#f5f0eb] transition-colors">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start">
-          <h2 className="md:col-span-3 text-xs uppercase tracking-[0.14em] font-medium text-neutral-500 dark:text-[#f5f0eb]/55 md:pt-3">
-            Get in Touch
-          </h2>
+          <Reveal className="md:col-span-3 md:pt-3" y={20} duration={0.85}>
+            <h2 className="text-xs uppercase tracking-[0.14em] font-medium text-neutral-500 dark:text-[#f5f0eb]/55">
+              Get in Touch
+            </h2>
+          </Reveal>
 
           <div className="md:col-span-9 lg:col-span-8 space-y-6">
-            <p className="font-display font-medium tracking-[-0.02em] leading-[1.08] text-3xl sm:text-5xl lg:text-[3.5rem] text-neutral-950 dark:text-[#f5f0eb] max-w-[18ch]">
-              Let&apos;s build something worth{" "}
-              <span className="text-[#e54d1d] dark:text-[#ff5c28]">sharing.</span>
-            </p>
-
-            <p className="text-base sm:text-lg leading-relaxed text-neutral-600 dark:text-[#f5f0eb]/65 max-w-[52ch]">
-              Whether you&apos;re planning a talk or workshop, building a developer product, or growing a technical community, I&apos;d love to hear from you.
-            </p>
-
-            <div className="pt-4 flex flex-wrap items-center gap-6">
-              <Link
-                href="/contact"
-                className="group inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-neutral-950 dark:bg-[#f5f0eb] text-white dark:text-[#0a0a0a] hover:bg-[#e54d1d] dark:hover:bg-[#ff5c28] dark:hover:text-white text-sm font-medium transition-colors"
-              >
-                <span>Start a Conversation</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-              </Link>
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-700 dark:text-[#f5f0eb]/75 hover:text-[#e54d1d] dark:hover:text-[#ff5c28] transition-colors"
-              >
-                <span>Read my journey</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </Link>
+            <div className="font-display font-medium tracking-[-0.02em] leading-[1.08] text-3xl sm:text-5xl lg:text-[3.5rem] text-neutral-950 dark:text-[#f5f0eb] max-w-[18ch]">
+              <MaskLine as="div" duration={1.1}>
+                Let&apos;s build something
+              </MaskLine>
+              <MaskLine as="div" delay={0.1} duration={1.1}>
+                worth <span className="text-[#e54d1d] dark:text-[#ff5c28]">sharing.</span>
+              </MaskLine>
             </div>
+
+            <Reveal y={24} delay={0.16} duration={0.9}>
+              <p className="text-base sm:text-lg leading-relaxed text-neutral-600 dark:text-[#f5f0eb]/65 max-w-[52ch]">
+                Whether you&apos;re planning a talk or workshop, building a developer product, or growing a technical community, I&apos;d love to hear from you.
+              </p>
+            </Reveal>
+
+            <Reveal y={20} delay={0.26} duration={0.85}>
+              <div className="pt-4 flex flex-wrap items-center gap-6">
+                <Link
+                  href="/contact"
+                  className="group inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-lg bg-neutral-950 dark:bg-[#f5f0eb] text-white dark:text-[#0a0a0a] hover:bg-[#e54d1d] dark:hover:bg-[#ff5c28] dark:hover:text-white text-sm font-medium transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]"
+                >
+                  <span>Start a Conversation</span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/about"
+                  className="group inline-flex items-center gap-1.5 text-sm font-medium text-neutral-700 dark:text-[#f5f0eb]/75 hover:text-[#e54d1d] dark:hover:text-[#ff5c28] transition-colors"
+                >
+                  <span>Read my journey</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5" aria-hidden="true" />
+                </Link>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>

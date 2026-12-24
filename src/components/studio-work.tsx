@@ -32,7 +32,7 @@ export default function StudioWork() {
       {/* Work Section matching imamabubakar.com/work */}
       <section
         id="work"
-        className="border-t border-neutral-200/80 dark:border-white/10 pt-16 sm:pt-24 pb-20 sm:pb-28 px-6"
+        className="border-t border-neutral-200/80 dark:border-white/10 pt-12 sm:pt-24 pb-16 sm:pb-28 px-5 sm:px-6"
       >
         <div className="max-w-7xl mx-auto">
           {/* Signature 2-column borderless .work-grid */}
@@ -40,11 +40,12 @@ export default function StudioWork() {
             {STUDIO_PROJECTS.map((project, idx) => (
               <motion.article
                 key={project.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 38 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: "some" }}
                 transition={{
-                  duration: 0.4,
-                  delay: Math.min(idx * 0.035, 0.25),
+                  duration: 0.92,
+                  delay: (idx % 2) * 0.08,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 className="group"
@@ -99,7 +100,7 @@ export default function StudioWork() {
       </section>
 
       {/* Quiet "More work" band matching reference rhythm */}
-      <section className="px-6 py-20 sm:py-28 border-t border-neutral-200/80 dark:border-white/10">
+      <section className="px-5 sm:px-6 py-16 sm:py-28 border-t border-neutral-200/80 dark:border-white/10">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div className="space-y-3 max-w-2xl">
             <p className="text-xs uppercase tracking-[0.14em] text-neutral-500 dark:text-[#ece7df]/50">
@@ -158,8 +159,8 @@ export default function StudioWork() {
               className="relative z-10 w-full max-w-2xl h-full overflow-y-auto bg-[#faf9f6] dark:bg-[#111111] text-[#111111] dark:text-[#ece7df] border-l border-neutral-200 dark:border-white/10 shadow-2xl"
             >
               {/* Drawer top bar */}
-              <div className="sticky top-0 z-20 flex items-center justify-between px-6 py-4 bg-[#faf9f6]/95 dark:bg-[#111111]/95 backdrop-blur-md border-b border-neutral-200/80 dark:border-white/10">
-                <p className="text-xs text-neutral-500 dark:text-[#ece7df]/55 tabular-nums">
+              <div className="sticky top-0 z-20 flex items-center justify-between gap-3 px-4 sm:px-6 py-3 sm:py-4 bg-[#faf9f6]/95 dark:bg-[#111111]/95 backdrop-blur-md border-b border-neutral-200/80 dark:border-white/10">
+                <p className="text-xs text-neutral-500 dark:text-[#ece7df]/55 tabular-nums truncate">
                   {selected.domainLabel ? `${selected.domainLabel} · ` : ""}
                   {STUDIO_CATEGORY_LABELS[selected.section]}
                   {selected.collaborative ? " · Team build" : ""} · {selected.year}
@@ -168,7 +169,7 @@ export default function StudioWork() {
                   type="button"
                   onClick={() => setSelected(null)}
                   aria-label="Close project details"
-                  className="p-2 rounded-lg text-neutral-600 dark:text-[#ece7df]/70 hover:bg-neutral-200/70 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                  className="min-w-11 min-h-11 shrink-0 flex items-center justify-center rounded-lg text-neutral-600 dark:text-[#ece7df]/70 hover:bg-neutral-200/70 dark:hover:bg-white/10 transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -269,13 +270,13 @@ export default function StudioWork() {
                 </div>
 
                 {/* Drawer actions */}
-                <div className="pt-6 border-t border-neutral-200/80 dark:border-white/10 flex flex-wrap items-center gap-3">
+                <div className="pt-6 border-t border-neutral-200/80 dark:border-white/10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                   {selected.liveUrl && (
                     <a
                       href={selected.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-neutral-950 dark:bg-[#f5f0eb] text-white dark:text-[#0e0e0e] text-sm font-medium hover:bg-[#e54d1d] dark:hover:bg-[#ff5c28] dark:hover:text-white transition-colors"
+                      className="inline-flex min-h-[46px] items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-neutral-950 dark:bg-[#f5f0eb] text-white dark:text-[#0e0e0e] text-sm font-medium hover:bg-[#e54d1d] dark:hover:bg-[#ff5c28] dark:hover:text-white transition-colors"
                     >
                       <span>Visit live site</span>
                       <ExternalLink className="w-4 h-4" />
@@ -287,7 +288,7 @@ export default function StudioWork() {
                       href={selected.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-neutral-300 dark:border-white/15 text-sm font-medium text-neutral-900 dark:text-[#f5f0eb] hover:border-neutral-950 dark:hover:border-white/40 transition-colors"
+                      className="inline-flex min-h-[46px] items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-neutral-300 dark:border-white/15 text-sm font-medium text-neutral-900 dark:text-[#f5f0eb] hover:border-neutral-950 dark:hover:border-white/40 transition-colors"
                     >
                       <Github className="w-4 h-4" />
                       <span>View on GitHub</span>

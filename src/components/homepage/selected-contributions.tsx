@@ -245,7 +245,7 @@ function CommunityMarqueeTrack({ ariaHidden = false }: { ariaHidden?: boolean })
   return (
     <ul
       aria-hidden={ariaHidden}
-      className="flex shrink-0 items-center py-6 sm:py-7"
+      className="flex shrink-0 items-center py-4 sm:py-7"
     >
       {OTHER_COMMUNITIES.map((item) => (
         <li
@@ -273,7 +273,7 @@ function CommunityMarqueeTrack({ ariaHidden = false }: { ariaHidden?: boolean })
 
           <span
             aria-hidden="true"
-            className="mx-10 sm:mx-14 w-2 h-2 rotate-45 rounded-[1px] bg-[#e54d1d] dark:bg-[#ff5c28] shrink-0"
+            className="mx-7 sm:mx-14 w-2 h-2 rotate-45 rounded-[1px] bg-[#e54d1d] dark:bg-[#ff5c28] shrink-0"
           />
         </li>
       ))}
@@ -289,7 +289,7 @@ export default function SelectedContributions() {
     <section
       id="contributions"
       aria-labelledby="selected-contributions-heading"
-      className="px-6 py-24 sm:py-32 lg:py-40 bg-[#faf9f6] dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-[#f5f0eb] border-t border-neutral-200/80 dark:border-[#f5f0eb]/15 transition-colors"
+      className="px-5 sm:px-6 py-16 sm:py-32 lg:py-40 bg-[#faf9f6] dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-[#f5f0eb] border-t border-neutral-200/80 dark:border-[#f5f0eb]/15 transition-colors overflow-x-clip"
     >
       <div className="max-w-7xl mx-auto">
         {/* Section Head — matches bouayaben.com Selected Work */}
@@ -344,7 +344,7 @@ export default function SelectedContributions() {
                   </span>
 
                   {/* Oversized Display Title with smooth expo.out shift */}
-                  <h3 className="font-display font-medium leading-[1.02] tracking-[-0.025em] text-[clamp(1.85rem,1.25rem+3.1vw,4.25rem)] text-neutral-950 dark:text-[#f5f0eb] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-[0.35em] group-focus-visible:translate-x-[0.35em]">
+                  <h3 className="font-display font-medium leading-[1.05] tracking-[-0.025em] text-[clamp(1.6rem,1.25rem+3.1vw,4.25rem)] text-neutral-950 dark:text-[#f5f0eb] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] md:group-hover:translate-x-[0.35em] md:group-focus-visible:translate-x-[0.35em] break-words">
                     {item.name}
                   </h3>
 
@@ -384,7 +384,7 @@ export default function SelectedContributions() {
                       transition={{ duration: 0.5, ease: EXPO_OUT }}
                       className="overflow-hidden"
                     >
-                      <div className="pb-10 pt-1 pl-[3.25rem] md:pl-[5.5rem] pr-4 md:pr-12 max-w-4xl space-y-6">
+                      <div className="pb-8 pt-1 pl-0 sm:pl-[3.25rem] md:pl-[5.5rem] pr-0 sm:pr-4 md:pr-12 max-w-4xl space-y-5 sm:space-y-6">
                         <div className="flex items-start gap-4">
                           <span
                             aria-hidden="true"
@@ -458,7 +458,7 @@ export default function SelectedContributions() {
       {/* Full-width continuous diamond-separated marquee */}
       <div
         aria-label="Other communities and places contributed"
-        className="marquee-wrapper -mx-6 overflow-hidden border-y border-neutral-200/90 dark:border-[#f5f0eb]/15"
+        className="marquee-wrapper -mx-5 sm:-mx-6 overflow-hidden border-y border-neutral-200/90 dark:border-[#f5f0eb]/15"
       >
         <div className="flex w-max animate-marquee-ticker-slow">
           <CommunityMarqueeTrack />

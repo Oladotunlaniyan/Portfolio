@@ -167,13 +167,13 @@ export default function WritingTalksSection() {
   };
 
   return (
-    <section className="min-h-screen bg-white flex flex-col justify-center py-20 overflow-hidden dark:bg-neutral-950 transition-colors duration-700">
+    <section className="bg-white flex flex-col justify-center py-16 sm:py-24 lg:min-h-[85vh] overflow-hidden dark:bg-neutral-950 transition-colors duration-700">
       {/* Header */}
-      <div className="px-6 mb-12 max-w-7xl mx-auto w-full">
+      <div className="px-5 sm:px-6 mb-8 sm:mb-12 max-w-7xl mx-auto w-full">
         <div className="flex items-center justify-between gap-4">
           <AnimatedH2
             delay={0.2}
-            className="text-4xl md:text-5xl font-light text-neutral-900 dark:text-white"
+            className="text-3xl sm:text-4xl md:text-5xl font-light text-neutral-900 dark:text-white"
           >
             Community
           </AnimatedH2>
@@ -184,7 +184,7 @@ export default function WritingTalksSection() {
               onClick={() => scrollByCard("left")}
               disabled={!canScrollLeft}
               aria-label="Scroll community carousel left"
-              className="w-10 h-10 rounded-full border border-neutral-200 dark:border-white/15 flex items-center justify-center text-neutral-900 dark:text-[#f5f0eb] hover:border-[#e54d1d] hover:text-[#e54d1d] dark:hover:border-[#ff5c28] dark:hover:text-[#ff5c28] disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-neutral-200 dark:disabled:hover:border-white/15 disabled:hover:text-neutral-900 dark:disabled:hover:text-[#f5f0eb] transition-colors cursor-pointer"
+              className="w-11 h-11 rounded-full border border-neutral-200 dark:border-white/15 flex items-center justify-center text-neutral-900 dark:text-[#f5f0eb] hover:border-[#e54d1d] hover:text-[#e54d1d] dark:hover:border-[#ff5c28] dark:hover:text-[#ff5c28] disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-neutral-200 dark:disabled:hover:border-white/15 disabled:hover:text-neutral-900 dark:disabled:hover:text-[#f5f0eb] transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -193,7 +193,7 @@ export default function WritingTalksSection() {
               onClick={() => scrollByCard("right")}
               disabled={!canScrollRight}
               aria-label="Scroll community carousel right"
-              className="w-10 h-10 rounded-full border border-neutral-200 dark:border-white/15 flex items-center justify-center text-neutral-900 dark:text-[#f5f0eb] hover:border-[#e54d1d] hover:text-[#e54d1d] dark:hover:border-[#ff5c28] dark:hover:text-[#ff5c28] disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-neutral-200 dark:disabled:hover:border-white/15 disabled:hover:text-neutral-900 dark:disabled:hover:text-[#f5f0eb] transition-colors cursor-pointer"
+              className="w-11 h-11 rounded-full border border-neutral-200 dark:border-white/15 flex items-center justify-center text-neutral-900 dark:text-[#f5f0eb] hover:border-[#e54d1d] hover:text-[#e54d1d] dark:hover:border-[#ff5c28] dark:hover:text-[#ff5c28] disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-neutral-200 dark:disabled:hover:border-white/15 disabled:hover:text-neutral-900 dark:disabled:hover:text-[#f5f0eb] transition-colors cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -209,11 +209,11 @@ export default function WritingTalksSection() {
         onMouseMove={handleMouseMove}
         onMouseUp={stopDragging}
         onMouseLeave={stopDragging}
-        className={`overflow-x-auto overflow-y-hidden select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+        className={`overflow-x-auto overflow-y-hidden scroll-pl-5 sm:scroll-pl-6 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
           isDragging ? "cursor-grabbing" : "cursor-grab snap-x snap-mandatory scroll-smooth"
         }`}
       >
-        <div className="flex gap-6 px-6 max-w-none" style={{ width: "max-content" }}>
+        <div className="flex gap-4 sm:gap-6 px-5 sm:px-6 max-w-none" style={{ width: "max-content" }}>
           {items.map((item, index) => {
             const isExternal = item.link.startsWith("http");
             return (
@@ -225,7 +225,7 @@ export default function WritingTalksSection() {
                 onClick={handleCardClick}
                 target={isExternal ? "_blank" : undefined}
                 rel={isExternal ? "noopener noreferrer" : undefined}
-                className="group snap-start block shrink-0 relative overflow-hidden bg-neutral-100 dark:bg-neutral-900 rounded-xl w-[320px] sm:w-[390px] md:w-[440px] h-[440px] sm:h-[500px] md:h-[540px]"
+                className="group snap-start block shrink-0 relative overflow-hidden bg-neutral-100 dark:bg-neutral-900 rounded-xl w-[min(82vw,340px)] sm:w-[390px] md:w-[440px] h-[390px] sm:h-[500px] md:h-[540px]"
               >
                 {/* Image */}
                 <div className="absolute inset-0">
@@ -247,8 +247,8 @@ export default function WritingTalksSection() {
                 </div>
 
                 {/* Content */}
-                <div className="absolute bottom-0 left-0 right-0 p-7 sm:p-8 text-white">
-                  <h3 className="text-2xl sm:text-3xl font-light leading-tight mb-4 line-clamp-3">
+                <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-8 text-white">
+                  <h3 className="text-xl sm:text-3xl font-light leading-tight mb-3 sm:mb-4 line-clamp-3">
                     {item.title}
                   </h3>
 
@@ -271,7 +271,7 @@ export default function WritingTalksSection() {
       </div>
 
       {/* Bottom hint */}
-      <div className="px-6 mt-8 max-w-7xl mx-auto w-full flex flex-wrap justify-between items-center gap-4">
+      <div className="px-5 sm:px-6 mt-6 sm:mt-8 max-w-7xl mx-auto w-full flex flex-wrap justify-between items-center gap-3 sm:gap-4">
         <p className="text-xs text-neutral-400 uppercase tracking-wider">
           Drag or swipe · {items.length} highlights
         </p>

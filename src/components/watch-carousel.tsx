@@ -105,7 +105,7 @@ export default function WatchCarousel() {
           dragStartXRef.current = null;
           setIsDragging(false);
         }}
-        className={`relative h-[clamp(16rem,39vw,30rem)] overflow-hidden [perspective:1500px] select-none touch-pan-y ${
+        className={`relative h-[13.5rem] min-[400px]:h-[14.5rem] sm:h-[22rem] md:h-[26rem] lg:h-[30rem] overflow-hidden [perspective:1500px] select-none touch-pan-y ${
           isDragging ? "cursor-grabbing" : "cursor-grab"
         }`}
       >
@@ -128,10 +128,10 @@ export default function WatchCarousel() {
               "opacity-100 z-30 shadow-[0_28px_70px_-34px_rgba(10,10,10,0.45)] [transform:translate3d(-50%,0,0)_scale(1)_rotateY(0deg)]";
           } else if (pos === -1) {
             positionClasses =
-              "opacity-95 z-20 saturate-[0.82] cursor-pointer [transform:translate3d(calc(-50%-clamp(12rem,31vw,22rem)),2.75rem,0)_scale(0.78)_rotateY(13deg)]";
+              "hidden sm:block opacity-95 z-20 saturate-[0.82] cursor-pointer [transform:translate3d(calc(-50%-clamp(12rem,31vw,22rem)),2.75rem,0)_scale(0.78)_rotateY(13deg)]";
           } else if (pos === 1) {
             positionClasses =
-              "opacity-95 z-20 saturate-[0.82] cursor-pointer [transform:translate3d(calc(-50%+clamp(12rem,31vw,22rem)),2.75rem,0)_scale(0.78)_rotateY(-13deg)]";
+              "hidden sm:block opacity-95 z-20 saturate-[0.82] cursor-pointer [transform:translate3d(calc(-50%+clamp(12rem,31vw,22rem)),2.75rem,0)_scale(0.78)_rotateY(-13deg)]";
           } else if (pos === -2) {
             positionClasses =
               "hidden md:block opacity-70 z-10 saturate-[0.6] cursor-pointer [transform:translate3d(calc(-50%-clamp(22rem,50vw,36rem)),5rem,0)_scale(0.58)_rotateY(20deg)]";
@@ -146,7 +146,7 @@ export default function WatchCarousel() {
               onClick={() => {
                 if (!isActive) goTo(index);
               }}
-              className={`absolute left-1/2 top-4 aspect-video w-[min(86vw,38rem)] md:w-[clamp(18rem,48vw,38rem)] overflow-hidden rounded-[clamp(1rem,1.8vw,1.35rem)] border border-neutral-200 dark:border-white/15 bg-neutral-950 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] [transform-style:preserve-3d] ${positionClasses}`}
+              className={`absolute left-1/2 top-2 sm:top-4 aspect-video w-full sm:w-[clamp(22rem,62vw,38rem)] md:w-[clamp(18rem,48vw,38rem)] overflow-hidden rounded-[clamp(0.875rem,1.8vw,1.35rem)] border border-neutral-200 dark:border-white/15 bg-neutral-950 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] [transform-style:preserve-3d] ${positionClasses}`}
             >
               {isPlaying && videoId ? (
                 <iframe
@@ -192,18 +192,18 @@ export default function WatchCarousel() {
       </div>
 
       {/* Details + Controls Row */}
-      <div className="relative z-30 mx-auto -mt-4 sm:-mt-8 grid w-full max-w-5xl grid-cols-1 gap-x-10 gap-y-5 md:grid-cols-[minmax(0,1fr)_auto]">
+      <div className="relative z-30 mx-auto mt-2 sm:-mt-6 grid w-full max-w-5xl grid-cols-1 gap-x-10 gap-y-4 sm:gap-y-5 md:grid-cols-[minmax(0,1fr)_auto]">
         <div className="min-w-0">
-          <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-500 dark:text-[#8a8a93]">
+          <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-500 dark:text-[#8a8a93]">
             {activeItem.format} · {activeItem.channel}
           </p>
-          <h3 className="font-display text-[clamp(1.05rem,2vw,1.35rem)] font-medium leading-snug text-neutral-950 dark:text-[#fafafa] line-clamp-2">
+          <h3 className="font-display text-[clamp(1rem,2vw,1.35rem)] font-medium leading-snug text-neutral-950 dark:text-[#fafafa] line-clamp-2">
             {activeItem.title}
           </h3>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3.5 md:justify-end">
-          <span className="mr-1 font-mono text-sm tracking-tight text-neutral-950 dark:text-[#fafafa] tabular-nums whitespace-nowrap">
+        <div className="flex flex-wrap items-center justify-between sm:justify-start gap-3 md:justify-end">
+          <span className="font-mono text-sm tracking-tight text-neutral-950 dark:text-[#fafafa] tabular-nums whitespace-nowrap">
             {String(activeIndex + 1).padStart(2, "0")}{" "}
             <span className="text-neutral-400 dark:text-[#8a8a93]">
               / {String(total).padStart(2, "0")}
@@ -215,7 +215,7 @@ export default function WatchCarousel() {
               type="button"
               onClick={goPrev}
               aria-label="Previous video"
-              className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-full border border-neutral-200 dark:border-white/15 bg-[#faf9f6] dark:bg-[#0a0a0a] text-neutral-950 dark:text-[#fafafa] hover:border-[#e54d1d] hover:text-[#e54d1d] dark:hover:border-[#ff5c28] dark:hover:text-[#ff5c28] transition-colors cursor-pointer"
+              className="grid h-11 w-11 place-items-center rounded-full border border-neutral-200 dark:border-white/15 bg-[#faf9f6] dark:bg-[#0a0a0a] text-neutral-950 dark:text-[#fafafa] hover:border-[#e54d1d] hover:text-[#e54d1d] dark:hover:border-[#ff5c28] dark:hover:text-[#ff5c28] transition-colors cursor-pointer"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -223,7 +223,7 @@ export default function WatchCarousel() {
               type="button"
               onClick={goNext}
               aria-label="Next video"
-              className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-full border border-neutral-200 dark:border-white/15 bg-[#faf9f6] dark:bg-[#0a0a0a] text-neutral-950 dark:text-[#fafafa] hover:border-[#e54d1d] hover:text-[#e54d1d] dark:hover:border-[#ff5c28] dark:hover:text-[#ff5c28] transition-colors cursor-pointer"
+              className="grid h-11 w-11 place-items-center rounded-full border border-neutral-200 dark:border-white/15 bg-[#faf9f6] dark:bg-[#0a0a0a] text-neutral-950 dark:text-[#fafafa] hover:border-[#e54d1d] hover:text-[#e54d1d] dark:hover:border-[#ff5c28] dark:hover:text-[#ff5c28] transition-colors cursor-pointer"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -233,7 +233,7 @@ export default function WatchCarousel() {
             href={PROFILE.socials.youtube}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-10 sm:min-h-11 items-center gap-2 rounded-full border border-neutral-200 dark:border-white/15 px-4 text-xs font-semibold text-neutral-950 dark:text-[#fafafa] hover:border-[#e54d1d] hover:text-[#e54d1d] dark:hover:border-[#ff5c28] dark:hover:text-[#ff5c28] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-neutral-200 dark:border-white/15 px-4 text-xs font-semibold text-neutral-950 dark:text-[#fafafa] hover:border-[#e54d1d] hover:text-[#e54d1d] dark:hover:border-[#ff5c28] dark:hover:text-[#ff5c28] transition-colors whitespace-nowrap shrink-0"
           >
             <span>YouTube Channel</span>
             <ArrowUpRight className="h-3.5 w-3.5" />

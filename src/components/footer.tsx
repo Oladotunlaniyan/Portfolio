@@ -29,11 +29,11 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-neutral-200/80 dark:border-white/10 bg-[#0a0a0a] text-[#f5f0eb]">
-      <div className="max-w-7xl mx-auto px-6 pt-16 sm:pt-24 pb-8">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 pt-12 sm:pt-24 pb-8">
         {/* Top Row: Editorial Statement + Clean 2-Column Links */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 pb-16 sm:pb-20">
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-x-8 gap-y-10 lg:gap-16 pb-12 sm:pb-20">
           {/* Left: Brand & Direct CTA */}
-          <div className="md:col-span-6 space-y-6">
+          <div className="col-span-2 md:col-span-6 space-y-5 sm:space-y-6">
             <Link href="/" className="inline-block group">
               <span className="font-display text-2xl sm:text-3xl font-medium tracking-tight text-[#f5f0eb] group-hover:text-white transition-colors">
                 {PROFILE.name}
@@ -56,7 +56,7 @@ export default function Footer() {
 
               <a
                 href={PROFILE.socials.email}
-                className="text-xs sm:text-sm text-[#f5f0eb]/55 hover:text-[#f5f0eb] transition-colors"
+                className="text-xs sm:text-sm text-[#f5f0eb]/55 hover:text-[#f5f0eb] transition-colors break-all"
               >
                 {PROFILE.email}
               </a>
@@ -64,7 +64,7 @@ export default function Footer() {
           </div>
 
           {/* Middle: Streamlined Site Navigation */}
-          <div className="md:col-span-3 space-y-4">
+          <div className="col-span-1 md:col-span-3 space-y-4">
             <h3 className="text-[11px] uppercase tracking-[0.14em] text-[#f5f0eb]/45 font-medium">
               Explore
             </h3>
@@ -73,7 +73,7 @@ export default function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-[#f5f0eb]/75 hover:text-white transition-colors"
+                    className="inline-block py-0.5 text-[#f5f0eb]/75 hover:text-white transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -83,7 +83,7 @@ export default function Footer() {
           </div>
 
           {/* Right: Minimal Social Links */}
-          <div className="md:col-span-3 space-y-4">
+          <div className="col-span-1 md:col-span-3 space-y-4">
             <h3 className="text-[11px] uppercase tracking-[0.14em] text-[#f5f0eb]/45 font-medium">
               Connect
             </h3>

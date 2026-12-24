@@ -117,7 +117,7 @@ export default function CommunityTimeline() {
       {/* Filter Toolbar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200/80 dark:border-white/10">
         <div
-          className="flex flex-wrap items-center gap-1.5"
+          className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden -mx-5 px-5 sm:mx-0 sm:px-0 pb-1 sm:pb-0"
           role="tablist"
           aria-label="Filter community timeline"
         >
@@ -130,7 +130,7 @@ export default function CommunityTimeline() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveFilter(filter)}
-                className={`px-3.5 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`min-h-[40px] px-3.5 py-2 text-xs font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   active
                     ? "bg-neutral-950 text-white dark:bg-[#fafafa] dark:text-[#0a0a0a]"
                     : "text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200/60 dark:hover:bg-white/10 hover:text-neutral-950 dark:hover:text-white"
@@ -161,12 +161,12 @@ export default function CommunityTimeline() {
 
         {groupedByYear.map(([year, entries]) => (
           <div key={year} className="mb-6 last:mb-0">
-            <div className="relative mb-7 flex items-baseline gap-4 pl-10 md:pl-16">
+            <div className="relative mb-6 sm:mb-7 flex items-baseline gap-3 sm:gap-4 pl-8 md:pl-16">
               <span
                 aria-hidden="true"
                 className="absolute top-2 left-[7px] md:left-[9px] h-4 w-4 -translate-x-1/2 rounded-full border-2 border-[#e54d1d] dark:border-[#ff5c28] bg-[#faf9f6] dark:bg-[#0a0a0a]"
               />
-              <h2 className="font-display text-3xl font-bold tracking-tight text-neutral-950 dark:text-[#fafafa] md:text-4xl tabular-nums">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-neutral-950 dark:text-[#fafafa] md:text-4xl tabular-nums">
                 {year}
               </h2>
               <span className="text-sm text-neutral-500 dark:text-[#8a8a93] tabular-nums">
@@ -177,14 +177,14 @@ export default function CommunityTimeline() {
             {entries.map((entry) => (
               <article
                 key={entry.id}
-                className="group relative pb-7 pl-10 md:pl-16"
+                className="group relative pb-6 sm:pb-7 pl-8 md:pl-16"
               >
                 <span
                   aria-hidden="true"
-                  className="absolute top-[26px] left-[7px] md:left-[9px] h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-neutral-300 dark:bg-white/25 ring-4 ring-[#faf9f6] dark:ring-[#0a0a0a] transition-colors group-hover:bg-[#e54d1d] dark:group-hover:bg-[#ff5c28]"
+                  className="absolute top-[22px] sm:top-[26px] left-[7px] md:left-[9px] h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-neutral-300 dark:bg-white/25 ring-4 ring-[#faf9f6] dark:ring-[#0a0a0a] transition-colors group-hover:bg-[#e54d1d] dark:group-hover:bg-[#ff5c28]"
                 />
 
-                <div className="rounded-2xl border border-transparent hover:border-neutral-200 dark:hover:border-white/15 p-5 transition-all duration-300 hover:bg-white/80 dark:hover:bg-white/[0.03]">
+                <div className="rounded-2xl border border-transparent hover:border-neutral-200 dark:hover:border-white/15 p-3.5 sm:p-5 transition-all duration-300 hover:bg-white/80 dark:hover:bg-white/[0.03]">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-neutral-500 dark:text-[#8a8a93] mb-1.5">
                     <span className="font-medium text-[#e54d1d] dark:text-[#ff5c28]">
                       {entry.categoryLabel}

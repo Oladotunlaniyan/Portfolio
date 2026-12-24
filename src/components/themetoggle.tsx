@@ -25,8 +25,8 @@ const ThemeToggle = ({ className, inverted = false }: ThemeToggleProps) => {
   const currentTheme = theme === "system" ? systemTheme : theme;
 
   const defaultClasses = inverted
-    ? "cursor-pointer p-2 rounded-lg border border-white/20 bg-white/10 hover:bg-white/20 text-[#f5f0eb] backdrop-blur-sm transition-colors duration-200 flex items-center justify-center"
-    : `cursor-pointer p-2 rounded-lg border border-neutral-200 dark:border-white/10 ${
+    ? "cursor-pointer min-w-10 min-h-10 p-2 rounded-lg border border-white/20 bg-white/10 hover:bg-white/20 text-[#f5f0eb] backdrop-blur-sm transition-colors duration-200 flex items-center justify-center"
+    : `cursor-pointer min-w-10 min-h-10 p-2 rounded-lg border border-neutral-200 dark:border-white/10 ${
         currentTheme === "dark"
           ? "bg-white/5 hover:bg-white/15 text-neutral-200"
           : "bg-neutral-100 hover:bg-neutral-200 text-neutral-800"

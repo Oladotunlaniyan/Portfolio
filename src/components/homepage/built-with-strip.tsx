@@ -2,7 +2,6 @@ import aiesecIcon from "@/assets/logos/aiesec-icon.png";
 import gdgIcon from "@/assets/logos/gdg-icon.svg";
 import openDesignersLogo from "@/assets/logos/open-designers-logo.png";
 import hieliteLogo from "@/assets/logos/hielite-logo.png";
-import ninefiveapLogo from "@/assets/logos/ninefiveap-logo.jpg";
 import logosOrgIcon from "@/assets/logos/logos-org.svg";
 import weekendsofaiIcon from "@/assets/logos/weekendsofai.svg";
 
@@ -65,21 +64,13 @@ const ITEMS: MarqueeItem[] = [
     logoClass: "w-6 h-6 object-contain dark:invert",
     wordmarkClass: "font-display font-semibold text-[22px] tracking-[0.01em]",
   },
-  {
-    id: "ninefiveap",
-    label: "95AP",
-    descriptor: "Web Engineering",
-    logo: ninefiveapLogo.src,
-    logoClass: "h-10 w-auto object-contain mix-blend-multiply dark:invert dark:mix-blend-screen",
-    hideText: true,
-  },
 ];
 
 function MarqueeTrack({ ariaHidden = false }: { ariaHidden?: boolean }) {
   return (
     <ul
       aria-hidden={ariaHidden}
-      className="flex shrink-0 items-center py-6 sm:py-7"
+      className="flex shrink-0 items-center py-4 sm:py-7"
     >
       {ITEMS.map((item) => (
         <li
@@ -109,7 +100,7 @@ function MarqueeTrack({ ariaHidden = false }: { ariaHidden?: boolean }) {
 
           <span
             aria-hidden="true"
-            className="mx-10 sm:mx-14 w-2 h-2 rotate-45 rounded-[1px] bg-[#e54d1d] dark:bg-[#ff5c28] shrink-0"
+            className="mx-7 sm:mx-14 w-2 h-2 rotate-45 rounded-[1px] bg-[#e54d1d] dark:bg-[#ff5c28] shrink-0"
           />
         </li>
       ))}

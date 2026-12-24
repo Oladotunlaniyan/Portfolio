@@ -1,7 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
 import { PROFILE } from "@/lib/data";
+import { MaskLine, POWER3_OUT, POWER4_OUT } from "@/components/motion-primitives";
 import blockdagMicImg from "@/assets/hero-slides/hero-blockdag-mic.jpg";
 import gdscAlhikmahImg from "@/assets/hero-slides/hero-gdsc-alhikmah.jpg";
 import blockdagPodiumImg from "@/assets/hero-slides/hero-blockdag-podium.jpg";
@@ -49,8 +51,18 @@ const HERO_SLIDES: HeroSlide[] = [
 const SLIDE_DURATION_MS = 6500;
 
 const HeroSection = () => {
+  const sectionRef = useRef<HTMLElement | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  // Continuous scroll-linked parallax echoing imamabubakar.com .stage__photo
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
+  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "8%"]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.15]);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -80,12 +92,20 @@ const HeroSection = () => {
 
   return (
     <section
+      ref={sectionRef}
       id="top"
       aria-label="Introduction"
-      className="relative -mt-16 sm:-mt-20 min-h-[100svh] flex flex-col justify-end overflow-hidden bg-[#0a0a0a] text-[#f5f0eb] pt-28 pb-10 sm:pb-14 lg:pb-16"
+      className="relative min-h-[calc(100svh-4rem)] sm:min-h-[calc(100svh-5rem)] flex flex-col justify-end overflow-hidden bg-[#0a0a0a] text-[#f5f0eb] pt-12 sm:pt-16 pb-8 sm:pb-14 lg:pb-16"
     >
-      {/* Full-bleed crossfading solo speaking photography backdrop */}
-      <div className="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+      {/* Full-bleed crossfading solo speaking photography backdrop with scroll parallax */}
+      <motion.div
+        style={reducedMotion ? undefined : { y: bgY }}
+        initial={reducedMotion ? false : { scale: 1.08, opacity: 0.7 }}
+        animate={reducedMotion ? undefined : { scale: 1, opacity: 1 }}
+        transition={{ duration: 1.8, ease: POWER4_OUT }}
+        className="absolute inset-0 z-0 overflow-hidden will-change-transform"
+        aria-hidden="true"
+      >
         {HERO_SLIDES.map((slide, idx) => {
           const isActive = idx === activeIndex;
           const isNext = idx === (activeIndex + 1) % HERO_SLIDES.length;
@@ -115,50 +135,53 @@ const HeroSection = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/85 via-[#0a0a0a]/25 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/95 via-[#0a0a0a]/55 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a]/70 via-[#0a0a0a]/25 to-transparent" />
-      </div>
+      </motion.div>
 
-      {/* Foreground editorial copy */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6">
-        {/* Eyebrow */}
-        <p className="text-[11px] sm:text-xs uppercase tracking-[0.16em] font-medium text-[#f5f0eb]/75 mb-5 sm:mb-7">
-          {PROFILE.tagline}
-          <span className="mx-2 text-[#f5f0eb]/30" aria-hidden="true">
-            ·
-          </span>
-          <span>Nigeria</span>
-        </p>
-
-        {/* Monumental editorial headline: 4 lines on mobile, 2 lines on desktop */}
-        <h1 className="font-display font-semibold tracking-[-0.025em] leading-[0.94] text-[clamp(3.4rem,15vw,8.25rem)] text-[#f5f0eb]">
+      {/* Foreground editorial copy with masked line reveal & gentle scroll fade */}
+      <motion.div
+        style={reducedMotion ? undefined : { y: contentY, opacity: contentOpacity }}
+        className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-6 will-change-transform"
+      >
+        {/* Monumental editorial headline with masked bottom-up line reveal */}
+        <h1 className="font-display font-semibold tracking-[-0.025em] leading-[0.94] text-[clamp(2.85rem,13.5vw,8.25rem)] text-[#f5f0eb]">
           <span className="sr-only">
             {PROFILE.name} — Building tools people love.
           </span>
           <span className="hero-headline block" aria-hidden="true">
-            <span className="block">
-              Building{" "}
-              <span className="block sm:inline">tools</span>
-            </span>
-            <span className="block">
-              <span className="block sm:inline">people </span>
-              <em className="italic font-semibold text-[#ff5c28]">love.</em>
-            </span>
+            <MaskLine as="div" immediate delay={0.14} duration={1.15}>
+              <span>
+                Building{" "}
+                <span className="block sm:inline">tools</span>
+              </span>
+            </MaskLine>
+            <MaskLine as="div" immediate delay={0.26} duration={1.15}>
+              <span>
+                <span className="block sm:inline">people </span>
+                <em className="italic font-semibold text-[#ff5c28]">love.</em>
+              </span>
+            </MaskLine>
           </span>
         </h1>
 
         {/* Bottom foot row: brief intro left + slide controls/caption & SCROLL ↓ right */}
-        <div className="mt-10 sm:mt-14 flex flex-col sm:flex-row sm:items-end justify-between gap-6 sm:gap-8">
+        <motion.div
+          initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+          animate={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+          transition={{ duration: 0.95, delay: 0.44, ease: POWER3_OUT }}
+          className="mt-8 sm:mt-14 flex flex-col sm:flex-row sm:items-end justify-between gap-6 sm:gap-8"
+        >
           <p className="max-w-[34ch] sm:max-w-[38ch] text-[15px] sm:text-xl leading-relaxed text-[#f5f0eb]/80 font-normal">
             Four years across software engineering, technical writing, and community leadership — educating people and developers on how things work.
           </p>
 
-          <div className="flex items-end justify-between sm:justify-end gap-6 sm:gap-8 shrink-0">
+          <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-end sm:gap-8 min-w-0 sm:shrink-0">
             {/* Quiet slide indicators + active event caption */}
-            <div className="flex flex-col sm:items-end gap-2">
-              <p className="text-[11px] uppercase tracking-[0.12em] text-[#f5f0eb]/60 whitespace-nowrap">
+            <div className="flex flex-col items-start sm:items-end gap-1.5 min-w-0 max-w-full">
+              <p className="text-[10.5px] sm:text-[11px] uppercase tracking-[0.12em] text-[#f5f0eb]/65 leading-snug sm:whitespace-nowrap transition-opacity duration-500">
                 {activeSlide.caption}
               </p>
               <div
-                className="flex items-center gap-1.5"
+                className="flex items-center gap-0.5"
                 role="tablist"
                 aria-label="Hero slideshow images"
               >
@@ -172,13 +195,13 @@ const HeroSection = () => {
                       aria-selected={isActive}
                       aria-label={`Show slide ${idx + 1}: ${slide.caption}`}
                       onClick={() => setActiveIndex(idx)}
-                      className="group py-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#ff5c28] focus-visible:outline-offset-2"
+                      className="group py-2.5 px-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#ff5c28] focus-visible:outline-offset-2"
                     >
                       <span
-                        className={`block h-[2px] rounded-full transition-all duration-500 ${
+                        className={`block h-[2px] rounded-full transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           isActive
                             ? "w-7 bg-[#ff5c28]"
-                            : "w-3 bg-[#f5f0eb]/30 group-hover:bg-[#f5f0eb]/65"
+                            : "w-3.5 bg-[#f5f0eb]/30 group-hover:bg-[#f5f0eb]/65"
                         }`}
                       />
                     </button>
@@ -190,13 +213,16 @@ const HeroSection = () => {
             <a
               href="#about"
               onClick={handleScrollDown}
-              className="text-[11px] sm:text-xs uppercase tracking-[0.16em] font-medium text-[#f5f0eb]/75 hover:text-[#f5f0eb] transition-colors shrink-0 whitespace-nowrap pb-1"
+              className="group text-[11px] sm:text-xs uppercase tracking-[0.16em] font-medium text-[#f5f0eb]/75 hover:text-[#f5f0eb] transition-colors shrink-0 whitespace-nowrap py-1.5 sm:pb-1"
             >
-              Scroll ↓
+              Scroll{" "}
+              <span className="inline-block transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0.5">
+                ↓
+              </span>
             </a>
           </div>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </section>
   );
 };

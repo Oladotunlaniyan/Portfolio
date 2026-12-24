@@ -1,57 +1,73 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, Mic, Users, Video, FileText, CheckCircle2, ArrowUpRight, Youtube } from "lucide-react";
 import { DEVREL_PILLARS, TALKS, PROFILE } from "@/lib/data";
+import {
+  MaskLine,
+  Reveal,
+  StaggerGroup,
+  StaggerItem,
+} from "@/components/motion-primitives";
 
 export default function DevRelPage() {
   return (
-    <div className="py-12 sm:py-20 px-6 transition-colors duration-500">
-      <div className="max-w-7xl mx-auto space-y-20">
+    <div className="py-10 sm:py-20 px-5 sm:px-6 transition-colors duration-500">
+      <div className="max-w-7xl mx-auto space-y-14 sm:space-y-20">
         {/* Header */}
-        <div className="max-w-3xl space-y-5">
-          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
-            <span>Advocacy &amp; Education</span>
-            <span aria-hidden="true">·</span>
-            <span>Developer Relations</span>
-          </div>
+        <div className="max-w-3xl space-y-4 sm:space-y-5">
+          <Reveal immediate y={16} duration={0.85}>
+            <div className="inline-flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+              <span>Advocacy &amp; Education</span>
+              <span aria-hidden="true">·</span>
+              <span>Developer Relations</span>
+            </div>
+          </Reveal>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-neutral-900 dark:text-white">
-            Developer Relations &amp; Advocacy
+            <MaskLine immediate delay={0.1} duration={1.12}>
+              Developer Relations &amp; Advocacy
+            </MaskLine>
           </h1>
-          <p className="text-lg sm:text-xl text-neutral-600 dark:text-neutral-400 font-light leading-relaxed">
-            Bridging the gap between engineering teams and developer communities. I combine deep software engineering rigor with clear, empathetic storytelling to build developer tools people love—and teach them why.
-          </p>
+          <Reveal immediate y={22} delay={0.22} duration={0.95}>
+            <p className="text-lg sm:text-xl text-neutral-600 dark:text-neutral-400 font-light leading-relaxed">
+              Bridging the gap between engineering teams and developer communities. I combine deep software engineering rigor with clear, empathetic storytelling to build developer tools people love—and teach them why.
+            </p>
+          </Reveal>
         </div>
 
         {/* DevRel Philosophy Manifesto Box */}
-        <div className="p-8 sm:p-12 rounded-3xl border border-neutral-200 dark:border-white/10 bg-linear-to-br from-neutral-50 via-white to-neutral-100 dark:from-neutral-900/80 dark:via-neutral-900/40 dark:to-neutral-950">
-          <div className="max-w-3xl space-y-6">
-            <span className="text-xs font-mono uppercase tracking-widest text-neutral-400">
-              DevRel Manifesto
-            </span>
-            <blockquote className="text-2xl sm:text-3xl md:text-4xl font-light text-neutral-900 dark:text-white leading-tight italic">
-              &ldquo;The best developer experience is seamless and respectful of time. Great advocacy isn&apos;t marketing—it&apos;s removing friction so engineers can build great things.&rdquo;
-            </blockquote>
-            <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 font-light leading-relaxed">
-              In my 4 years working with developer communities and software projects, I have seen that adoption does not come from buzzwords; it comes from reliable docs, working sample repos, respectful feedback loops, and human connection on stage and in code reviews.
-            </p>
+        <Reveal y={36} duration={1.0}>
+          <div className="p-6 sm:p-12 rounded-3xl border border-neutral-200 dark:border-white/10 bg-linear-to-br from-neutral-50 via-white to-neutral-100 dark:from-neutral-900/80 dark:via-neutral-900/40 dark:to-neutral-950">
+            <div className="max-w-3xl space-y-6">
+              <span className="text-xs font-mono uppercase tracking-widest text-neutral-400">
+                DevRel Manifesto
+              </span>
+              <blockquote className="text-2xl sm:text-3xl md:text-4xl font-light text-neutral-900 dark:text-white leading-tight italic">
+                &ldquo;The best developer experience is seamless and respectful of time. Great advocacy isn&apos;t marketing—it&apos;s removing friction so engineers can build great things.&rdquo;
+              </blockquote>
+              <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 font-light leading-relaxed">
+                In my 4 years working with developer communities and software projects, I have seen that adoption does not come from buzzwords; it comes from reliable docs, working sample repos, respectful feedback loops, and human connection on stage and in code reviews.
+              </p>
+            </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* 3 Pillars */}
         <div className="space-y-8">
-          <div className="space-y-2">
-            <span className="text-xs uppercase tracking-widest font-mono text-neutral-500 dark:text-neutral-400">
-              Methodology
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-neutral-900 dark:text-white">
-              The Three Pillars of My Approach
-            </h2>
-          </div>
+          <Reveal y={26}>
+            <div className="space-y-2">
+              <span className="text-xs uppercase tracking-widest font-mono text-neutral-500 dark:text-neutral-400">
+                Methodology
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-neutral-900 dark:text-white">
+                <MaskLine>The Three Pillars of My Approach</MaskLine>
+              </h2>
+            </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <StaggerGroup stagger={0.09} className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-8">
             {DEVREL_PILLARS.map((pillar) => (
+              <StaggerItem key={pillar.number} y={32} duration={0.9} className="h-full">
               <div
-                key={pillar.number}
-                className="p-8 rounded-2xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-neutral-900/50 space-y-6 flex flex-col justify-between"
+                className="h-full p-5 sm:p-8 rounded-2xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-neutral-900/50 space-y-5 sm:space-y-6 flex flex-col justify-between"
               >
                 <div className="space-y-4">
                   <div className="text-xs font-mono text-neutral-400 dark:text-neutral-500">
@@ -74,8 +90,9 @@ export default function DevRelPage() {
                   ))}
                 </div>
               </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
 
         {/* Speaking Engagements & Keynotes */}
@@ -112,7 +129,7 @@ export default function DevRelPage() {
                   </div>
                 </div>
 
-                <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
+                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between text-xs text-neutral-400 font-mono">
                       <span>{talk.venue}</span>
@@ -145,13 +162,13 @@ export default function DevRelPage() {
         </div>
 
         {/* Video & Workshop Content Spotlight */}
-        <div className="p-8 sm:p-12 rounded-3xl border border-neutral-200 dark:border-white/10 bg-neutral-900 text-white flex flex-col lg:flex-row items-center justify-between gap-8">
+        <div className="p-6 sm:p-12 rounded-3xl border border-neutral-200 dark:border-white/10 bg-neutral-900 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
           <div className="space-y-4 max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-amber-400">
               <Video className="w-4 h-4" />
               <span>Video Tutorials &amp; Masterclasses</span>
             </div>
-            <h3 className="text-3xl font-light tracking-tight">
+            <h3 className="text-2xl sm:text-3xl font-light tracking-tight">
               Developer Education on YouTube
             </h3>
             <p className="text-sm text-neutral-400 font-light leading-relaxed">
@@ -163,7 +180,7 @@ export default function DevRelPage() {
             href={PROFILE.socials.youtube}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 py-3.5 rounded-xl bg-white text-neutral-900 font-medium text-sm hover:bg-neutral-200 transition-colors inline-flex items-center gap-2.5 shrink-0"
+            className="w-full sm:w-auto justify-center min-h-[46px] px-6 py-3.5 rounded-xl bg-white text-neutral-900 font-medium text-sm hover:bg-neutral-200 transition-colors inline-flex items-center gap-2.5 shrink-0"
           >
             <Youtube className="w-5 h-5 text-red-600" />
             <span>Visit @laniyanabdulqawi</span>
@@ -172,12 +189,12 @@ export default function DevRelPage() {
         </div>
 
         {/* Open Source DevRel Guides (from dxdevrel_guides) */}
-        <div className="p-8 sm:p-10 rounded-3xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-neutral-900/40 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="space-y-2 text-center sm:text-left">
+        <div className="p-6 sm:p-10 rounded-3xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-neutral-900/40 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="space-y-2 text-left">
             <div className="text-xs font-mono uppercase tracking-widest text-neutral-400">
               Open Source Advocacy
             </div>
-            <h3 className="text-2xl font-light text-neutral-900 dark:text-white">
+            <h3 className="text-xl sm:text-2xl font-light text-neutral-900 dark:text-white">
               dxdevrel_guides &amp; Developer Best Practices
             </h3>
             <p className="text-sm text-neutral-600 dark:text-neutral-400 font-light max-w-xl">
@@ -188,7 +205,7 @@ export default function DevRelPage() {
             href="https://github.com/Tabintel/dxdevrel_guides"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 py-3 rounded-xl border border-neutral-200 dark:border-white/15 hover:bg-neutral-100 dark:hover:bg-white/10 text-neutral-900 dark:text-white text-xs font-medium transition-colors inline-flex items-center gap-2 shrink-0"
+            className="w-full sm:w-auto justify-center min-h-[46px] px-6 py-3 rounded-xl border border-neutral-200 dark:border-white/15 hover:bg-neutral-100 dark:hover:bg-white/10 text-neutral-900 dark:text-white text-xs font-medium transition-colors inline-flex items-center gap-2 shrink-0"
           >
             <span>Explore dxdevrel_guides</span>
             <ArrowUpRight className="w-4 h-4" />
@@ -251,7 +268,7 @@ export default function DevRelPage() {
           </p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 font-medium text-sm hover:opacity-90 transition-opacity"
+            className="w-full sm:w-auto justify-center min-h-[46px] inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 font-medium text-sm hover:opacity-90 transition-opacity"
           >
             <span>Discuss DevRel Collaboration</span>
             <ArrowRight className="w-4 h-4" />

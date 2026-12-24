@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Mail, Copy, Check, Github, Linkedin, Twitter, Youtube, Instagram, Send, MapPin, Clock, ArrowUpRight } from "lucide-react";
 import { PROFILE } from "@/lib/data";
+import { MaskLine, Reveal } from "@/components/motion-primitives";
 
 const ENQUIRY_TYPES = [
   "Speaking Engagement / Keynote",
@@ -42,29 +43,35 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="py-12 sm:py-20 px-6 transition-colors duration-500">
-      <div className="max-w-7xl mx-auto space-y-16">
+    <div className="py-10 sm:py-20 px-5 sm:px-6 transition-colors duration-500">
+      <div className="max-w-7xl mx-auto space-y-12 sm:space-y-16">
         {/* Header */}
         <div className="max-w-3xl space-y-5">
-          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
-            <span>Get in Touch</span>
-            <span aria-hidden="true">·</span>
-            <span>Professional Enquiries</span>
-          </div>
+          <Reveal immediate y={16} duration={0.85}>
+            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+              <span>Get in Touch</span>
+              <span aria-hidden="true">·</span>
+              <span>Professional Enquiries</span>
+            </div>
+          </Reveal>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-neutral-900 dark:text-white">
-            Let&apos;s Build Together
+            <MaskLine immediate delay={0.1} duration={1.12}>
+              Let&apos;s Build Together
+            </MaskLine>
           </h1>
-          <p className="text-lg sm:text-xl text-neutral-600 dark:text-neutral-400 font-light leading-relaxed">
-            Whether you&apos;re looking to hire a Developer Advocate, invite me to keynote your conference, commission technical documentation, or collaborate on open source—my inbox is always open.
-          </p>
+          <Reveal immediate y={22} delay={0.22} duration={0.95}>
+            <p className="text-lg sm:text-xl text-neutral-600 dark:text-neutral-400 font-light leading-relaxed">
+              Whether you&apos;re looking to hire a Developer Advocate, invite me to keynote your conference, commission technical documentation, or collaborate on open source—my inbox is always open.
+            </p>
+          </Reveal>
         </div>
 
         {/* Grid: Contact Methods & Interactive Form */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Direct Info & Social Channels */}
-          <div className="lg:col-span-5 space-y-8">
+          <Reveal immediate y={32} delay={0.18} duration={1.0} className="lg:col-span-5 space-y-8">
             {/* Primary Email Card */}
-            <div className="p-8 rounded-2xl border border-neutral-200 dark:border-white/10 bg-neutral-50/70 dark:bg-neutral-900/40 space-y-4">
+            <div className="p-5 sm:p-8 rounded-2xl border border-neutral-200 dark:border-white/10 bg-neutral-50/70 dark:bg-neutral-900/40 space-y-4">
               <span className="text-xs font-mono uppercase tracking-wider text-neutral-400">
                 Direct Email
               </span>
@@ -83,7 +90,7 @@ export default function ContactPage() {
               <div className="pt-2 flex flex-wrap items-center gap-3">
                 <button
                   onClick={handleCopyEmail}
-                  className="px-4 py-2 text-xs font-medium rounded-lg border border-neutral-200 dark:border-white/15 bg-white dark:bg-white/10 hover:bg-neutral-100 dark:hover:bg-white/20 transition-colors inline-flex items-center gap-2 text-neutral-800 dark:text-neutral-200"
+                  className="min-h-[44px] px-4 py-2 text-xs font-medium rounded-lg border border-neutral-200 dark:border-white/15 bg-white dark:bg-white/10 hover:bg-neutral-100 dark:hover:bg-white/20 transition-colors inline-flex items-center gap-2 text-neutral-800 dark:text-neutral-200 cursor-pointer"
                 >
                   {copied ? (
                     <>
@@ -100,7 +107,7 @@ export default function ContactPage() {
 
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="px-4 py-2 text-xs font-medium rounded-lg bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:opacity-90 transition-opacity inline-flex items-center gap-1.5"
+                  className="min-h-[44px] px-4 py-2 text-xs font-medium rounded-lg bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:opacity-90 transition-opacity inline-flex items-center gap-1.5"
                 >
                   <Mail className="w-3.5 h-3.5" />
                   <span>Send Mail</span>
@@ -219,10 +226,10 @@ export default function ContactPage() {
                 </a>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Column: Interactive Inquiry Form */}
-          <div className="lg:col-span-7 p-8 sm:p-10 rounded-3xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-neutral-900/50 shadow-sm">
+          <Reveal immediate y={36} delay={0.28} duration={1.05} className="lg:col-span-7 p-5 sm:p-10 rounded-2xl sm:rounded-3xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-neutral-900/50 shadow-sm">
             {submitted ? (
               <div className="py-12 text-center space-y-6">
                 <div className="w-14 h-14 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 mx-auto flex items-center justify-center">
@@ -285,7 +292,7 @@ export default function ContactPage() {
                   <select
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-neutral-800 text-sm text-neutral-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-neutral-400 dark:focus:ring-white/20 transition-all"
+                    className="w-full min-h-[46px] px-4 py-3 rounded-xl border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-neutral-800 text-base sm:text-sm text-neutral-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-neutral-400 dark:focus:ring-white/20 transition-all"
                   >
                     {ENQUIRY_TYPES.map((type) => (
                       <option key={type} value={type}>
@@ -307,7 +314,7 @@ export default function ContactPage() {
                       placeholder="e.g. Jane Doe"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-neutral-800 text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:outline-hidden focus:ring-2 focus:ring-neutral-400 dark:focus:ring-white/20 transition-all"
+                      className="w-full min-h-[46px] px-4 py-3 rounded-xl border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-neutral-800 text-base sm:text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:outline-hidden focus:ring-2 focus:ring-neutral-400 dark:focus:ring-white/20 transition-all"
                     />
                   </div>
 
@@ -321,7 +328,7 @@ export default function ContactPage() {
                       placeholder="e.g. jane@company.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-neutral-800 text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:outline-hidden focus:ring-2 focus:ring-neutral-400 dark:focus:ring-white/20 transition-all"
+                      className="w-full min-h-[46px] px-4 py-3 rounded-xl border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-neutral-800 text-base sm:text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:outline-hidden focus:ring-2 focus:ring-neutral-400 dark:focus:ring-white/20 transition-all"
                     />
                   </div>
                 </div>
@@ -336,7 +343,7 @@ export default function ContactPage() {
                     placeholder="e.g. Acme Tech, University Chapter, Conference Organizer"
                     value={formData.organization}
                     onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-neutral-800 text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:outline-hidden focus:ring-2 focus:ring-neutral-400 dark:focus:ring-white/20 transition-all"
+                    className="w-full min-h-[46px] px-4 py-3 rounded-xl border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-neutral-800 text-base sm:text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:outline-hidden focus:ring-2 focus:ring-neutral-400 dark:focus:ring-white/20 transition-all"
                   />
                 </div>
 
@@ -351,7 +358,7 @@ export default function ContactPage() {
                     placeholder="Tell me about your project, timeline, audience, or collaboration ideas..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-neutral-800 text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:outline-hidden focus:ring-2 focus:ring-neutral-400 dark:focus:ring-white/20 transition-all resize-y"
+                    className="w-full px-4 py-3 rounded-xl border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-neutral-800 text-base sm:text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:outline-hidden focus:ring-2 focus:ring-neutral-400 dark:focus:ring-white/20 transition-all resize-y"
                   />
                 </div>
 
@@ -365,7 +372,7 @@ export default function ContactPage() {
                 </button>
               </form>
             )}
-          </div>
+          </Reveal>
         </div>
       </div>
     </div>

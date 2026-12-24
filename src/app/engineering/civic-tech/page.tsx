@@ -21,13 +21,13 @@ export default function CivicTechPage() {
   const [isDonationModalOpen, setIsDonationModalOpen] = useState(false);
 
   return (
-    <div className="py-12 sm:py-20 px-6 transition-colors duration-500">
-      <div className="max-w-7xl mx-auto space-y-20">
+    <div className="py-10 sm:py-20 px-5 sm:px-6 transition-colors duration-500">
+      <div className="max-w-7xl mx-auto space-y-14 sm:space-y-20">
         {/* Navigation Breadcrumb / Parent link */}
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/studio"
-            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 min-h-[40px] text-xs font-mono uppercase tracking-wider text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Studio</span>
@@ -54,10 +54,10 @@ export default function CivicTechPage() {
           </blockquote>
 
           {/* Primary CTA */}
-          <div className="pt-2 flex flex-wrap items-center gap-4">
+          <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
             <button
               onClick={() => setIsDonationModalOpen(true)}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-sm font-medium hover:opacity-90 transition-opacity shadow-sm cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-3 rounded-xl bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-sm font-medium hover:opacity-90 transition-opacity shadow-sm cursor-pointer"
             >
               <HeartHandshake className="w-4 h-4 text-emerald-400 dark:text-emerald-600" />
               <span>Support Civic Tech</span>
@@ -65,7 +65,7 @@ export default function CivicTechPage() {
 
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-neutral-300 dark:border-white/15 text-neutral-700 dark:text-neutral-300 text-sm font-medium hover:bg-neutral-100 dark:hover:bg-white/5 transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-3 rounded-xl border border-neutral-300 dark:border-white/15 text-neutral-700 dark:text-neutral-300 text-sm font-medium hover:bg-neutral-100 dark:hover:bg-white/5 transition-colors"
             >
               <span>Explore Initiatives</span>
               <ArrowRight className="w-4 h-4" />
@@ -74,7 +74,7 @@ export default function CivicTechPage() {
         </div>
 
         {/* Civic Tech Philosophy Pillars */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 p-8 rounded-2xl border border-neutral-200 dark:border-white/10 bg-neutral-50/60 dark:bg-neutral-900/40">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 p-5 sm:p-8 rounded-2xl border border-neutral-200 dark:border-white/10 bg-neutral-50/60 dark:bg-neutral-900/40">
           <div className="space-y-3">
             <div className="w-10 h-10 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 flex items-center justify-center text-emerald-700 dark:text-emerald-400">
               <LifeBuoy className="w-5 h-5" />
@@ -150,7 +150,7 @@ export default function CivicTechPage() {
                         className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-700"
                         referrerPolicy="no-referrer"
                       />
-                      <div className="absolute top-4 left-4 flex items-center gap-2">
+                      <div className="absolute top-3 left-3 right-3 flex flex-wrap items-center gap-2">
                         <span className="bg-black/80 backdrop-blur-xs text-white text-xs font-mono px-3 py-1 rounded-md border border-white/20">
                           {project.category}
                         </span>
@@ -161,7 +161,7 @@ export default function CivicTechPage() {
                     </div>
 
                     {/* Detailed Initiative Breakdown */}
-                    <div className="lg:col-span-7 p-8 sm:p-10 flex flex-col justify-between space-y-8">
+                    <div className="lg:col-span-7 p-5 sm:p-10 flex flex-col justify-between space-y-6 sm:space-y-8">
                       <div className="space-y-6">
                         {/* Title and Links */}
                         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
@@ -270,7 +270,7 @@ export default function CivicTechPage() {
         </div>
 
         {/* Support Callout Banner */}
-        <div className="p-8 sm:p-12 rounded-3xl border border-emerald-500/20 bg-neutral-950 text-white relative overflow-hidden">
+        <div className="p-6 sm:p-12 rounded-3xl border border-emerald-500/20 bg-neutral-950 text-white relative overflow-hidden">
           <div className="relative z-10 max-w-2xl space-y-4">
             <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-400">
               <HeartHandshake className="w-4 h-4" />
@@ -282,17 +282,17 @@ export default function CivicTechPage() {
             <p className="text-sm sm:text-base text-neutral-400 font-light leading-relaxed">
               Civic technology initiatives don&apos;t charge users, sell advertising, or harvest private data. Your backing directly funds domain hosting, low-latency relay servers, mapping API quotas, and field research.
             </p>
-            <div className="pt-3 flex flex-wrap items-center gap-4">
+            <div className="pt-3 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
               <button
                 onClick={() => setIsDonationModalOpen(true)}
-                className="px-6 py-3 rounded-xl bg-white text-neutral-950 text-sm font-medium hover:bg-neutral-200 transition-colors inline-flex items-center gap-2 cursor-pointer"
+                className="min-h-[46px] px-6 py-3 rounded-xl bg-white text-neutral-950 text-sm font-medium hover:bg-neutral-200 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <HeartHandshake className="w-4 h-4 text-emerald-600" />
                 <span>Support Civic Tech</span>
               </button>
               <Link
                 href="/contact"
-                className="px-5 py-3 rounded-xl border border-white/20 text-white text-sm font-medium hover:bg-white/10 transition-colors"
+                className="min-h-[46px] inline-flex items-center justify-center px-5 py-3 rounded-xl border border-white/20 text-white text-sm font-medium hover:bg-white/10 transition-colors"
               >
                 Discuss Partnership or Grant
               </Link>

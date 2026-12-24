@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import ThemeToggle from "@/components/themetoggle";
@@ -11,31 +11,33 @@ const NAV_LINKS = [
   { href: "/studio", label: "Studio" },
   { href: "/communities", label: "Community" },
   { href: "/blog", label: "Blog" },
+  { href: "/about", label: "About" },
 ];
 
 export default function Navbar() {
   const pathname = usePathname() || "/";
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [pastHero, setPastHero] = useState(false);
+  const [openForPathname, setOpenForPathname] = useState<string | null>(null);
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 20);
-      setPastHero(y > Math.max(240, window.innerHeight - 96));
-    };
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleScroll);
-    };
-  }, [pathname]);
+  const mobileMenuOpen = openForPathname === pathname;
+  const setMobileMenuOpen = (next: boolean) => {
+    setOpenForPathname(next ? pathname : null);
+  };
 
-  const overDarkHero = pathname === "/" && !pastHero && !mobileMenuOpen;
+  // Lock background scroll & close on Escape while mobile menu is open
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenForPathname(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [mobileMenuOpen]);
 
   const isLinkActive = (href: string) => {
     if (href === "/studio") {
@@ -46,31 +48,15 @@ export default function Navbar() {
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          overDarkHero
-            ? "bg-transparent border-b border-transparent"
-            : scrolled
-            ? "bg-[#faf9f6]/90 dark:bg-[#0a0a0a]/90 backdrop-blur-md border-b border-neutral-200/70 dark:border-white/10 shadow-xs"
-            : "bg-[#faf9f6]/75 dark:bg-[#0a0a0a]/75 backdrop-blur-xs border-b border-transparent"
-        }`}
-      >
-        <div
-          className={`max-w-7xl mx-auto px-6 flex items-center justify-between gap-6 transition-[height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            scrolled ? "h-14 sm:h-16" : "h-16 sm:h-20"
-          }`}
-        >
+      <header className="fixed top-0 left-0 right-0 z-50 bg-[#faf9f6]/92 dark:bg-[#0a0a0a]/92 backdrop-blur-md border-b border-neutral-200/70 dark:border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-3 sm:gap-6 h-16 sm:h-20">
           {/* Left: Brand Wordmark */}
           <Link
             href="/"
             onClick={() => setMobileMenuOpen(false)}
-            className="group flex items-center gap-0.5 whitespace-nowrap shrink-0"
+            className="group flex items-center gap-0.5 whitespace-nowrap shrink-0 min-h-[44px]"
           >
-            <span
-              className={`text-base sm:text-lg font-medium tracking-tight transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 ${
-                overDarkHero ? "text-[#f5f0eb]" : "text-neutral-900 dark:text-[#f5f0eb]"
-              }`}
-            >
+            <span className="text-[15px] sm:text-lg font-medium tracking-tight text-neutral-900 dark:text-[#f5f0eb] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5">
               Laniyan Abdul-Qawi
             </span>
             <span
@@ -82,8 +68,9 @@ export default function Navbar() {
           </Link>
 
           {/* Right: Desktop Nav Links, Theme Toggle & CTA */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <nav
+              aria-label="Primary navigation"
               className="hidden lg:flex items-center gap-1 isolate mr-2"
               onMouseLeave={() => setHoveredHref(null)}
             >
@@ -97,11 +84,7 @@ export default function Navbar() {
                     href={link.href}
                     onMouseEnter={() => setHoveredHref(link.href)}
                     className={`relative px-4 py-2 text-sm font-medium rounded-lg transition-colors duration-300 whitespace-nowrap shrink-0 ${
-                      overDarkHero
-                        ? isActive || hoveredHref === link.href
-                          ? "text-[#f5f0eb]"
-                          : "text-[#f5f0eb]/75 hover:text-[#f5f0eb]"
-                        : isActive || hoveredHref === link.href
+                      isActive || hoveredHref === link.href
                         ? "text-neutral-950 dark:text-[#f5f0eb]"
                         : "text-neutral-600 dark:text-neutral-400"
                     }`}
@@ -110,11 +93,7 @@ export default function Navbar() {
                       <motion.span
                         layoutId="navbar-hover-pill"
                         transition={{ type: "spring", stiffness: 165, damping: 24, mass: 0.9 }}
-                        className={`absolute inset-0 z-0 rounded-lg ${
-                          overDarkHero
-                            ? "bg-white/15"
-                            : "bg-neutral-200/70 dark:bg-white/10"
-                        }`}
+                        className="absolute inset-0 z-0 rounded-lg bg-neutral-200/70 dark:bg-white/10"
                       />
                     )}
 
@@ -132,15 +111,11 @@ export default function Navbar() {
               })}
             </nav>
 
-            <ThemeToggle inverted={overDarkHero} />
+            <ThemeToggle />
 
             <Link
               href="/contact"
-              className={`group hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] whitespace-nowrap shrink-0 ${
-                overDarkHero
-                  ? "text-[#0a0a0a] bg-[#f5f0eb] hover:bg-[#ff5c28] hover:text-white"
-                  : "text-white dark:text-[#0a0a0a] bg-neutral-950 dark:bg-[#f5f0eb] hover:bg-[#e54d1d] dark:hover:bg-[#ff5c28] dark:hover:text-white"
-              }`}
+              className="group hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] whitespace-nowrap shrink-0 text-white dark:text-[#0a0a0a] bg-neutral-950 dark:bg-[#f5f0eb] hover:bg-[#e54d1d] dark:hover:bg-[#ff5c28] dark:hover:text-white"
             >
               <span>Let&apos;s Talk</span>
               <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -149,12 +124,8 @@ export default function Navbar() {
             {/* Mobile hamburger button */}
             <button
               type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className={`lg:hidden p-2 rounded-lg transition-colors duration-300 ${
-                overDarkHero
-                  ? "text-[#f5f0eb] hover:bg-white/15"
-                  : "text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/10"
-              }`}
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="lg:hidden min-w-10 min-h-10 flex items-center justify-center rounded-lg transition-colors duration-200 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-white/10 active:bg-neutral-200/70 dark:active:bg-white/15 cursor-pointer"
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}
             >
@@ -176,52 +147,56 @@ export default function Navbar() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.35 }}
+              transition={{ duration: 0.25 }}
               onClick={() => setMobileMenuOpen(false)}
-              className="lg:hidden fixed inset-0 z-40 bg-black/40 backdrop-blur-xs"
+              className="lg:hidden fixed inset-0 z-40 bg-black/45 backdrop-blur-xs"
             />
             <motion.div
-              initial={{ opacity: 0, y: -12 }}
+              initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-              className={`lg:hidden fixed inset-x-0 z-50 ${
-                scrolled ? "top-14 sm:top-16" : "top-16 sm:top-20"
-              } bg-[#faf9f6]/98 dark:bg-[#0a0a0a]/98 backdrop-blur-xl border-b border-neutral-200 dark:border-neutral-800 p-6 shadow-xl`}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:hidden fixed inset-x-0 z-50 top-16 sm:top-20 max-h-[calc(100svh-4rem)] sm:max-h-[calc(100svh-5rem)] overflow-y-auto bg-[#faf9f6]/98 dark:bg-[#0a0a0a]/98 backdrop-blur-xl border-b border-neutral-200 dark:border-neutral-800 px-5 pt-4 pb-6 shadow-xl"
             >
-              <nav className="flex flex-col space-y-1">
+              <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
                 {NAV_LINKS.map((link, index) => {
                   const isActive = isLinkActive(link.href);
                   return (
                     <motion.div
                       key={link.href}
-                      initial={{ opacity: 0, x: -10 }}
+                      initial={{ opacity: 0, x: -8 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{
-                        delay: index * 0.06,
-                        duration: 0.32,
+                        delay: index * 0.04,
+                        duration: 0.24,
                         ease: [0.22, 1, 0.36, 1],
                       }}
                     >
                       <Link
                         href={link.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className={`block px-4 py-3 rounded-lg text-base font-medium transition-colors ${
+                        className={`flex items-center justify-between min-h-[48px] px-4 py-3 rounded-xl text-[16px] font-medium transition-colors ${
                           isActive
-                            ? "bg-neutral-100 dark:bg-white/10 text-neutral-900 dark:text-white font-semibold"
-                            : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-50 dark:hover:bg-white/5"
+                            ? "bg-neutral-200/65 dark:bg-white/10 text-neutral-950 dark:text-white font-semibold"
+                            : "text-neutral-700 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/5"
                         }`}
                       >
-                        {link.label}
+                        <span>{link.label}</span>
+                        {isActive && (
+                          <span
+                            aria-hidden="true"
+                            className="w-1.5 h-1.5 rounded-full bg-[#e54d1d] dark:bg-[#ff5c28]"
+                          />
+                        )}
                       </Link>
                     </motion.div>
                   );
                 })}
-                <div className="pt-4 mt-2 border-t border-neutral-200 dark:border-neutral-800">
+                <div className="pt-4 mt-3 border-t border-neutral-200 dark:border-neutral-800">
                   <Link
                     href="/contact"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="w-full flex items-center justify-center gap-2 py-3 px-4 text-sm font-medium rounded-xl text-white bg-neutral-950 dark:bg-[#f5f0eb] dark:text-[#0a0a0a] transition-opacity"
+                    className="w-full min-h-[48px] flex items-center justify-center gap-2 py-3 px-4 text-sm font-medium rounded-xl text-white bg-neutral-950 dark:bg-[#f5f0eb] dark:text-[#0a0a0a] active:scale-[0.99] transition-transform"
                   >
                     <span>Let&apos;s Talk</span>
                     <ArrowUpRight className="w-4 h-4" />

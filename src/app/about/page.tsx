@@ -1,357 +1,338 @@
 import Link from "next/link";
-import { ArrowRight, MapPin, GraduationCap, Briefcase, CheckCircle2, Building, Calendar } from "lucide-react";
-import heroImage from "@/assets/hero.jpg";
-import { PROFILE, EXPERIENCES, EDUCATION } from "@/lib/data";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { PROFILE } from "@/lib/data";
+import aboutPortrait from "@/assets/hero-slides/hero-blockdag-mic.jpg";
+import logosIlorinImg from "@/assets/screenshots/logos-ilorin.png";
+import openDesignersImg from "@/assets/project3.png";
+import devfestIlorinImg from "@/assets/project6.png";
+import {
+  MaskLine,
+  ParallaxFrame,
+  Reveal,
+  StaggerGroup,
+  StaggerItem,
+} from "@/components/motion-primitives";
 
-const MILESTONES = [
+const SHORT_FACTS = [
   {
-    period: "2025 — Present",
-    title: "Sovereign Web & Global Developer Advocacy",
-    description: "Spearheading local workshops on decentralized protocols (Logos, Waku P2P), speaking at Hult Prize OnCampus 2025, and exploring the frontiers of AI-assisted engineering workflows."
+    label: "Now",
+    value: "Learning & building in the AI space",
   },
   {
-    period: "2024",
-    title: "Platform Engineering & Large-Scale Conferences",
-    description: "Built the official web platform for Devfest Ilorin (1,000+ attendees), keynoted NACOSS Techfest to 500+ students, and formalized a bi-weekly technical writing and video tutorial cadence."
+    label: "Also",
+    value: "Steward, Logos Circle Ilorin · Co-Founder, Open Designers",
   },
   {
-    period: "2023",
-    title: "Community Technical Leadership & GDGOC Hub",
-    description: "Architected the open-source GDGOC Unilorin Resource Hub, mentored hundreds of rising student developers, and facilitated study jams across modern web engineering stacks."
+    label: "Prev.",
+    value: "Weekends of AI, AIESEC in Nigeria, SmartlearnNg, Hie-lite Technologies, Sow Academy",
   },
   {
-    period: "2021 — 2022",
-    title: "Foundational Software Engineering & EdTech",
-    description: "Co-founded and engineered Smartlearn's frontend (scaling to 1,000+ users), developed client platforms at Hie-lite Technologies, and tutored software engineering at Sow Academy."
-  }
-];
+    label: "Studied",
+    value: "B.Sc. Computer Science, University of Ilorin",
+  },
+] as const;
+
+const INITIATIVES = [
+  {
+    name: "Logos Circle Ilorin",
+    tag: "2025 — Present",
+    role: "Steward",
+    copy: "Combining hands-on technical education with local ecosystem development around decentralized, privacy-preserving, and sovereign technology.",
+    image: logosIlorinImg.src,
+    alt: "Logos Circle Ilorin community website preview",
+    href: "https://logos-ilorin-circle.vercel.app/",
+  },
+  {
+    name: "Open Designers",
+    tag: "2024 — Present",
+    role: "Co-Founder & Engineer",
+    copy: "A community-driven platform uniting designers and developers to collaborate, share open resources, and showcase work across Africa.",
+    image: openDesignersImg.src,
+    alt: "Open Designers platform interface preview",
+    href: "https://open-designers.org/",
+  },
+  {
+    name: "DevFest Ilorin",
+    tag: "2024 — 2025",
+    role: "Frontend Engineer",
+    copy: "Official web platform for North-Central Nigeria's largest developer conference, supporting schedules and registration for 1,000+ attendees.",
+    image: devfestIlorinImg.src,
+    alt: "DevFest Ilorin conference website preview",
+    href: "https://devfestilorin.com/",
+  },
+] as const;
 
 export default function AboutPage() {
   return (
-    <div className="py-12 sm:py-20 px-6 transition-colors duration-500">
-      <div className="max-w-7xl mx-auto space-y-24">
-        {/* Top Split: Narrative & Portrait */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Narrative (Left) */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
-              <span>Personal Narrative</span>
-              <span aria-hidden="true">·</span>
-              <span>Professional Journey</span>
-            </div>
+    <div className="bg-[#faf9f6] dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-[#f5f0eb] transition-colors">
+      {/* 1. Editorial Page Header */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-6 pt-10 sm:pt-24 lg:pt-28 pb-8 sm:pb-14">
+        <Reveal immediate y={16} duration={0.8}>
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#e54d1d] dark:text-[#ff5c28] mb-4 sm:mb-5">
+            About
+          </p>
+        </Reveal>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-neutral-900 dark:text-white leading-[1.1]">
-              Engineering Rigor Meets Empathic Advocacy
-            </h1>
+        <h1 className="font-display font-bold tracking-[-0.045em] leading-[0.96] text-[clamp(2.25rem,10.2vw,5.75rem)] text-neutral-950 dark:text-[#f5f0eb] max-w-[16ch] text-balance">
+          <MaskLine as="div" immediate delay={0.08} duration={1.12}>
+            Developer advocate,
+          </MaskLine>
+          <MaskLine as="div" immediate delay={0.18} duration={1.12}>
+            engineer, builder.
+          </MaskLine>
+        </h1>
 
-            <div className="space-y-4 text-base sm:text-lg text-neutral-600 dark:text-neutral-300 font-light leading-relaxed">
-              <p>
-                I&apos;m <strong className="font-medium text-neutral-900 dark:text-white">{PROFILE.fullName}</strong> (known across developer communities as <strong className="font-medium text-neutral-900 dark:text-white">{PROFILE.alias}</strong>). I&apos;ve spent over 4 years working at the dynamic intersection of code and community.
-              </p>
-              <p>
-                Throughout this journey, I have built systems that serve thousands of users and written documentation that engineers actually read and retain. The work splits naturally, yet both require the exact same rigor: one in programming languages, type contracts, and runtime performance; the other in clarity of thought, narrative structure, and empathy for the developer reading your guides.
-              </p>
-              <p>
-                From co-founding EdTech platforms like <strong className="font-medium text-neutral-900 dark:text-white">Smartlearn</strong> and engineering full-stack web applications at <strong className="font-medium text-neutral-900 dark:text-white">Hie-lite Technologies</strong>, to founding <strong className="font-medium text-neutral-900 dark:text-white">Dev League</strong> and leading technical initiatives for <strong className="font-medium text-neutral-900 dark:text-white">Google Developer Groups On Campus</strong>, I focus on building technology that lasts and communities that thrive.
-              </p>
-            </div>
+        <Reveal immediate y={22} delay={0.28} duration={0.95}>
+          <p className="mt-5 sm:mt-7 max-w-[54ch] text-base sm:text-xl leading-[1.55] text-neutral-600 dark:text-[#f5f0eb]/70 font-normal">
+            I&apos;m {PROFILE.name}. I build practical software, teach developers and everyday people how technology works, and grow technical communities across Nigeria.
+          </p>
+        </Reveal>
+      </section>
 
-            <div className="pt-4 flex flex-wrap items-center gap-4 text-xs font-mono text-neutral-500">
-              <div className="flex items-center gap-1.5">
-                <MapPin className="w-4 h-4 text-neutral-400" />
-                <span>{PROFILE.location}</span>
-              </div>
-              <span aria-hidden="true">·</span>
-              <span>Computer Science B.Sc. (Unilorin)</span>
-              <span aria-hidden="true">·</span>
-              <span>Available Globally</span>
-            </div>
-          </div>
-
-          {/* Portrait & Fast Facts (Right) */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="relative aspect-4/5 rounded-3xl overflow-hidden border border-neutral-200 dark:border-white/10 shadow-2xl bg-neutral-100 dark:bg-neutral-900">
+      {/* 2. Wide Editorial Portrait */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-6">
+        <Reveal immediate y={32} delay={0.22} duration={1.1}>
+          <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9] w-full overflow-hidden rounded-2xl sm:rounded-3xl bg-neutral-900">
+            <ParallaxFrame offset={26} className="w-full h-full">
               <img
-                src={heroImage.src}
-                alt={PROFILE.name}
-                className="w-full h-full object-cover"
+                src={aboutPortrait.src}
+                alt="Laniyan Abdul-Qawi speaking with a microphone on stage at the BlockDAG Hackathon, Ilorin Innovation Hub"
+                className="w-full h-full object-cover object-[42%_26%] scale-[1.12]"
                 referrerPolicy="no-referrer"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-6 left-6 right-6 text-white space-y-1">
-                <div className="text-xl font-medium tracking-tight">{PROFILE.name}</div>
-                <div className="text-xs text-neutral-300 font-mono">{PROFILE.tagline}</div>
-              </div>
-            </div>
+            </ParallaxFrame>
+          </div>
+        </Reveal>
+      </section>
 
-            {/* Quote Card */}
-            <div className="p-6 rounded-2xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-900/50">
-              <blockquote className="text-sm font-light text-neutral-700 dark:text-neutral-300 italic leading-relaxed">
-                &ldquo;The best user experience is invisible. You only notice it when it&apos;s absent.&rdquo;
-              </blockquote>
-            </div>
+      {/* 3. Sticky Short Facts + Long-Form Editorial Narrative */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-6 py-14 sm:py-28 lg:py-32">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          {/* Left Sticky Aside */}
+          <Reveal
+            className="lg:col-span-4 lg:sticky lg:top-28 self-start"
+            y={22}
+            duration={0.9}
+          >
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-neutral-500 dark:text-[#f5f0eb]/50 mb-5">
+              The short version
+            </p>
+            <ul className="space-y-5">
+              {SHORT_FACTS.map((fact) => (
+                <li key={fact.label} className="grid gap-1 text-[15px] leading-snug">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#e54d1d] dark:text-[#ff5c28]">
+                    {fact.label}
+                  </span>
+                  <span className="text-neutral-800 dark:text-[#f5f0eb]/88 max-w-[34ch]">
+                    {fact.value}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+
+          {/* Right Prose Chapters */}
+          <div className="lg:col-span-8 max-w-[66ch] text-[17px] sm:text-[18px] leading-[1.72] text-neutral-600 dark:text-[#f5f0eb]/72">
+            <Reveal y={32} duration={1.0} className="pb-10 sm:pb-12">
+              <h2 className="font-display font-semibold tracking-[-0.03em] leading-[1.08] text-3xl sm:text-4xl text-neutral-950 dark:text-[#f5f0eb] mb-5">
+                Where it started
+              </h2>
+              <p>
+                I studied Computer Science at the University of Ilorin and started teaching and building early in my degree. At{" "}
+                <strong className="font-semibold text-neutral-950 dark:text-[#f5f0eb]">
+                  Sow Academy
+                </strong>{" "}
+                (2022–2023), I taught web development fundamentals—HTML, CSS, modern JavaScript, and project-based problem solving—while building client interfaces at{" "}
+                <strong className="font-semibold text-neutral-950 dark:text-[#f5f0eb]">
+                  Hie-lite Technologies
+                </strong>{" "}
+                and mentoring junior developer interns.
+              </p>
+              <p className="mt-5">
+                Teaching while shipping software shaped how I think about engineering: if something is hard to explain clearly, it is usually harder to use than it needs to be.
+              </p>
+            </Reveal>
+
+            <Reveal
+              y={32}
+              duration={1.0}
+              className="border-t border-neutral-200/80 dark:border-white/10 pt-10 sm:pt-12 pb-10 sm:pb-12"
+            >
+              <h2 className="font-display font-semibold tracking-[-0.03em] leading-[1.08] text-3xl sm:text-4xl text-neutral-950 dark:text-[#f5f0eb] mb-5">
+                The work that shaped me
+              </h2>
+              <p>
+                I co-founded{" "}
+                <strong className="font-semibold text-neutral-950 dark:text-[#f5f0eb]">
+                  SmartlearnNg
+                </strong>
+                , serving as Lead Engineer and CTO as we built low-bandwidth, accessible React and Next.js experiences that onboarded over 1,000 learners in six months. Later, I built conference websites and the primary React application for{" "}
+                <strong className="font-semibold text-neutral-950 dark:text-[#f5f0eb]">
+                  AIESEC in Nigeria
+                </strong>{" "}
+                (serving 2,000+ members across 15 states) and shipped the official web platform for{" "}
+                <strong className="font-semibold text-neutral-950 dark:text-[#f5f0eb]">
+                  DevFest Ilorin
+                </strong>{" "}
+                for 1,000+ attendees.
+              </p>
+              <p className="mt-5">
+                Alongside engineering, I spent years organizing and speaking across campus and regional communities—from{" "}
+                <strong className="font-semibold text-neutral-950 dark:text-[#f5f0eb]">
+                  GDG On Campus Unilorin
+                </strong>{" "}
+                and{" "}
+                <strong className="font-semibold text-neutral-950 dark:text-[#f5f0eb]">
+                  NACOSS TechFest
+                </strong>{" "}
+                to{" "}
+                <strong className="font-semibold text-neutral-950 dark:text-[#f5f0eb]">
+                  Hult Prize OnCampus
+                </strong>
+                , where our university program was spotlighted as a Sub-Saharan Africa Program of the Year nominee.
+              </p>
+            </Reveal>
+
+            <Reveal
+              y={32}
+              duration={1.0}
+              className="border-t border-neutral-200/80 dark:border-white/10 pt-10 sm:pt-12"
+            >
+              <h2 className="font-display font-semibold tracking-[-0.03em] leading-[1.08] text-3xl sm:text-4xl text-neutral-950 dark:text-[#f5f0eb] mb-5">
+                What I do now
+              </h2>
+              <p>
+                I&apos;m currently learning and building in the AI space, exploring how AI works, experimenting with new tools and workflows, and building practical applications, automations, and AI agents. Previously, I led programme execution at{" "}
+                <strong className="font-semibold text-neutral-950 dark:text-[#f5f0eb]">
+                  Weekends of AI
+                </strong>
+                , where I helped design and run weekend cohorts that equipped participants with practical AI skills, from building websites and automations to experimenting with AI agents. I also steward{" "}
+                <strong className="font-semibold text-neutral-950 dark:text-[#f5f0eb]">
+                  Logos Circle Ilorin
+                </strong>
+                , running monthly meetups and hands-on sessions around decentralized and privacy-preserving technology, and co-lead{" "}
+                <strong className="font-semibold text-neutral-950 dark:text-[#f5f0eb]">
+                  Open Designers
+                </strong>
+                .
+              </p>
+              <p className="mt-5">
+                The rest of my time goes into writing technical essays, hosting livestreams and workshops, making educational videos on YouTube, and shipping software projects in Outpost that turn complex ideas into tools people can actually use.
+              </p>
+            </Reveal>
           </div>
         </div>
+      </section>
 
-        {/* Work Experience Section (From LinkedIn) */}
-        <div className="space-y-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
-                <Briefcase className="w-3.5 h-3.5" />
-                <span>Career History</span>
+      {/* 4. Initiatives & Platforms (3-Column Grid) */}
+      <section className="border-t border-neutral-200/80 dark:border-white/10 py-14 sm:py-24 lg:py-28">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 space-y-8 sm:space-y-12">
+          <Reveal y={26}>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#e54d1d] dark:text-[#ff5c28] mb-3">
+                  Initiatives
+                </p>
+                <h2 className="font-display font-semibold tracking-[-0.035em] leading-[1.04] text-3xl sm:text-4xl lg:text-5xl text-neutral-950 dark:text-[#f5f0eb]">
+                  <MaskLine>Communities &amp; platforms</MaskLine>
+                </h2>
               </div>
-              <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-neutral-900 dark:text-white">
-                Professional Experience
+              <Link
+                href="/studio"
+                className="group inline-flex items-center gap-1.5 text-sm font-medium text-neutral-600 dark:text-[#f5f0eb]/70 hover:text-[#e54d1d] dark:hover:text-[#ff5c28] transition-colors whitespace-nowrap shrink-0"
+              >
+                <span>See all builds in Outpost</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" aria-hidden="true" />
+              </Link>
+            </div>
+          </Reveal>
+
+          <StaggerGroup
+            stagger={0.09}
+            className="grid grid-cols-1 md:grid-cols-3 gap-6"
+          >
+            {INITIATIVES.map((item) => (
+              <StaggerItem key={item.name} y={34} duration={0.92} className="h-full">
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group h-full flex flex-col rounded-2xl overflow-hidden border border-neutral-200/80 dark:border-white/10 bg-white dark:bg-[#111111] transition-colors hover:border-neutral-300 dark:hover:border-white/25"
+                >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-100 dark:bg-neutral-900">
+                    <img
+                      src={item.image}
+                      alt={item.alt}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
+                  <div className="p-6 flex-1 flex flex-col">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-neutral-500 dark:text-[#f5f0eb]/50 tabular-nums">
+                      {item.tag}
+                    </p>
+                    <div className="mt-2.5 flex items-start justify-between gap-3">
+                      <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-neutral-950 dark:text-[#f5f0eb] group-hover:text-[#e54d1d] dark:group-hover:text-[#ff5c28] transition-colors">
+                        {item.name}
+                      </h3>
+                      <ArrowUpRight className="w-4 h-4 shrink-0 mt-1 text-neutral-400 group-hover:text-[#e54d1d] dark:group-hover:text-[#ff5c28] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                    </div>
+                    <p className="mt-1 font-mono text-xs text-[#e54d1d] dark:text-[#ff5c28]">
+                      {item.role}
+                    </p>
+                    <p className="mt-3 text-sm leading-relaxed text-neutral-600 dark:text-[#f5f0eb]/65">
+                      {item.copy}
+                    </p>
+                  </div>
+                </a>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+        </div>
+      </section>
+
+      {/* 5. Press & Organisers Split Band */}
+      <section className="border-t border-neutral-200/80 dark:border-white/10 py-14 sm:py-24">
+        <Reveal y={28} duration={0.95} className="max-w-7xl mx-auto px-5 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="lg:col-span-5">
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#e54d1d] dark:text-[#ff5c28] mb-3">
+                Press &amp; organisers
+              </p>
+              <h2 className="font-display font-semibold tracking-[-0.035em] leading-[1.06] text-3xl sm:text-4xl text-neutral-950 dark:text-[#f5f0eb] text-balance">
+                Need a bio or headshot?
               </h2>
             </div>
-            <p className="text-xs text-neutral-500 font-mono">
-              Engineering Roles · EdTech Ventures · Developer Mentorship
-            </p>
-          </div>
 
-          <div className="space-y-8">
-            {EXPERIENCES.map((exp) => (
-              <div
-                key={exp.id}
-                className="p-8 rounded-2xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-neutral-900/40 space-y-6 hover:shadow-lg dark:hover:border-white/20 transition-all duration-300"
-              >
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-                  <div className="space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <h3 className="text-2xl font-light text-neutral-900 dark:text-white">
-                        {exp.role}
-                      </h3>
-                      <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-neutral-100 dark:bg-white/10 text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-white/10">
-                        {exp.type}
-                      </span>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400 font-light">
-                      <span className="flex items-center gap-1.5 font-medium text-neutral-900 dark:text-white">
-                        <Building className="w-4 h-4 text-neutral-400" />
-                        {exp.company}
-                      </span>
-                      <span aria-hidden="true">·</span>
-                      <span className="flex items-center gap-1.5">
-                        <Calendar className="w-3.5 h-3.5 text-neutral-400" />
-                        {exp.period}
-                      </span>
-                      <span aria-hidden="true">·</span>
-                      <span>{exp.location}</span>
-                    </div>
-                  </div>
-                </div>
-
-                <p className="text-sm text-neutral-600 dark:text-neutral-300 font-light leading-relaxed">
-                  {exp.description}
-                </p>
-
-                {/* Key Achievements */}
-                <div className="space-y-2 pt-1">
-                  <span className="text-xs font-mono uppercase tracking-wider text-neutral-400">
-                    Key Deliverables &amp; Outcomes:
-                  </span>
-                  <ul className="space-y-2">
-                    {exp.achievements.map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-2.5 text-xs text-neutral-600 dark:text-neutral-300 font-light">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-neutral-400 shrink-0 mt-0.5" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Tech & Competencies */}
-                <div className="pt-4 border-t border-neutral-100 dark:border-white/10 flex flex-wrap items-center gap-2 text-xs font-mono text-neutral-500">
-                  {exp.skills.map((skill, sIdx) => (
-                    <span key={skill}>
-                      {skill}
-                      {sIdx < exp.skills.length - 1 ? " ·" : ""}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Education Section (From LinkedIn) */}
-        <div className="space-y-8">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
-              <GraduationCap className="w-3.5 h-3.5" />
-              <span>Academic Foundation</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-neutral-900 dark:text-white">
-              Education
-            </h2>
-          </div>
-
-          <div className="p-8 sm:p-10 rounded-2xl border border-neutral-200 dark:border-white/10 bg-linear-to-br from-neutral-50 via-white to-neutral-100/60 dark:from-neutral-900/60 dark:via-neutral-900/30 dark:to-neutral-950 space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-              <div className="space-y-1">
-                <div className="text-2xl font-light text-neutral-900 dark:text-white">
-                  {EDUCATION.degree} in {EDUCATION.field}
-                </div>
-                <div className="text-base text-neutral-700 dark:text-neutral-300 font-medium">
-                  {EDUCATION.institution}
-                </div>
-              </div>
-              <div className="text-xs font-mono text-neutral-500 sm:text-right">
-                <div>{EDUCATION.location}</div>
-                <div className="text-neutral-400">{EDUCATION.period}</div>
-              </div>
-            </div>
-
-            <p className="text-sm text-neutral-600 dark:text-neutral-400 font-light leading-relaxed">
-              {EDUCATION.details}
-            </p>
-
-            <div className="space-y-2 pt-2 border-t border-neutral-200/60 dark:border-white/10">
-              <span className="text-xs font-mono uppercase tracking-wider text-neutral-400">
-                Academic Leadership &amp; Community Highlights:
-              </span>
-              <ul className="space-y-2">
-                {EDUCATION.highlights.map((h, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-xs text-neutral-600 dark:text-neutral-300 font-light">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-neutral-400 shrink-0 mt-0.5" />
-                    <span>{h}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        {/* Milestones Timeline */}
-        <div className="space-y-8">
-          <div className="space-y-2">
-            <span className="text-xs uppercase tracking-widest font-mono text-neutral-500 dark:text-neutral-400">
-              Progression
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-neutral-900 dark:text-white">
-              Career &amp; Community Milestones
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {MILESTONES.map((milestone, idx) => (
-              <div
-                key={idx}
-                className="p-8 rounded-2xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-neutral-900/40 space-y-3"
-              >
-                <span className="text-xs font-mono uppercase tracking-wider text-neutral-400 dark:text-neutral-500">
-                  {milestone.period}
-                </span>
-                <h3 className="text-xl font-medium text-neutral-900 dark:text-white">
-                  {milestone.title}
-                </h3>
-                <p className="text-sm text-neutral-600 dark:text-neutral-400 font-light leading-relaxed">
-                  {milestone.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Technical & Advocacy Skillsets */}
-        <div className="space-y-8">
-          <div className="space-y-2">
-            <span className="text-xs uppercase tracking-widest font-mono text-neutral-500 dark:text-neutral-400">
-              Toolbox
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-neutral-900 dark:text-white">
-              Core Competencies &amp; Toolkit
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="p-8 rounded-2xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-neutral-900/40 space-y-4">
-              <h3 className="text-lg font-medium text-neutral-900 dark:text-white">
-                Software Engineering
-              </h3>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 font-light leading-relaxed">
-                Full-stack development with a strong focus on clean architecture, component composition, and web performance.
+            <div className="lg:col-span-7 max-w-[60ch] space-y-6">
+              <p className="text-base sm:text-[17px] leading-[1.68] text-neutral-600 dark:text-[#f5f0eb]/72">
+                <strong className="font-semibold text-neutral-950 dark:text-[#f5f0eb]">
+                  Short bio.
+                </strong>{" "}
+                {PROFILE.fullName} ({PROFILE.alias}) is a developer advocate, software engineer, and community builder based in Nigeria. He is currently learning and building in the AI space, previously led programme execution at Weekends of AI, stewards Logos Circle Ilorin, and co-founded Open Designers and SmartlearnNg. Over the past four years, he has built web platforms for communities and conferences including DevFest Ilorin and AIESEC in Nigeria, while speaking, writing, and producing educational content on modern software and decentralized systems.
               </p>
-              <div className="flex flex-wrap gap-2 pt-2 text-xs font-mono text-neutral-500">
-                <span>TypeScript</span>
-                <span aria-hidden="true">·</span>
-                <span>JavaScript</span>
-                <span aria-hidden="true">·</span>
-                <span>Next.js</span>
-                <span aria-hidden="true">·</span>
-                <span>React</span>
-                <span aria-hidden="true">·</span>
-                <span>Node.js</span>
-                <span aria-hidden="true">·</span>
-                <span>Tailwind CSS</span>
-                <span aria-hidden="true">·</span>
-                <span>REST APIs</span>
-              </div>
-            </div>
 
-            <div className="p-8 rounded-2xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-neutral-900/40 space-y-4">
-              <h3 className="text-lg font-medium text-neutral-900 dark:text-white">
-                DevRel &amp; Advocacy
-              </h3>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 font-light leading-relaxed">
-                Empowering developers with production-grade documentation, onboarding friction logs, and active feedback synthesis.
-              </p>
-              <div className="flex flex-wrap gap-2 pt-2 text-xs font-mono text-neutral-500">
-                <span>Tech Writing</span>
-                <span aria-hidden="true">·</span>
-                <span>Public Speaking</span>
-                <span aria-hidden="true">·</span>
-                <span>Keynotes</span>
-                <span aria-hidden="true">·</span>
-                <span>Tutorials</span>
-                <span aria-hidden="true">·</span>
-                <span>Friction Audits</span>
-                <span aria-hidden="true">·</span>
-                <span>Sample Repos</span>
-              </div>
-            </div>
-
-            <div className="p-8 rounded-2xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-neutral-900/40 space-y-4">
-              <h3 className="text-lg font-medium text-neutral-900 dark:text-white">
-                Decentralized &amp; Community
-              </h3>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 font-light leading-relaxed">
-                Protocol education, peer-to-peer systems, and sustainable community architecture across developer networks.
-              </p>
-              <div className="flex flex-wrap gap-2 pt-2 text-xs font-mono text-neutral-500">
-                <span>Waku P2P</span>
-                <span aria-hidden="true">·</span>
-                <span>Logos Stack</span>
-                <span aria-hidden="true">·</span>
-                <span>Community Building</span>
-                <span aria-hidden="true">·</span>
-                <span>Conference Organizing</span>
-                <span aria-hidden="true">·</span>
-                <span>Mentorship</span>
+              <div className="flex flex-wrap items-center gap-5">
+                <Link
+                  href="/contact"
+                  className="group inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-neutral-950 dark:bg-[#f5f0eb] text-white dark:text-[#0a0a0a] hover:bg-[#e54d1d] dark:hover:bg-[#ff5c28] dark:hover:text-white text-sm font-medium transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]"
+                >
+                  <span>Request a press kit</span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/communities"
+                  className="group inline-flex items-center gap-1.5 text-sm font-medium text-neutral-700 dark:text-[#f5f0eb]/75 hover:text-[#e54d1d] dark:hover:text-[#ff5c28] transition-colors"
+                >
+                  <span>View talks &amp; sessions</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5" aria-hidden="true" />
+                </Link>
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Call to action */}
-        <div className="p-8 sm:p-12 rounded-3xl border border-neutral-200 dark:border-white/10 bg-neutral-950 text-white flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="space-y-2 text-center sm:text-left">
-            <h3 className="text-2xl sm:text-3xl font-light">Let&apos;s build or collaborate</h3>
-            <p className="text-sm text-neutral-400 font-light max-w-lg">
-              Currently open to developer advocacy roles, conference keynote invitations, and impactful technical collaborations.
-            </p>
-          </div>
-          <Link
-            href="/contact"
-            className="px-6 py-3.5 rounded-xl bg-white text-neutral-900 text-sm font-medium hover:bg-neutral-200 transition-colors inline-flex items-center gap-2 shrink-0"
-          >
-            <span>Get in Touch</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-      </div>
+        </Reveal>
+      </section>
     </div>
   );
 }
