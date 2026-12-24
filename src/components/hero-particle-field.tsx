@@ -30,8 +30,12 @@ interface DustParticle {
 
 export default function HeroParticleField({
   onParticlesReady,
+  forceDark = false,
+  sampleDelayMs = 0,
 }: {
   onParticlesReady?: (ready: boolean) => void;
+  forceDark?: boolean;
+  sampleDelayMs?: number;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { resolvedTheme } = useTheme();
@@ -43,8 +47,8 @@ export default function HeroParticleField({
   }, [onParticlesReady]);
 
   useEffect(() => {
-    isDarkRef.current = resolvedTheme !== "light";
-  }, [resolvedTheme]);
+    isDarkRef.current = forceDark || resolvedTheme !== "light";
+  }, [forceDark, resolvedTheme]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -139,7 +143,7 @@ export default function HeroParticleField({
 
       // 1. Dense particle silhouette for the italicized accent word
       const wordPoints = sampleAccentWordPoints();
-      const maxWordParticles = width < 640 ? 1800 : 2600;
+      const maxWordParticles = width < 640 ? 1800 : 2800;
       const stride = wordPoints.length > maxWordParticles ? wordPoints.length / maxWordParticles : 1;
       const nextWord: WordParticle[] = [];
 
@@ -147,14 +151,14 @@ export default function HeroParticleField({
       for (let i = 0; i < count; i++) {
         const pt = wordPoints[Math.floor(i * stride)];
         nextWord.push({
-          x: pt.x + (Math.random() - 0.5) * 18,
-          y: pt.y + (Math.random() - 0.5) * 18,
+          x: pt.x + (Math.random() - 0.5) * 14,
+          y: pt.y + (Math.random() - 0.5) * 14,
           tx: pt.x,
           ty: pt.y,
           vx: 0,
           vy: 0,
-          size: width < 640 ? 1.15 + Math.random() * 0.65 : 1.3 + Math.random() * 0.85,
-          alpha: 0.72 + Math.random() * 0.28,
+          size: width < 640 ? 1.1 + Math.random() * 0.55 : 1.35 + Math.random() * 0.85,
+          alpha: 0.78 + Math.random() * 0.22,
           phase: Math.random() * Math.PI * 2,
           speed: 0.012 + Math.random() * 0.018,
         });
@@ -195,22 +199,38 @@ export default function HeroParticleField({
       pointer.active = false;
     };
 
+    const pointerTarget = parent.parentElement ?? parent;
+
+    let cancelled = false;
+    let initTimer: ReturnType<typeof setTimeout> | null = null;
     let resizeTimer: ReturnType<typeof setTimeout> | null = null;
+
+    const scheduleInit = (delay: number) => {
+      if (initTimer) clearTimeout(initTimer);
+      initTimer = setTimeout(() => {
+        if (!cancelled) initParticles();
+      }, delay);
+    };
+
     const onResize = () => {
       if (resizeTimer) clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(initParticles, 150);
+      resizeTimer = setTimeout(() => {
+        if (!cancelled) initParticles();
+      }, 150);
     };
 
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
-        initParticles();
+        if (!cancelled) scheduleInit(sampleDelayMs);
       });
     } else {
-      initParticles();
+      scheduleInit(sampleDelayMs);
     }
 
-    parent.addEventListener("pointermove", onPointerMove, { passive: true });
-    parent.addEventListener("pointerleave", onPointerLeave, { passive: true });
+    pointerTarget.addEventListener("pointermove", onPointerMove, { passive: true });
+    pointerTarget.addEventListener("pointerleave", onPointerLeave, { passive: true });
+    pointerTarget.addEventListener("pointerup", onPointerLeave, { passive: true });
+    pointerTarget.addEventListener("pointercancel", onPointerLeave, { passive: true });
     window.addEventListener("resize", onResize, { passive: true });
 
     let tick = 0;
@@ -277,19 +297,23 @@ export default function HeroParticleField({
     animationId = window.requestAnimationFrame(render);
 
     return () => {
+      cancelled = true;
       window.cancelAnimationFrame(animationId);
+      if (initTimer) clearTimeout(initTimer);
       if (resizeTimer) clearTimeout(resizeTimer);
-      parent.removeEventListener("pointermove", onPointerMove);
-      parent.removeEventListener("pointerleave", onPointerLeave);
+      pointerTarget.removeEventListener("pointermove", onPointerMove);
+      pointerTarget.removeEventListener("pointerleave", onPointerLeave);
+      pointerTarget.removeEventListener("pointerup", onPointerLeave);
+      pointerTarget.removeEventListener("pointercancel", onPointerLeave);
       window.removeEventListener("resize", onResize);
     };
-  }, []);
+  }, [sampleDelayMs]);
 
   return (
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0 h-full w-full"
+      className="pointer-events-none absolute inset-0 z-20 h-full w-full"
     />
   );
 }

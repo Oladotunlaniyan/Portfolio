@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { PROFILE } from "@/lib/data";
 import { MaskLine, POWER3_OUT, POWER4_OUT } from "@/components/motion-primitives";
+import HeroParticleField from "@/components/hero-particle-field";
 import blockdagMicImg from "@/assets/hero-slides/hero-blockdag-mic.jpg";
 import gdscAlhikmahImg from "@/assets/hero-slides/hero-gdsc-alhikmah.jpg";
 import blockdagPodiumImg from "@/assets/hero-slides/hero-blockdag-podium.jpg";
@@ -54,6 +55,7 @@ const HeroSection = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [particlesReady, setParticlesReady] = useState(false);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -95,7 +97,7 @@ const HeroSection = () => {
       ref={sectionRef}
       id="top"
       aria-label="Introduction"
-      className="relative min-h-[calc(100svh-4rem)] sm:min-h-[calc(100svh-5rem)] flex flex-col justify-end overflow-hidden bg-[#0a0a0a] text-[#f5f0eb] pt-12 sm:pt-16 pb-8 sm:pb-14 lg:pb-16"
+      className="relative min-h-[calc(100svh-4rem)] sm:min-h-[calc(100svh-5rem)] flex flex-col justify-center sm:justify-end overflow-hidden bg-[#0a0a0a] text-[#f5f0eb] py-12 sm:pt-16 sm:pb-14 lg:pb-16"
     >
       {/* Full-bleed crossfading solo speaking photography backdrop with scroll parallax */}
       <motion.div
@@ -137,27 +139,37 @@ const HeroSection = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a]/70 via-[#0a0a0a]/25 to-transparent" />
       </motion.div>
 
-      {/* Foreground editorial copy with masked line reveal & gentle scroll fade */}
+      {/* Foreground editorial copy with masked line reveal, interactive particle 'love.', & scroll fade */}
       <motion.div
         style={reducedMotion ? undefined : { y: contentY, opacity: contentOpacity }}
-        className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-6 will-change-transform"
+        className="relative z-10 w-full will-change-transform"
       >
-        {/* Monumental editorial headline with masked bottom-up line reveal */}
-        <h1 className="font-display font-semibold tracking-[-0.025em] leading-[0.94] text-[clamp(2.85rem,13.5vw,8.25rem)] text-[#f5f0eb]">
+        <HeroParticleField
+          forceDark
+          sampleDelayMs={1500}
+          onParticlesReady={setParticlesReady}
+        />
+
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-6 text-left">
+        {/* Monumental editorial headline — strictly two lines across mobile & desktop */}
+        <h1 className="font-display font-semibold tracking-[-0.025em] leading-[0.95] text-[clamp(2.3rem,10.8vw,8.25rem)] text-[#f5f0eb]">
           <span className="sr-only">
             {PROFILE.name} — Building tools people love.
           </span>
           <span className="hero-headline block" aria-hidden="true">
             <MaskLine as="div" immediate delay={0.14} duration={1.15}>
-              <span>
-                Building{" "}
-                <span className="block sm:inline">tools</span>
-              </span>
+              <span className="whitespace-nowrap">Building tools</span>
             </MaskLine>
             <MaskLine as="div" immediate delay={0.26} duration={1.15}>
-              <span>
-                <span className="block sm:inline">people </span>
-                <em className="italic font-semibold text-[#ff5c28]">love.</em>
+              <span className="whitespace-nowrap">
+                people{" "}
+                <em
+                  className={`italic font-semibold text-[#ff5c28] transition-opacity duration-500 ${
+                    particlesReady ? "opacity-0" : "opacity-100"
+                  }`}
+                >
+                  love.
+                </em>
               </span>
             </MaskLine>
           </span>
@@ -168,20 +180,20 @@ const HeroSection = () => {
           initial={reducedMotion ? false : { opacity: 0, y: 24 }}
           animate={reducedMotion ? undefined : { opacity: 1, y: 0 }}
           transition={{ duration: 0.95, delay: 0.44, ease: POWER3_OUT }}
-          className="mt-8 sm:mt-14 flex flex-col sm:flex-row sm:items-end justify-between gap-6 sm:gap-8"
+          className="mt-7 sm:mt-14 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 sm:gap-8"
         >
           <p className="max-w-[34ch] sm:max-w-[38ch] text-[15px] sm:text-xl leading-relaxed text-[#f5f0eb]/80 font-normal">
             Four years across software engineering, technical writing, and community leadership — educating people and developers on how things work.
           </p>
 
-          <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-end sm:gap-8 min-w-0 sm:shrink-0">
+          <div className="flex flex-col items-start gap-3.5 sm:flex-row sm:items-end sm:justify-end sm:gap-8 min-w-0 sm:shrink-0">
             {/* Quiet slide indicators + active event caption */}
             <div className="flex flex-col items-start sm:items-end gap-1.5 min-w-0 max-w-full">
               <p className="text-[10.5px] sm:text-[11px] uppercase tracking-[0.12em] text-[#f5f0eb]/65 leading-snug sm:whitespace-nowrap transition-opacity duration-500">
                 {activeSlide.caption}
               </p>
               <div
-                className="flex items-center gap-0.5"
+                className="flex items-center justify-start sm:justify-end gap-0.5"
                 role="tablist"
                 aria-label="Hero slideshow images"
               >
@@ -222,6 +234,7 @@ const HeroSection = () => {
             </a>
           </div>
         </motion.div>
+        </div>
       </motion.div>
     </section>
   );
