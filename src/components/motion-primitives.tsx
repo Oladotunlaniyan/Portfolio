@@ -192,31 +192,6 @@ export function StaggerItem({
   );
 }
 
-interface DrawLineProps {
-  className?: string;
-  delay?: number;
-}
-
-/** Draws a crisp hairline divider left-to-right on scroll. */
-export function DrawLine({ className, delay = 0 }: DrawLineProps) {
-  const reduced = useReducedMotion();
-
-  if (reduced) {
-    return <div aria-hidden="true" className={className} />;
-  }
-
-  return (
-    <motion.div
-      aria-hidden="true"
-      initial={{ scaleX: 0 }}
-      whileInView={{ scaleX: 1 }}
-      viewport={{ once: true, amount: "some" }}
-      transition={{ duration: 0.95, delay, ease: POWER3_OUT }}
-      className={`origin-left ${className ?? ""}`}
-    />
-  );
-}
-
 interface ParallaxFrameProps {
   children: React.ReactNode;
   className?: string;

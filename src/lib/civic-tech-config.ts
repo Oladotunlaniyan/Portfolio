@@ -1,3 +1,7 @@
+import civicSendHelpImg from "@/assets/images/civic_send_help_1794427472342.jpg";
+import project1 from "@/assets/project1.png";
+import project2 from "@/assets/project2.png";
+
 export interface CivicProject {
   id: string;
   name: string;
@@ -14,7 +18,7 @@ export interface CivicProject {
   technologies: string[];
 }
 
-export interface CivicDonationConfig {
+interface CivicDonationConfig {
   walletNetwork: string;
   walletAddress: string;
   directSupportEmail: string;
@@ -43,7 +47,7 @@ export const CIVIC_PROJECTS: CivicProject[] = [
       "Founder, Lead Engineer & Product Architect. Engineered the end-to-end web client, geolocation broadcast system, offline-first fallback mechanisms, and volunteer dispatch dashboard. Designed an intuitive crisis UI focused on high contrast, zero unnecessary friction, and immediate actionability.",
     impact:
       "Pioneered as an open civic resilience initiative to bridge the critical gap between distress occurrence and emergency volunteer arrival. Built with modular incident dispatching for local neighborhood watch and community response teams.",
-    image: "/src/assets/images/civic_send_help_1794427472342.jpg",
+    image: civicSendHelpImg.src,
     liveUrl: "https://sendhelp.vercel.app",
     githubUrl: "https://github.com/Oladotunlaniyan",
     status: "Active Initiative",
@@ -62,7 +66,7 @@ export const CIVIC_PROJECTS: CivicProject[] = [
       "Lead Community Architect & Full-Stack Developer. Designed the curriculum taxonomy, developed the searchable learning repository, and led the deployment of the community portal for university members.",
     impact:
       "Directly empowered 800+ student members across campus and regional communities to learn modern web, cloud, and open-source development, leading to student internships, open-source contributions, and hackathon wins.",
-    image: "/src/assets/project1.png",
+    image: project1.src,
     liveUrl: "https://gdg-unilag.vercel.app",
     githubUrl: "https://github.com/Oladotunlaniyan/gdg-unilag",
     status: "Production Hub",
@@ -81,7 +85,7 @@ export const CIVIC_PROJECTS: CivicProject[] = [
       "Sole Developer. Integrated Waku protocol for peer-to-peer decentralized relaying, designed a zero-cookie, zero-tracking interface, and ensured private message propagation across web nodes.",
     impact:
       "Demonstrated the viability of serverless, resilient peer-to-peer communication tools for open civic discourse, earning recognition at decentralized communication hackathons.",
-    image: "/src/assets/project2.png",
+    image: project2.src,
     liveUrl: "https://whisper-board.vercel.app",
     githubUrl: "https://github.com/Oladotunlaniyan/whisper-board",
     status: "Community Prototype",

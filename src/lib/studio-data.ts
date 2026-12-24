@@ -14,7 +14,7 @@ import logosIlorinShot from "@/assets/screenshots/logos-ilorin.png";
 import clinicalEhrShot from "@/assets/screenshots/clinical-ehr-repo.png";
 import drugGuardShot from "@/assets/screenshots/drug-guard.png";
 
-export type StudioSectionKey = "civic-tech" | "commercial" | "open-source";
+type StudioSectionKey = "civic-tech" | "commercial" | "open-source";
 
 export interface StudioProject {
   id: string;
