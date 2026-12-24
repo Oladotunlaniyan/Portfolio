@@ -7,8 +7,8 @@ import FooterGame from "@/components/footer-game";
 
 const EXPLORE_LINKS = [
   { href: "/studio", label: "Studio" },
-  { href: "/gallery", label: "Gallery" },
   { href: "/communities", label: "Community" },
+  { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
 ];
 

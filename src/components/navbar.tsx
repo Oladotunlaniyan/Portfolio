@@ -9,8 +9,8 @@ import ThemeToggle from "@/components/themetoggle";
 
 const NAV_LINKS = [
   { href: "/studio", label: "Studio" },
-  { href: "/gallery", label: "Gallery" },
   { href: "/communities", label: "Community" },
+  { href: "/blog", label: "Blog" },
 ];
 
 export default function Navbar() {

@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { AnimatedH2 } from "@/components/animatedText";
 import { ARTICLES, LIVESTREAMS, TALKS } from "@/lib/data";
 
@@ -16,7 +17,14 @@ interface CarouselItem {
 
 export default function WritingTalksSection() {
   const scrollRef = useRef<HTMLDivElement | null>(null);
-  const [isPaused, setIsPaused] = useState(false);
+  const isDraggingRef = useRef(false);
+  const startXRef = useRef(0);
+  const startScrollLeftRef = useRef(0);
+  const draggedDistanceRef = useRef(0);
+
+  const [isDragging, setIsDragging] = useState(false);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
 
   const tribune = ARTICLES.find((a) => a.platform === "Tribune Online");
   const latestHashnode = ARTICLES.filter((a) => a.platform === "Hashnode").slice(0, 2);
@@ -101,81 +109,130 @@ export default function WritingTalksSection() {
     },
   ];
 
-  const duplicatedItems = [...items, ...items];
+  const updateScrollBounds = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 4);
+  }, []);
 
   useEffect(() => {
-    if (isPaused) return;
+    updateScrollBounds();
+    window.addEventListener("resize", updateScrollBounds);
+    return () => window.removeEventListener("resize", updateScrollBounds);
+  }, [updateScrollBounds]);
 
-    const scrollSpeed = 1;
-    let animationId: number;
+  const scrollByCard = (direction: "left" | "right") => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const firstCard = el.querySelector<HTMLElement>("[data-carousel-card]");
+    const step = firstCard ? firstCard.offsetWidth + 24 : 420;
+    el.scrollBy({
+      left: direction === "right" ? step : -step,
+      behavior: "smooth",
+    });
+  };
 
-    const scroll = () => {
-      const container = scrollRef.current;
-      if (!container) return;
+  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = scrollRef.current;
+    if (!el || e.button !== 0) return;
+    isDraggingRef.current = true;
+    draggedDistanceRef.current = 0;
+    startXRef.current = e.pageX;
+    startScrollLeftRef.current = el.scrollLeft;
+    setIsDragging(true);
+  };
 
-      if (container.scrollLeft >= container.scrollWidth / 2) {
-        container.scrollLeft = 0;
-      } else {
-        container.scrollLeft += scrollSpeed;
-      }
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!isDraggingRef.current || !scrollRef.current) return;
+    const delta = e.pageX - startXRef.current;
+    draggedDistanceRef.current = Math.max(draggedDistanceRef.current, Math.abs(delta));
+    if (draggedDistanceRef.current > 4) {
+      e.preventDefault();
+    }
+    scrollRef.current.scrollLeft = startScrollLeftRef.current - delta;
+  };
 
-      animationId = requestAnimationFrame(scroll);
-    };
+  const stopDragging = () => {
+    if (!isDraggingRef.current) return;
+    isDraggingRef.current = false;
+    setIsDragging(false);
+  };
 
-    animationId = requestAnimationFrame(scroll);
-    return () => cancelAnimationFrame(animationId);
-  }, [isPaused]);
+  const handleCardClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (draggedDistanceRef.current > 6) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  };
 
   return (
     <section className="min-h-screen bg-white flex flex-col justify-center py-20 overflow-hidden dark:bg-neutral-950 transition-colors duration-700">
       {/* Header */}
       <div className="px-6 mb-12 max-w-7xl mx-auto w-full">
-        <div className="flex items-baseline justify-between gap-4">
-          <div className="flex flex-wrap items-baseline gap-4">
-            <AnimatedH2
-              delay={0.2}
-              className="text-4xl md:text-5xl font-light text-neutral-900 dark:text-white"
-            >
-              Community
-            </AnimatedH2>
-            <span className="text-xs sm:text-sm text-neutral-400 uppercase tracking-wider">
-              Writing, Talks, Livestreams &amp; Press
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={() => setIsPaused(!isPaused)}
-            className="text-xs text-neutral-400 uppercase tracking-wider hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer"
+        <div className="flex items-center justify-between gap-4">
+          <AnimatedH2
+            delay={0.2}
+            className="text-4xl md:text-5xl font-light text-neutral-900 dark:text-white"
           >
-            {isPaused ? "Play" : "Pause"}
-          </button>
+            Community
+          </AnimatedH2>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => scrollByCard("left")}
+              disabled={!canScrollLeft}
+              aria-label="Scroll community carousel left"
+              className="w-10 h-10 rounded-full border border-neutral-200 dark:border-white/15 flex items-center justify-center text-neutral-900 dark:text-[#f5f0eb] hover:border-[#e54d1d] hover:text-[#e54d1d] dark:hover:border-[#ff5c28] dark:hover:text-[#ff5c28] disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-neutral-200 dark:disabled:hover:border-white/15 disabled:hover:text-neutral-900 dark:disabled:hover:text-[#f5f0eb] transition-colors cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollByCard("right")}
+              disabled={!canScrollRight}
+              aria-label="Scroll community carousel right"
+              className="w-10 h-10 rounded-full border border-neutral-200 dark:border-white/15 flex items-center justify-center text-neutral-900 dark:text-[#f5f0eb] hover:border-[#e54d1d] hover:text-[#e54d1d] dark:hover:border-[#ff5c28] dark:hover:text-[#ff5c28] disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-neutral-200 dark:disabled:hover:border-white/15 disabled:hover:text-neutral-900 dark:disabled:hover:text-[#f5f0eb] transition-colors cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Carousel */}
+      {/* User-Movable Carousel */}
       <div
         ref={scrollRef}
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-        className="overflow-x-hidden overflow-y-hidden scrollbar-hide"
+        onScroll={updateScrollBounds}
+        onMouseDown={handleMouseDown}
+        onMouseMove={handleMouseMove}
+        onMouseUp={stopDragging}
+        onMouseLeave={stopDragging}
+        className={`overflow-x-auto overflow-y-hidden select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+          isDragging ? "cursor-grabbing" : "cursor-grab snap-x snap-mandatory scroll-smooth"
+        }`}
       >
-        <div className="flex gap-6 px-6" style={{ width: "max-content" }}>
-          {duplicatedItems.map((item, index) => {
+        <div className="flex gap-6 px-6 max-w-none" style={{ width: "max-content" }}>
+          {items.map((item, index) => {
             const isExternal = item.link.startsWith("http");
             return (
               <a
                 key={`${item.title}-${index}`}
+                data-carousel-card
                 href={item.link}
+                draggable={false}
+                onClick={handleCardClick}
                 target={isExternal ? "_blank" : undefined}
                 rel={isExternal ? "noopener noreferrer" : undefined}
-                className="group block shrink-0 relative overflow-hidden bg-neutral-100 dark:bg-neutral-900 rounded-xl"
-                style={{ width: "440px", height: "540px" }}
+                className="group snap-start block shrink-0 relative overflow-hidden bg-neutral-100 dark:bg-neutral-900 rounded-xl w-[320px] sm:w-[390px] md:w-[440px] h-[440px] sm:h-[500px] md:h-[540px]"
               >
                 {/* Image */}
                 <div className="absolute inset-0">
                   <img
                     src={item.image}
                     alt={item.title}
+                    draggable={false}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     referrerPolicy="no-referrer"
                   />
@@ -190,7 +247,7 @@ export default function WritingTalksSection() {
                 </div>
 
                 {/* Content */}
-                <div className="absolute bottom-0 left-0 right-0 p-8 text-white">
+                <div className="absolute bottom-0 left-0 right-0 p-7 sm:p-8 text-white">
                   <h3 className="text-2xl sm:text-3xl font-light leading-tight mb-4 line-clamp-3">
                     {item.title}
                   </h3>
@@ -216,7 +273,7 @@ export default function WritingTalksSection() {
       {/* Bottom hint */}
       <div className="px-6 mt-8 max-w-7xl mx-auto w-full flex flex-wrap justify-between items-center gap-4">
         <p className="text-xs text-neutral-400 uppercase tracking-wider">
-          Hover to pause · {items.length} highlights
+          Drag or swipe · {items.length} highlights
         </p>
         <Link
           href="/communities"

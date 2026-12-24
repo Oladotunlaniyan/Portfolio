@@ -230,7 +230,7 @@ const OTHER_COMMUNITIES: CommunityStripItem[] = [
   {
     id: "nacoss-unilorin",
     label: "NACOSS Unilorin",
-    descriptor: "Campus TechFest",
+    descriptor: "Software Director · TechFest",
     wordmarkClass: "font-display font-semibold text-[20px] tracking-[0.02em]",
   },
   {
