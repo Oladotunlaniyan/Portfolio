@@ -71,7 +71,7 @@ export const PROFILE = {
   headline: "I build tools & applications people love, then teach them why.",
   bio: "A software engineer and developer advocate specializing in building exceptional digital experiences with a focus on performance, scalability, and developer education. With over 4 years at the intersection of code and community, I turn complex technical architectures into intuitive developer tools, actionable documentation, and engaging educational experiences.",
   location: "Nigeria",
-  email: "oladotunlaniyan@gmail.com",
+  email: "studio@laniyanabdulqawi.com",
   metrics: [
     { label: "Experience", value: "4+ Years", context: "Engineering & DevRel" },
     { label: "Speaking", value: "40+ Events", context: "Keynotes & Workshops" },
@@ -88,7 +88,7 @@ export const PROFILE = {
     substack: "https://laniyanabdulqawi.substack.com",
     hashnode: "https://devdotun.hashnode.dev",
     devto: "https://dev.to/laniyanabdulqawi",
-    email: "mailto:oladotunlaniyan@gmail.com"
+    email: "mailto:studio@laniyanabdulqawi.com"
   }
 };
 

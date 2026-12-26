@@ -29,7 +29,7 @@ export const CIVIC_DONATION_CONFIG: CivicDonationConfig = {
   // Configured in one central place. The user will provide the actual address and network:
   walletNetwork: "[I WILL PROVIDE THIS]",
   walletAddress: "[I WILL PROVIDE THIS]",
-  directSupportEmail: "oladotunlaniyan@gmail.com",
+  directSupportEmail: "studio@laniyanabdulqawi.com",
   networkNotice: "Please double-check the network and recipient address before sending funds. Blockchain transactions cannot be reversed.",
 };
 
