@@ -55,8 +55,9 @@ export default function SmoothScrollProvider({
   return (
     <motion.div
       key={pathname}
-      initial={reduced ? false : { opacity: 0.01, y: 10 }}
-      animate={reduced ? undefined : { opacity: 1, y: 0 }}
+      // Fade only: a vertical offset would show a gap behind the transparent navbar.
+      initial={reduced ? false : { opacity: 0.01 }}
+      animate={reduced ? undefined : { opacity: 1 }}
       transition={{ duration: 0.48, ease: POWER3_OUT }}
       className="flex-1 flex flex-col min-w-0"
     >

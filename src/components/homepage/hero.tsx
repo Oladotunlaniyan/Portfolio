@@ -98,7 +98,7 @@ const HeroSection = () => {
       ref={sectionRef}
       id="top"
       aria-label="Introduction"
-      className="relative min-h-[calc(100svh-4rem)] sm:min-h-[calc(100svh-5rem)] flex flex-col justify-center sm:justify-end overflow-hidden bg-[#0a0a0a] text-[#f5f0eb] py-12 sm:pt-16 sm:pb-14 lg:pb-16"
+      className="relative -mt-16 sm:-mt-20 min-h-svh flex flex-col justify-center sm:justify-end overflow-hidden bg-[#0a0a0a] text-[#f5f0eb] pt-28 pb-12 sm:pt-36 sm:pb-14 lg:pb-16"
     >
       {/* Full-bleed crossfading solo speaking photography backdrop with scroll parallax */}
       <motion.div

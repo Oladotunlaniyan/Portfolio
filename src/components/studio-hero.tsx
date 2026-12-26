@@ -20,7 +20,7 @@ export default function StudioHero() {
   return (
     <section
       aria-labelledby="studio-hero-heading"
-      className="relative min-h-[calc(100svh-4rem)] sm:min-h-[calc(100svh-5rem)] flex flex-col justify-between px-5 sm:px-6 py-6 sm:py-12 bg-[#faf9f6] dark:bg-[#0e0e0e] text-[#111111] dark:text-[#ece7df] transition-colors duration-500 overflow-hidden"
+      className="relative -mt-16 sm:-mt-20 min-h-svh flex flex-col justify-between px-5 sm:px-6 pt-22 pb-6 sm:pt-32 sm:pb-12 bg-[#faf9f6] dark:bg-[#0e0e0e] text-[#111111] dark:text-[#ece7df] transition-colors duration-500 overflow-hidden"
     >
       {/* Top structural corner marks */}
       <div className="max-w-7xl w-full mx-auto flex items-center justify-between">

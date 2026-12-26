@@ -32,10 +32,10 @@ export const metadata = pageMetadata({
 
 export default function CommunitiesPage() {
   return (
-    <div className="bg-[#faf9f6] dark:bg-[#0a0a0a] transition-colors duration-500">
+    <div className="-mt-16 sm:-mt-20 bg-[#faf9f6] dark:bg-[#0a0a0a] transition-colors duration-500">
       <JsonLd data={pageSchema("CollectionPage", "Community & Speaking", "/communities")} />
       {/* Hero Section — closely reproduced from adewaleabati.com/talks */}
-      <section className="relative isolate overflow-hidden border-b border-neutral-200 dark:border-white/10">
+      <section className="relative isolate pt-16 sm:pt-20 overflow-hidden border-b border-neutral-200 dark:border-white/10">
         <HeroAurora />
 
         <div className="relative z-10 mx-auto max-w-[1080px] px-5 sm:px-6 py-10 sm:py-14 md:py-20">

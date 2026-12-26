@@ -76,7 +76,7 @@ export const metadata = pageMetadata({
 
 export default function AboutPage() {
   return (
-    <div className="bg-[#faf9f6] dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-[#f5f0eb] transition-colors">
+    <div className="-mt-16 sm:-mt-20 pt-16 sm:pt-20 bg-[#faf9f6] dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-[#f5f0eb] transition-colors">
       <JsonLd data={aboutSchema} />
       {/* 1. Editorial Page Header */}
       <section className="max-w-7xl mx-auto px-5 sm:px-6 pt-10 sm:pt-24 lg:pt-28 pb-8 sm:pb-14">

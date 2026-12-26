@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
 
 export default function BlogPage() {
   return (
-    <div className="py-10 sm:py-20 px-5 sm:px-6 transition-colors duration-500 bg-[#faf9f6] dark:bg-[#0a0a0a] min-h-screen">
+    <div className="-mt-16 sm:-mt-20 pt-26 pb-10 sm:pt-40 sm:pb-20 px-5 sm:px-6 transition-colors duration-500 bg-[#faf9f6] dark:bg-[#0a0a0a] min-h-screen">
       <JsonLd data={blogSchema} />
       <div className="max-w-7xl mx-auto space-y-14 sm:space-y-20">
         {/* Header */}

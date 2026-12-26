@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import ThemeToggle from "@/components/themetoggle";
@@ -14,6 +14,14 @@ const NAV_LINKS = [
   { href: "/about", label: "About" },
 ];
 
+/** Far enough to ignore tiny scroll bounces at the top of the page. */
+const SCROLL_THRESHOLD_PX = 8;
+
+const subscribeToScroll = (onChange: () => void) => {
+  window.addEventListener("scroll", onChange, { passive: true });
+  return () => window.removeEventListener("scroll", onChange);
+};
+
 export default function Navbar() {
   const pathname = usePathname() || "/";
   const [openForPathname, setOpenForPathname] = useState<string | null>(null);
@@ -23,6 +31,15 @@ export default function Navbar() {
   const setMobileMenuOpen = (next: boolean) => {
     setOpenForPathname(next ? pathname : null);
   };
+
+  const scrolled = useSyncExternalStore(
+    subscribeToScroll,
+    () => window.scrollY > SCROLL_THRESHOLD_PX,
+    () => false
+  );
+  const showBackground = scrolled || mobileMenuOpen;
+  // The home hero is a dark photo in both themes, so the bar needs light text on top of it.
+  const overDarkHero = pathname === "/" && !showBackground;
 
   // Lock background scroll & close on Escape while mobile menu is open
   useEffect(() => {
@@ -48,7 +65,13 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 bg-[#faf9f6]/92 dark:bg-[#0a0a0a]/92 backdrop-blur-md border-b border-neutral-200/70 dark:border-white/10">
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 border-b transition-[background-color,border-color] duration-300 ${
+          showBackground
+            ? "bg-[#faf9f6]/92 dark:bg-[#0a0a0a]/92 backdrop-blur-md border-neutral-200/70 dark:border-white/10"
+            : "bg-transparent border-transparent"
+        } ${overDarkHero ? "dark" : ""}`}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-3 sm:gap-6 h-16 sm:h-20">
           {/* Left: Brand Wordmark */}
           <Link
@@ -111,7 +134,7 @@ export default function Navbar() {
               })}
             </nav>
 
-            <ThemeToggle />
+            <ThemeToggle inverted={overDarkHero} />
 
             <Link
               href="/contact"
