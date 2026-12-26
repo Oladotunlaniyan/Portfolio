@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "./theme-provider";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
+import { SITE } from "@/lib/site";
 import SmoothScrollProvider from "@/components/smooth-scroll-provider";
 
 const archivo = Archivo({
@@ -18,15 +19,22 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+// Canonical and social tags are set per page (see pageMetadata), never here: children
+// inherit layout metadata, which would point every page at the home page.
 export const metadata: Metadata = {
-  title: "Laniyan Abdul-Qawi — Developer Advocate",
-  description:
-    "Developer Advocate specializing in building exceptional digital experiences, developer tooling, and technical education.",
-  openGraph: {
-    title: "Laniyan Abdul-Qawi — Developer Advocate",
-    description:
-      "Developer Advocate specializing in building exceptional digital experiences, developer tooling, and technical education.",
-  },
+  metadataBase: new URL(SITE.url),
+  title: { default: SITE.title, template: `%s — ${SITE.name}` },
+  description: SITE.description,
+  applicationName: SITE.name,
+  authors: [{ name: SITE.name, url: SITE.url }],
+  robots: { "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#faf9f6" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+  ],
 };
 
 export default function RootLayout({

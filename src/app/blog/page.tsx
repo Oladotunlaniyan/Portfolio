@@ -1,18 +1,22 @@
-import type { Metadata } from "next";
+import JsonLd from "@/components/json-ld";
+import { blogSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/site";
 import { ArrowUpRight } from "lucide-react";
 import BlogCatalog from "@/components/blog-catalog";
 import { MaskLine, Reveal } from "@/components/motion-primitives";
 import { ARTICLES, PROFILE } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "Blog — Laniyan Abdul-Qawi",
+export const metadata = pageMetadata({
+  title: "Blog: Essays & Tutorials",
   description:
-    "Technical essays, tutorials, and press features published on Hashnode, Dev.to, Substack, and Tribune Online.",
-};
+    "Read technical essays and tutorials by Laniyan Abdul-Qawi on React, JavaScript, Web3, AI, and developer relations, plus press features from Nigeria.",
+  path: "/blog",
+});
 
 export default function BlogPage() {
   return (
     <div className="py-10 sm:py-20 px-5 sm:px-6 transition-colors duration-500 bg-[#faf9f6] dark:bg-[#0a0a0a] min-h-screen">
+      <JsonLd data={blogSchema} />
       <div className="max-w-7xl mx-auto space-y-14 sm:space-y-20">
         {/* Header */}
         <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">

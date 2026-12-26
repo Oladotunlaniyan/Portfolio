@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, ExternalLink, Github, X } from "lucide-react";
@@ -56,8 +57,10 @@ export default function StudioWork() {
                   className="block w-full text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e54d1d] rounded-[18px]"
                 >
                   <div className="relative aspect-[16/10] w-full rounded-[18px] overflow-hidden border border-neutral-200/80 dark:border-white/10 bg-neutral-100 dark:bg-neutral-900">
-                    <img
+                    <Image
                       src={project.image}
+                      fill
+                      sizes="(min-width: 768px) 50vw, 100vw"
                       alt={`${project.title} live application preview`}
                       loading={idx < 4 ? "eager" : "lazy"}
                       className="w-full h-full object-cover object-top transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
@@ -176,9 +179,11 @@ export default function StudioWork() {
               </div>
 
               {/* Authentic application screenshot */}
-              <div className="aspect-[16/10] w-full overflow-hidden bg-neutral-200 dark:bg-neutral-900 border-b border-neutral-200/80 dark:border-white/10">
-                <img
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-200 dark:bg-neutral-900 border-b border-neutral-200/80 dark:border-white/10">
+                <Image
                   src={selected.image}
+                  fill
+                  sizes="(min-width: 768px) 768px, 100vw"
                   alt={`${selected.title} live application preview`}
                   className="w-full h-full object-cover object-top"
                   referrerPolicy="no-referrer"

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -229,8 +230,10 @@ export default function WritingTalksSection() {
               >
                 {/* Image */}
                 <div className="absolute inset-0">
-                  <img
+                  <Image
                     src={item.image}
+                    fill
+                    sizes="(min-width: 768px) 440px, 82vw"
                     alt={item.title}
                     draggable={false}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"

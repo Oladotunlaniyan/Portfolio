@@ -1,0 +1,24 @@
+# Laniyan Abdul-Qawi
+
+> Laniyan Abdul-Qawi (also known as DevDotun) is a developer advocate and software engineer based in Nigeria. Their work covers building practical software, teaching developers how technology works, and growing technical communities.
+
+- Studied Computer Science at the University of Ilorin
+- Steward of Logos Circle Ilorin and co-founder of Open Designers
+- Previously: Weekends of AI, AIESEC in Nigeria, SmartlearnNg, Hie-lite Technologies, Sow Academy
+
+## Pages
+
+- [About](https://www.laniyanabdulqawi.com/about): background, career history, and current focus
+- [Outpost](https://www.laniyanabdulqawi.com/studio): civic tech, commercial, and open source projects
+- [Community and speaking](https://www.laniyanabdulqawi.com/communities): talks, livestreams, workshops, and community roles
+- [Blog](https://www.laniyanabdulqawi.com/blog): technical essays, tutorials, and press features
+- [Developer relations](https://www.laniyanabdulqawi.com/devrel): approach to developer advocacy
+- [Contact](https://www.laniyanabdulqawi.com/contact): roles, speaking, writing, and collaboration
+
+## Profiles
+
+- [GitHub](https://github.com/oladotunlaniyan)
+- [LinkedIn](https://www.linkedin.com/in/abdul-qawi-laniyan/)
+- [YouTube](https://www.youtube.com/@laniyanabdulqawi)
+- [Hashnode](https://devdotun.hashnode.dev)
+- [Dev.to](https://dev.to/laniyanabdulqawi)

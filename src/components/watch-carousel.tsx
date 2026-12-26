@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, useRef } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { LIVESTREAMS, PROFILE, YOUTUBE_VIDEOS } from "@/lib/data";
@@ -169,8 +170,10 @@ export default function WatchCarousel() {
                   }
                   className="group relative block h-full w-full overflow-hidden border-0 bg-transparent p-0 text-left cursor-pointer"
                 >
-                  <img
+                  <Image
                     src={item.thumbnail}
+                    fill
+                    sizes="(min-width: 1024px) 800px, 90vw"
                     alt={item.title}
                     draggable={false}
                     className="h-full w-full object-cover pointer-events-none"

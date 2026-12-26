@@ -1,3 +1,7 @@
+import Image from "next/image";
+import JsonLd from "@/components/json-ld";
+import { aboutSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { PROFILE } from "@/lib/data";
@@ -63,9 +67,17 @@ const INITIATIVES = [
   },
 ] as const;
 
+export const metadata = pageMetadata({
+  title: "About: Developer Advocate in Nigeria",
+  description:
+    "How Laniyan Abdul-Qawi went from teaching web development in Ilorin to building software, leading tech communities, and working in developer advocacy.",
+  path: "/about",
+});
+
 export default function AboutPage() {
   return (
     <div className="bg-[#faf9f6] dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-[#f5f0eb] transition-colors">
+      <JsonLd data={aboutSchema} />
       {/* 1. Editorial Page Header */}
       <section className="max-w-7xl mx-auto px-5 sm:px-6 pt-10 sm:pt-24 lg:pt-28 pb-8 sm:pb-14">
         <Reveal immediate y={16} duration={0.8}>
@@ -95,8 +107,11 @@ export default function AboutPage() {
         <Reveal immediate y={32} delay={0.22} duration={1.1}>
           <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9] w-full overflow-hidden rounded-2xl sm:rounded-3xl bg-neutral-900">
             <ParallaxFrame offset={26} className="w-full h-full">
-              <img
+              <Image
                 src={aboutPortrait.src}
+                fill
+                sizes="(min-width: 1280px) 1232px, 100vw"
+                preload
                 alt="Laniyan Abdul-Qawi speaking with a microphone on stage at the BlockDAG Hackathon, Ilorin Innovation Hub"
                 className="w-full h-full object-cover object-[42%_26%] scale-[1.12]"
                 referrerPolicy="no-referrer"
@@ -261,8 +276,10 @@ export default function AboutPage() {
                   className="group h-full flex flex-col rounded-2xl overflow-hidden border border-neutral-200/80 dark:border-white/10 bg-white dark:bg-[#111111] transition-colors hover:border-neutral-300 dark:hover:border-white/25"
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-100 dark:bg-neutral-900">
-                    <img
+                    <Image
                       src={item.image}
+                      fill
+                      sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                       alt={item.alt}
                       loading="lazy"
                       className="w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"

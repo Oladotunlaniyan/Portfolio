@@ -1,3 +1,6 @@
+import JsonLd from "@/components/json-ld";
+import { pageSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Mic, Users, Video, FileText, CheckCircle2, ArrowUpRight, Youtube } from "lucide-react";
 import { DEVREL_PILLARS, TALKS, PROFILE } from "@/lib/data";
@@ -8,9 +11,17 @@ import {
   StaggerItem,
 } from "@/components/motion-primitives";
 
+export const metadata = pageMetadata({
+  title: "Developer Relations & Advocacy",
+  description:
+    "How Laniyan Abdul-Qawi approaches developer relations: clear documentation, working sample code, honest feedback loops, talks, and community education.",
+  path: "/devrel",
+});
+
 export default function DevRelPage() {
   return (
     <div className="py-10 sm:py-20 px-5 sm:px-6 transition-colors duration-500">
+      <JsonLd data={pageSchema("WebPage", "Developer Relations", "/devrel")} />
       <div className="max-w-7xl mx-auto space-y-14 sm:space-y-20">
         {/* Header */}
         <div className="max-w-3xl space-y-4 sm:space-y-5">

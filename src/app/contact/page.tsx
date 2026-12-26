@@ -236,9 +236,9 @@ export default function ContactPage() {
                   <Check className="w-7 h-7" />
                 </div>
                 <div className="space-y-2">
-                  <h3 className="text-2xl font-light text-neutral-900 dark:text-white">
+                  <h2 className="text-2xl font-light text-neutral-900 dark:text-white">
                     Message Prepared!
-                  </h3>
+                  </h2>
                   <p className="text-sm text-neutral-600 dark:text-neutral-400 font-light max-w-md mx-auto leading-relaxed">
                     Thank you, {formData.name}. You can send this enquiry directly to <strong className="font-medium text-neutral-900 dark:text-white">{PROFILE.email}</strong> or click the button below to launch your email client.
                   </p>
@@ -276,9 +276,9 @@ export default function ContactPage() {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="space-y-1">
-                  <h3 className="text-xl font-light text-neutral-900 dark:text-white">
+                  <h2 className="text-xl font-light text-neutral-900 dark:text-white">
                     Send a Message
-                  </h3>
+                  </h2>
                   <p className="text-xs text-neutral-500 font-light">
                     Fill out the details below to initiate a conversation.
                   </p>

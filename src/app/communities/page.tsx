@@ -1,4 +1,7 @@
-import type { Metadata } from "next";
+import Image from "next/image";
+import JsonLd from "@/components/json-ld";
+import { pageSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import {
@@ -20,15 +23,17 @@ import {
   StaggerItem,
 } from "@/components/motion-primitives";
 
-export const metadata: Metadata = {
-  title: "Community & Speaking — Laniyan Abdul-Qawi",
+export const metadata = pageMetadata({
+  title: "Talks, Workshops & Community",
   description:
-    "Livestreams, YouTube educational sessions, talks, workshops, and developer community leadership across Nigeria and online.",
-};
+    "Watch talks, livestreams, and coding workshops by Laniyan Abdul-Qawi, and see the developer communities and tech events led and supported across Nigeria.",
+  path: "/communities",
+});
 
 export default function CommunitiesPage() {
   return (
     <div className="bg-[#faf9f6] dark:bg-[#0a0a0a] transition-colors duration-500">
+      <JsonLd data={pageSchema("CollectionPage", "Community & Speaking", "/communities")} />
       {/* Hero Section — closely reproduced from adewaleabati.com/talks */}
       <section className="relative isolate overflow-hidden border-b border-neutral-200 dark:border-white/10">
         <HeroAurora />
@@ -167,8 +172,10 @@ export default function CommunitiesPage() {
                     className="group block space-y-2.5"
                   >
                     <div className="relative aspect-[9/14] overflow-hidden rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-950">
-                      <img
+                      <Image
                         src={short.thumbnail}
+                        fill
+                        sizes="(min-width: 1024px) 20vw, 50vw"
                         alt={short.title}
                         loading="lazy"
                         className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
@@ -245,8 +252,10 @@ export default function CommunitiesPage() {
                 >
                   <div>
                     <div className="relative aspect-video overflow-hidden bg-neutral-100 dark:bg-neutral-900">
-                      <img
+                      <Image
                         src={community.image}
+                        fill
+                        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                         alt={community.name}
                         loading="lazy"
                         className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"

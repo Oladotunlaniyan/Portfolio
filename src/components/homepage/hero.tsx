@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { PROFILE } from "@/lib/data";
@@ -119,8 +120,10 @@ const HeroSection = () => {
                 isActive ? "opacity-100" : "opacity-0"
               }`}
             >
-              <img
+              <Image
                 src={slide.src}
+                fill
+                sizes="100vw"
                 alt={isActive ? slide.alt : ""}
                 loading={idx === 0 || isActive || isNext ? "eager" : "lazy"}
                 decoding="async"

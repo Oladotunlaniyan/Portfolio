@@ -1,3 +1,7 @@
+import Image from "next/image";
+import JsonLd from "@/components/json-ld";
+import { homeSchema } from "@/lib/schema";
+import { SITE, pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import { ArrowRight, ExternalLink, Github } from "lucide-react";
 import HeroSection from "@/components/homepage/hero";
@@ -19,9 +23,15 @@ const SECTION_LABELS = {
   "open-source": "Open Source",
 } as const;
 
+export const metadata = pageMetadata({
+  description: SITE.description,
+  path: "/",
+});
+
 export default function Home() {
   return (
     <>
+      <JsonLd data={homeSchema} />
       {/* 1. Hero */}
       <HeroSection />
 
@@ -117,8 +127,10 @@ export default function Home() {
                     href="/studio#work"
                     className="block relative aspect-[16/10] w-full rounded-[14px] overflow-hidden border border-neutral-200/80 dark:border-white/10 bg-neutral-100 dark:bg-neutral-900"
                   >
-                    <img
+                    <Image
                       src={project.image}
+                      fill
+                      sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                       alt={`${project.title} live application preview`}
                       loading="lazy"
                       className="w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
