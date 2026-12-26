@@ -78,8 +78,25 @@ export default function HeroParticleField({
       active: false,
     };
 
+    const getAccentWord = () =>
+      parent.querySelector<HTMLElement>(".hero-headline em");
+
+    /** How far the headline's reveal animation is currently holding the word from its final spot. */
+    const getRevealOffset = (word: HTMLElement) => {
+      let x = 0;
+      let y = 0;
+      for (let el: HTMLElement | null = word; el && el !== parent; el = el.parentElement) {
+        const { transform } = window.getComputedStyle(el);
+        if (transform === "none") continue;
+        const matrix = new DOMMatrixReadOnly(transform);
+        x += matrix.m41;
+        y += matrix.m42;
+      }
+      return { x, y };
+    };
+
     const sampleAccentWordPoints = (): { x: number; y: number }[] => {
-      const emEl = parent.querySelector(".hero-headline em") as HTMLElement | null;
+      const emEl = getAccentWord();
       if (!emEl) return [];
 
       const parentRect = parent.getBoundingClientRect();
@@ -110,8 +127,9 @@ export default function HeroParticleField({
       // Dense sampling so the word itself is legibly rendered out of particles
       const step = width < 640 ? 2 : 2.5;
 
-      const offsetX = emRect.left - parentRect.left - pad;
-      const offsetY = emRect.top - parentRect.top - pad * 0.5;
+      const reveal = getRevealOffset(emEl);
+      const offsetX = emRect.left - parentRect.left - reveal.x - pad;
+      const offsetY = emRect.top - parentRect.top - reveal.y - pad * 0.5;
 
       for (let py = 0; py < h; py += step) {
         for (let px = 0; px < w; px += step) {
@@ -204,12 +222,23 @@ export default function HeroParticleField({
     let cancelled = false;
     let initTimer: ReturnType<typeof setTimeout> | null = null;
     let resizeTimer: ReturnType<typeof setTimeout> | null = null;
+    let settleFrameId = 0;
+
+    // On slow loads and in background tabs the reveal can still be running when the timer
+    // fires, so keep the plain text visible until the headline has settled.
+    const initWhenSettled = () => {
+      if (cancelled) return;
+      const word = getAccentWord();
+      if (word && Math.abs(getRevealOffset(word).y) > 0.5) {
+        settleFrameId = window.requestAnimationFrame(initWhenSettled);
+        return;
+      }
+      initParticles();
+    };
 
     const scheduleInit = (delay: number) => {
       if (initTimer) clearTimeout(initTimer);
-      initTimer = setTimeout(() => {
-        if (!cancelled) initParticles();
-      }, delay);
+      initTimer = setTimeout(initWhenSettled, delay);
     };
 
     const onResize = () => {
@@ -299,6 +328,7 @@ export default function HeroParticleField({
     return () => {
       cancelled = true;
       window.cancelAnimationFrame(animationId);
+      window.cancelAnimationFrame(settleFrameId);
       if (initTimer) clearTimeout(initTimer);
       if (resizeTimer) clearTimeout(resizeTimer);
       pointerTarget.removeEventListener("pointermove", onPointerMove);
