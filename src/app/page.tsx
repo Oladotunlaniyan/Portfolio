@@ -4,6 +4,7 @@ import HeroSection from "@/components/homepage/hero";
 import BuiltWithStrip from "@/components/homepage/built-with-strip";
 import SelectedContributions from "@/components/homepage/selected-contributions";
 import WritingTalksSection from "@/components/homepage/gallery";
+import RecommendationsStrip from "@/components/recommendations-strip";
 import {
   MaskLine,
   Reveal,
@@ -193,6 +194,9 @@ export default function Home() {
 
       {/* 4. Writing & Talks Carousel */}
       <WritingTalksSection />
+
+      {/* 4b. LinkedIn Recommendations Strip */}
+      <RecommendationsStrip variant="home" />
 
       {/* 5. Editorial Closing CTA */}
       <section className="py-16 sm:py-32 lg:py-36 px-5 sm:px-6 border-t border-neutral-200/80 dark:border-white/10 bg-[#faf9f6] dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-[#f5f0eb] transition-colors">

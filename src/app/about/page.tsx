@@ -12,6 +12,7 @@ import {
   StaggerGroup,
   StaggerItem,
 } from "@/components/motion-primitives";
+import RecommendationsStrip from "@/components/recommendations-strip";
 
 const SHORT_FACTS = [
   {
@@ -291,6 +292,9 @@ export default function AboutPage() {
           </StaggerGroup>
         </div>
       </section>
+
+      {/* 4b. LinkedIn Recommendations Strip */}
+      <RecommendationsStrip variant="about" />
 
       {/* 5. Press & Organisers Split Band */}
       <section className="border-t border-neutral-200/80 dark:border-white/10 py-14 sm:py-24">
